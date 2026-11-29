@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-11-29T06:11:06Z",
+  "generated_at": "2026-11-29T06:28:13Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "1811756.597699389",
-      "updated_utc": "2026-11-29T06:11:05.775880Z",
+      "updated_utc": "2026-11-29T06:28:09.988595Z",
       "positions": []
     },
     {
@@ -36,7 +36,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "1439692.4422656803",
-      "updated_utc": "2026-11-29T06:11:05.778839Z",
+      "updated_utc": "2026-11-29T06:28:09.993652Z",
       "positions": []
     },
     {
@@ -45,8 +45,25 @@
       "venue": "CRYPTO_SPOT",
       "currency": "USDT",
       "equity": "10226.404629231001",
-      "updated_utc": "2026-11-29T06:11:05.781807Z",
-      "positions": []
+      "updated_utc": "2026-11-29T06:28:09.997201Z",
+      "positions": [
+        {
+          "position_id": "p_b708e10b7951",
+          "symbol": "ETH-USDT",
+          "side": "long",
+          "qty": "1.548",
+          "avg_px": "1651.605333",
+          "stop_px": null
+        },
+        {
+          "position_id": "p_f7249de7d86c",
+          "symbol": "BTC-USDT",
+          "side": "long",
+          "qty": "0.042",
+          "avg_px": "59498.24412",
+          "stop_px": null
+        }
+      ]
     },
     {
       "bot_id": "who_pays",
@@ -54,7 +71,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "14416.096504931995",
-      "updated_utc": "2026-11-29T06:11:05.784685Z",
+      "updated_utc": "2026-11-29T06:28:10.004298Z",
       "positions": []
     },
     {
@@ -1981,7 +1998,7 @@
       "seed": "300000",
       "equity": "306862.63",
       "cash": "2161.901838240261",
-      "updated_utc": "2026-11-29T05:21:01Z",
+      "updated_utc": "2026-11-29T06:21:01Z",
       "positions": [
         {
           "symbol": "LQDT",
@@ -5546,6 +5563,10 @@
         },
         {
           "t": "2026-11-29T07:00:00",
+          "equity": "306862.63"
+        },
+        {
+          "t": "2026-11-29T08:00:00",
           "equity": "306862.63"
         }
       ],
