@@ -30,6 +30,18 @@ export const WHO_PAYS_FIX1_RESET_EQUITY = 1_000_000;
 export const WHO_PAYS_FIX1_RESET_LINE =
   "Счёт обнулён 30.11 (fix1), история с 1 000 000 ₽.";
 
+/**
+ * Who-Pays CRYPTO_PERP fix1: owner reset 2026-11-30, книга с 10 000 USDT.
+ * Cutoff after the last old 15 000 print (2026-11-30T11:56:57.655043Z)
+ * and at/before the first host 10 000 print (2026-11-30T12:10:27.336777Z).
+ * Do not backdate the seed to Sep 19. Do not keep today's 15 000 tail.
+ */
+export const WHO_PAYS_CRYPTO_PERP_SERIES_KEY = "who_pays::paper_crypto_perp";
+export const WHO_PAYS_PERP_FIX1_RESET_FROM = "2026-11-30T12:10:00Z";
+export const WHO_PAYS_PERP_FIX1_RESET_EQUITY = 10_000;
+export const WHO_PAYS_PERP_FIX1_RESET_LINE =
+  "Счёт обнулён 30.11 (fix1), история с 10 000 USDT.";
+
 export const HISTORY_RESETS = {
   [V6B1_SERIES_KEY]: {
     resetFrom: V6B1_RESET_FROM,
@@ -46,12 +58,21 @@ export const HISTORY_RESETS = {
     seedPoint: { t: WHO_PAYS_FIX1_RESET_FROM, equity: WHO_PAYS_FIX1_RESET_EQUITY },
     caption: WHO_PAYS_FIX1_RESET_LINE,
     clampStaleEquity: true,
+    currency: "RUB",
   },
   [WHO_PAYS_FORTS_SERIES_KEY]: {
     resetFrom: WHO_PAYS_FIX1_RESET_FROM,
     seedPoint: { t: WHO_PAYS_FIX1_RESET_FROM, equity: WHO_PAYS_FIX1_RESET_EQUITY },
     caption: WHO_PAYS_FIX1_RESET_LINE,
     clampStaleEquity: true,
+    currency: "RUB",
+  },
+  [WHO_PAYS_CRYPTO_PERP_SERIES_KEY]: {
+    resetFrom: WHO_PAYS_PERP_FIX1_RESET_FROM,
+    seedPoint: { t: WHO_PAYS_PERP_FIX1_RESET_FROM, equity: WHO_PAYS_PERP_FIX1_RESET_EQUITY },
+    caption: WHO_PAYS_PERP_FIX1_RESET_LINE,
+    clampStaleEquity: true,
+    currency: "USDT",
   },
 };
 
@@ -104,7 +125,7 @@ export function applyHistoryResets(hist) {
       };
       if (spec.clampStaleEquity && spec.seedPoint?.equity != null) {
         row.seed = spec.seedPoint.equity;
-        row.currency = "RUB";
+        if (spec.currency) row.currency = spec.currency;
       }
       hist.series[key] = row;
       report.push({ key, removed: 0, kept: 1, seeded: true });
@@ -126,8 +147,8 @@ export function applyHistoryResets(hist) {
 }
 
 /**
- * Stale pre-reset latest rows: force seed/base 1 000 000 ₽ and drop old equity.
- * Post-reset prints (updated_utc ≥ resetFrom) keep live equity; seed stays 1M.
+ * Stale pre-reset latest rows: force seed/base from HISTORY_RESETS and drop old equity.
+ * Post-reset prints (updated_utc ≥ resetFrom) keep live equity; seed stays the reset book.
  */
 export function applyFeedResets(latest) {
   if (!Array.isArray(latest?.accounts)) return latest;

@@ -192,7 +192,6 @@ test("exclusion list names retired paper_crypto_spot account id only", () => {
 test("stale feed: paper_crypto_spot dropped; remaining who_pays stay; paper_us_eq stays gone", () => {
   const latest = staleLatest();
   const hist = staleHistory();
-  const perpEq = hist.series[PERP].points.at(-1).equity;
   sanitizeCabinetSnapshot(latest, hist);
   dropHiddenFeedRows(latest);
 
@@ -216,7 +215,12 @@ test("stale feed: paper_crypto_spot dropped; remaining who_pays stay; paper_us_e
   assert.ok(hist.series[PERP]);
   assert.equal(hist.series[RU].points.at(-1).equity, 1_000_000);
   assert.equal(hist.series[FORTS].points.at(-1).equity, 1_000_000);
-  assert.equal(hist.series[PERP].points.at(-1).equity, perpEq);
+  assert.ok(hist.series[PERP]);
+  assert.equal(hist.series[PERP].points.at(-1).equity, 10_000);
+  assert.equal(
+    latest.accounts.find((a) => a.account_id === "paper_crypto_perp")?.venue,
+    "CRYPTO_PERP",
+  );
 
   const winner = pickOgWinner(cards, hist);
   if (winner?.account) {
@@ -249,17 +253,15 @@ test("incoming account_id on a later sync still cannot recreate the series", () 
 test("publisher sanitize drops paper_crypto_spot from gh-pages payloads and keeps neighbors", () => {
   const latest = staleLatest();
   const hist = staleHistory();
-  const perpAcc = JSON.stringify(latest.accounts.find((a) => a.account_id === "paper_crypto_perp"));
   sanitizeCabinetSnapshot(latest, hist);
   assert.equal(
     latest.accounts.some((a) => a.account_id === WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID),
     false,
   );
   assert.equal(hist.series[SPOT], undefined);
-  assert.equal(
-    JSON.stringify(latest.accounts.find((a) => a.account_id === "paper_crypto_perp")),
-    perpAcc,
-  );
+  const perp = latest.accounts.find((a) => a.account_id === "paper_crypto_perp");
+  assert.ok(perp);
+  assert.equal(perp.venue, "CRYPTO_PERP");
   assert.equal(Number(latest.accounts.find((a) => a.account_id === "paper_ru_eq").equity), 1_000_000);
   assert.equal(Number(latest.accounts.find((a) => a.account_id === "paper_forts").equity), 1_000_000);
 });
