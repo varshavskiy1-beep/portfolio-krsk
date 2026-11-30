@@ -8,7 +8,13 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { lastEquityValue, resolveChartBase, resolveEquityPoints } from "./equityChartModel.js";
+import {
+  buildSeries,
+  lastEquityValue,
+  resolveChartBase,
+  resolveEquityPoints,
+} from "./equityChartModel.js";
+import { PCT_BASE_FROM_FIRST_POINT } from "./feedValidate.js";
 import { EQUITY_LIVE_DATA_BASE } from "./equityLiveData.js";
 import { fetchCabinetSnapshot } from "./loadFeed.js";
 import {
@@ -19,11 +25,13 @@ import {
   HISTORY_RESETS,
   WHO_PAYS_FIX1_RESET_EQUITY,
   WHO_PAYS_FIX1_RESET_FROM,
+  WHO_PAYS_FIX1_RESET_LINE,
   WHO_PAYS_FORTS_SERIES_KEY,
   WHO_PAYS_RU_EQ_SERIES_KEY,
   applyFeedResets,
   applyHistoryResets,
   filterResetPoints,
+  historyResetLine,
   shouldAppendHistoryPoint,
 } from "./historyReset.js";
 import { pickOgWinner } from "./ogWinner.js";
@@ -186,6 +194,141 @@ test("stale 2.0M / 1.5M books are replaced by 1 000 000; perp is untouched", () 
     JSON.stringify(latest.accounts.find((a) => a.account_id === "paper_crypto_perp")),
     perpAccBefore,
   );
+});
+
+function livePagesLatest() {
+  return {
+    generated_at: "2026-11-30T09:56:46Z",
+    accounts: [
+      {
+        bot_id: WHO_PAYS_BOT_ID,
+        account_id: "paper_ru_eq",
+        venue: "RU_EQ",
+        currency: "RUB",
+        equity: "1000000.0",
+        updated_utc: "2026-11-30T09:56:42.275827Z",
+      },
+      {
+        bot_id: WHO_PAYS_BOT_ID,
+        account_id: "paper_forts",
+        venue: "FORTS",
+        currency: "RUB",
+        equity: "1000000.0",
+        updated_utc: "2026-11-30T09:56:42.278263Z",
+      },
+      {
+        bot_id: WHO_PAYS_BOT_ID,
+        account_id: "paper_crypto_perp",
+        venue: "CRYPTO_PERP",
+        currency: "USDT",
+        equity: "15000.0",
+        updated_utc: "2026-11-30T09:56:42.280558Z",
+      },
+    ],
+  };
+}
+
+function livePagesHistory() {
+  return {
+    schema: "equity_history.v1",
+    updated_at: "2026-11-30T09:56:46Z",
+    series: {
+      [RU]: {
+        bot_id: WHO_PAYS_BOT_ID,
+        account_id: "paper_ru_eq",
+        currency: "RUB",
+        seed: null,
+        points: [
+          { t: "2026-09-19T06:34:49.611227Z", equity: 2000000 },
+          { t: "2026-10-06T12:00:00Z", equity: 1800000 },
+          { t: "2026-11-30T09:34:04.309325Z", equity: 2000000 },
+          { t: "2026-11-30T09:56:42.275827Z", equity: 1000000 },
+        ],
+      },
+      [FORTS]: {
+        bot_id: WHO_PAYS_BOT_ID,
+        account_id: "paper_forts",
+        currency: "RUB",
+        seed: null,
+        points: [
+          { t: "2026-09-19T06:34:49.614300Z", equity: 1500000 },
+          { t: "2026-10-06T12:00:00Z", equity: 1450000 },
+          { t: "2026-11-30T09:34:04.311637Z", equity: 1500000 },
+          { t: "2026-11-30T09:56:42.278263Z", equity: 1000000 },
+        ],
+      },
+      [PERP]: {
+        bot_id: WHO_PAYS_BOT_ID,
+        account_id: "paper_crypto_perp",
+        currency: "USDT",
+        seed: null,
+        points: [
+          { t: "2026-09-19T06:34:49.622357Z", equity: 15000 },
+          { t: "2026-11-30T09:56:42.280558Z", equity: 15000 },
+        ],
+      },
+    },
+  };
+}
+
+test("live Pages 1M latest + old 2.0M/1.5M history: unsanitized chart is -50/-33; sanitize hides it", () => {
+  const rawLatest = livePagesLatest();
+  const rawHist = livePagesHistory();
+  const ruRaw = rawLatest.accounts[0];
+  const fortsRaw = rawLatest.accounts[1];
+  // Production JS has no HISTORY_RESETS: chart uses the raw series as-is.
+  const ruRawPts = rawHist.series[RU].points;
+  const fortsRawPts = rawHist.series[FORTS].points;
+  const ruRawBase = resolveChartBase(ruRaw, ruRawPts, { series: {} });
+  const fortsRawBase = resolveChartBase(fortsRaw, fortsRawPts, { series: {} });
+  assert.equal(ruRawBase.caption, PCT_BASE_FROM_FIRST_POINT);
+  assert.equal(fortsRawBase.caption, PCT_BASE_FROM_FIRST_POINT);
+  assert.equal(ruRawBase.base, 2_000_000);
+  assert.equal(fortsRawBase.base, 1_500_000);
+  const ruRawPct = buildSeries(ruRawPts, ruRawBase.base, "pct");
+  const fortsRawPct = buildSeries(fortsRawPts, fortsRawBase.base, "pct");
+  assert.ok(Math.abs(ruRawPct.at(-1).value - -50) < 1e-6);
+  assert.ok(Math.abs(fortsRawPct.at(-1).value - -100 / 3) < 1e-6);
+
+  const latest = livePagesLatest();
+  const hist = livePagesHistory();
+  sanitizeCabinetSnapshot(latest, hist);
+  const ru = latest.accounts.find((a) => a.account_id === "paper_ru_eq");
+  const forts = latest.accounts.find((a) => a.account_id === "paper_forts");
+  const perp = latest.accounts.find((a) => a.account_id === "paper_crypto_perp");
+  assert.equal(Number(ru.seed), 1_000_000);
+  assert.equal(Number(forts.seed), 1_000_000);
+  assert.equal(perp.seed, undefined);
+  assert.equal(Number(perp.equity), 15_000);
+
+  const ruPts = resolveEquityPoints(ru, hist);
+  const fortsPts = resolveEquityPoints(forts, hist);
+  assert.equal(
+    ruPts.some((p) => p.t.startsWith("2026-10") || Number(p.equity) >= 1_500_000),
+    false,
+  );
+  assert.equal(
+    fortsPts.some((p) => p.t.startsWith("2026-10") || Number(p.equity) >= 1_400_000),
+    false,
+  );
+  assert.equal(ruPts[0].equity, 1_000_000);
+  assert.equal(fortsPts[0].equity, 1_000_000);
+  const ruBase = resolveChartBase(ru, ruPts, { series: {} });
+  const fortsBase = resolveChartBase(forts, fortsPts, { series: {} });
+  assert.equal(ruBase.base, 1_000_000);
+  assert.equal(fortsBase.base, 1_000_000);
+  assert.equal(ruBase.caption, null);
+  assert.equal(fortsBase.caption, null);
+  const ruPct = buildSeries(ruPts, ruBase.base, "pct");
+  const fortsPct = buildSeries(fortsPts, fortsBase.base, "pct");
+  const ruMoney = buildSeries(ruPts, ruBase.base, "money");
+  const fortsMoney = buildSeries(fortsPts, fortsBase.base, "money");
+  assert.ok(ruPct.every((p) => Math.abs(p.value) < 1e-6));
+  assert.ok(fortsPct.every((p) => Math.abs(p.value) < 1e-6));
+  assert.ok(ruMoney.every((p) => Math.abs(p.value - 1_000_000) < 1e-6));
+  assert.ok(fortsMoney.every((p) => Math.abs(p.value - 1_000_000) < 1e-6));
+  assert.equal(historyResetLine(ru, ruPts), WHO_PAYS_FIX1_RESET_LINE);
+  assert.equal(historyResetLine(forts, fortsPts), WHO_PAYS_FIX1_RESET_LINE);
 });
 
 test("chart % base is 1 000 000 from the reset, not old 2.0M / 1.5M points", () => {
