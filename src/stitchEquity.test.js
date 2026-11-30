@@ -390,9 +390,10 @@ test("who_pays paper_crypto_perp stitch: join 2026-09-19, no jump", () => {
   assert.ok(st.daily.every((row) => row.eq > 10000));
 });
 
-test("who_pays ru/forts/spot have no tape backtest — one gray line", () => {
-  assert.equal(WHO_PAYS_NO_TAPE_KEYS.length, 3);
+test("who_pays ru/forts have no tape backtest — one gray line", () => {
+  assert.equal(WHO_PAYS_NO_TAPE_KEYS.length, 2);
   assert.ok(!WHO_PAYS_NO_TAPE_KEYS.includes("who_pays::paper_us_eq"));
+  assert.ok(!WHO_PAYS_NO_TAPE_KEYS.includes("who_pays::paper_crypto_spot"));
   const paper = [{ t: "2026-09-19T06:34:49Z", equity: 15000 }];
   for (const key of WHO_PAYS_NO_TAPE_KEYS) {
     const [bot_id, account_id] = key.split("::");
@@ -436,7 +437,7 @@ test("sync-equity.mjs does not write backtests.json", () => {
 test("reset_from and chart v2 defaults are untouched", () => {
   assert.deepEqual(
     Object.keys(HISTORY_RESETS).sort(),
-    [RATE_CYCLE_SERIES_KEY, V6B1_SERIES_KEY].sort(),
+    [RATE_CYCLE_SERIES_KEY, V6B1_SERIES_KEY, "who_pays::paper_ru_eq", "who_pays::paper_forts"].sort(),
   );
   assert.equal(DEFAULT_CHART_MODE, "pct");
   assert.equal(DEFAULT_CHART_RANGE, "all");

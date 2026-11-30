@@ -23,6 +23,10 @@ export const WHO_PAYS_BOT_ID = "who_pays";
 export const WHO_PAYS_US_EQ_ACCOUNT_ID = "paper_us_eq";
 export const WHO_PAYS_US_EQ_SERIES_KEY = `${WHO_PAYS_BOT_ID}::${WHO_PAYS_US_EQ_ACCOUNT_ID}`;
 
+/** Снятый Who-Pays paper_crypto_spot: owner KILL CRYPTO_SPOT 2026-11-30 (mid- even without fees). */
+export const WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID = "paper_crypto_spot";
+export const WHO_PAYS_CRYPTO_SPOT_SERIES_KEY = `${WHO_PAYS_BOT_ID}::${WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID}`;
+
 /** Снятый v6b1: tester KILL paper-log honest retest 2026-11-23 (SHA 4c4f529…). */
 export const V6B1_BOT_ID = "v6b1";
 export const V6B1_ACCOUNT_ID = "v6b1";
@@ -191,6 +195,7 @@ export const HIDDEN_PORTAL_IDS = new Set([
   FORTS_ADR_STATIC_BOT_ID,
   FORTS_ADR_STATIC_ACCOUNT_ID,
   WHO_PAYS_US_EQ_ACCOUNT_ID,
+  WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID,
   V6B1_BOT_ID,
   V6B1_ACCOUNT_ID,
 ]);

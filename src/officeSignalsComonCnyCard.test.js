@@ -435,6 +435,7 @@ test("retired cards stay retired; CNY book from 12 Oct stays in history.json", (
   for (const id of [
     V6B1_BOT_ID,
     WHO_PAYS_US_EQ_ACCOUNT_ID,
+    "paper_crypto_spot",
     PUMP_RADAR_BOT_ID,
     FORTS_ADR_ADAPTIVE_BOT_ID,
     FORTS_ADR_STATIC_BOT_ID,

@@ -62,7 +62,7 @@ test("current-style data: young_bounce beats smaller USDT and zero RUB", () => {
       acc({ bot_id: "cycle_6040_paper", account_id: "cycle_6040_paper", currency: "RUB", equity: 1500000, seed: 1500000 }),
       acc({
         bot_id: "who_pays",
-        account_id: "paper_crypto_spot",
+        account_id: "paper_crypto_perp",
         currency: "USDT",
         equity: 15027.05,
         seed: null,
@@ -71,7 +71,7 @@ test("current-style data: young_bounce beats smaller USDT and zero RUB", () => {
   };
   const history = {
     series: {
-      "who_pays::paper_crypto_spot": { seed: null, points: [{ equity: 15000 }, { equity: 15027.05 }] },
+      "who_pays::paper_crypto_perp": { seed: null, points: [{ equity: 15000 }, { equity: 15027.05 }] },
     },
   };
   const winner = pickOgWinner(latest, history);

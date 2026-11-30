@@ -18,6 +18,18 @@ export const RATE_CYCLE_RESET_EQUITY = 300000;
 export const RATE_CYCLE_RESET_LINE =
   "Индексная точка до перевода книги в рубли скрыта; дальше учёт в рублях.";
 
+/**
+ * Who-Pays RU_EQ / FORTS fix1: owner reset 2026-11-30, книга с 1 000 000 ₽.
+ * Cutoff after the last old 2.0M / 1.5M killcheck print (2026-11-30T09:34:04Z).
+ * Do not backdate the seed to Sep 19.
+ */
+export const WHO_PAYS_RU_EQ_SERIES_KEY = "who_pays::paper_ru_eq";
+export const WHO_PAYS_FORTS_SERIES_KEY = "who_pays::paper_forts";
+export const WHO_PAYS_FIX1_RESET_FROM = "2026-11-30T09:38:00Z";
+export const WHO_PAYS_FIX1_RESET_EQUITY = 1_000_000;
+export const WHO_PAYS_FIX1_RESET_LINE =
+  "Счёт обнулён 30.11 (fix1), история с 1 000 000 ₽.";
+
 export const HISTORY_RESETS = {
   [V6B1_SERIES_KEY]: {
     resetFrom: V6B1_RESET_FROM,
@@ -28,6 +40,18 @@ export const HISTORY_RESETS = {
     resetFrom: RATE_CYCLE_RESET_FROM,
     seedPoint: { t: RATE_CYCLE_RESET_FROM, equity: RATE_CYCLE_RESET_EQUITY },
     caption: RATE_CYCLE_RESET_LINE,
+  },
+  [WHO_PAYS_RU_EQ_SERIES_KEY]: {
+    resetFrom: WHO_PAYS_FIX1_RESET_FROM,
+    seedPoint: { t: WHO_PAYS_FIX1_RESET_FROM, equity: WHO_PAYS_FIX1_RESET_EQUITY },
+    caption: WHO_PAYS_FIX1_RESET_LINE,
+    clampStaleEquity: true,
+  },
+  [WHO_PAYS_FORTS_SERIES_KEY]: {
+    resetFrom: WHO_PAYS_FIX1_RESET_FROM,
+    seedPoint: { t: WHO_PAYS_FIX1_RESET_FROM, equity: WHO_PAYS_FIX1_RESET_EQUITY },
+    caption: WHO_PAYS_FIX1_RESET_LINE,
+    clampStaleEquity: true,
   },
 };
 
@@ -73,16 +97,24 @@ export function applyHistoryResets(hist) {
   for (const [key, spec] of Object.entries(HISTORY_RESETS)) {
     const series = hist.series[key];
     if (!series) {
-      hist.series[key] = {
+      const row = {
         bot_id: key.split("::")[0],
         account_id: key.split("::")[1],
         points: [{ ...spec.seedPoint }],
       };
+      if (spec.clampStaleEquity && spec.seedPoint?.equity != null) {
+        row.seed = spec.seedPoint.equity;
+        row.currency = "RUB";
+      }
+      hist.series[key] = row;
       report.push({ key, removed: 0, kept: 1, seeded: true });
       continue;
     }
     const before = Array.isArray(series.points) ? series.points.length : 0;
     series.points = filterResetPoints(key, series.points, { ensureSeed: true });
+    if (spec.clampStaleEquity && spec.seedPoint?.equity != null) {
+      series.seed = spec.seedPoint.equity;
+    }
     report.push({
       key,
       removed: Math.max(0, before - series.points.length),
@@ -91,6 +123,31 @@ export function applyHistoryResets(hist) {
     });
   }
   return report;
+}
+
+/**
+ * Stale pre-reset latest rows: force seed/base 1 000 000 ₽ and drop old equity.
+ * Post-reset prints (updated_utc ≥ resetFrom) keep live equity; seed stays 1M.
+ */
+export function applyFeedResets(latest) {
+  if (!Array.isArray(latest?.accounts)) return latest;
+  for (const a of latest.accounts) {
+    if (!a || typeof a !== "object") continue;
+    const key = seriesKey(a);
+    const spec = HISTORY_RESETS[key];
+    if (!spec?.clampStaleEquity || spec.seedPoint?.equity == null) continue;
+    const book = spec.seedPoint.equity;
+    a.seed = String(book);
+    const ts = a.updated_utc || latest.generated_at;
+    if (!ts || !isBeforeReset(ts, spec.resetFrom)) continue;
+    a.equity = String(book);
+    a.updated_utc = spec.resetFrom;
+    a.positions = [];
+    if (Array.isArray(a.equity_curve)) {
+      a.equity_curve = [{ t: spec.resetFrom, equity: String(book) }];
+    }
+  }
+  return latest;
 }
 
 export function shouldAppendHistoryPoint(key, ts) {
