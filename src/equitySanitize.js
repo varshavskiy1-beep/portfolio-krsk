@@ -3,6 +3,7 @@
  * Браузер (loadFeed), sync и gh-pages publisher пользуются одним фильтром.
  */
 import { neutralizeStaleBundledCny } from "./cnyMomCard.js";
+import { applyFeedResets, applyHistoryResets } from "./historyReset.js";
 import {
   FORTS_ADR_ADAPTIVE_ACCOUNT_ID,
   FORTS_ADR_ADAPTIVE_BOT_ID,
@@ -79,7 +80,11 @@ export function dropOrphanHistorySeries(hist, _latest) {
  */
 export function sanitizeCabinetSnapshot(latest, history) {
   dropHiddenFeedRows(latest);
-  if (history) dropOrphanHistorySeries(history, latest);
+  if (history) {
+    applyHistoryResets(history);
+    dropOrphanHistorySeries(history, latest);
+  }
+  applyFeedResets(latest);
   neutralizeStaleBundledCny(latest, history);
   return { latest, history };
 }

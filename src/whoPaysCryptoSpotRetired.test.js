@@ -192,7 +192,6 @@ test("exclusion list names retired paper_crypto_spot account id only", () => {
 test("stale feed: paper_crypto_spot dropped; remaining who_pays stay; paper_us_eq stays gone", () => {
   const latest = staleLatest();
   const hist = staleHistory();
-  const ruEq = hist.series[RU].points.at(-1).equity;
   const perpEq = hist.series[PERP].points.at(-1).equity;
   sanitizeCabinetSnapshot(latest, hist);
   dropHiddenFeedRows(latest);
@@ -215,7 +214,8 @@ test("stale feed: paper_crypto_spot dropped; remaining who_pays stay; paper_us_e
   assert.ok(hist.series[RU]);
   assert.ok(hist.series[FORTS]);
   assert.ok(hist.series[PERP]);
-  assert.equal(hist.series[RU].points.at(-1).equity, ruEq);
+  assert.equal(hist.series[RU].points.at(-1).equity, 1_000_000);
+  assert.equal(hist.series[FORTS].points.at(-1).equity, 1_000_000);
   assert.equal(hist.series[PERP].points.at(-1).equity, perpEq);
 
   const winner = pickOgWinner(cards, hist);
@@ -249,7 +249,6 @@ test("incoming account_id on a later sync still cannot recreate the series", () 
 test("publisher sanitize drops paper_crypto_spot from gh-pages payloads and keeps neighbors", () => {
   const latest = staleLatest();
   const hist = staleHistory();
-  const ruAcc = JSON.stringify(latest.accounts.find((a) => a.account_id === "paper_ru_eq"));
   const perpAcc = JSON.stringify(latest.accounts.find((a) => a.account_id === "paper_crypto_perp"));
   sanitizeCabinetSnapshot(latest, hist);
   assert.equal(
@@ -257,11 +256,12 @@ test("publisher sanitize drops paper_crypto_spot from gh-pages payloads and keep
     false,
   );
   assert.equal(hist.series[SPOT], undefined);
-  assert.equal(JSON.stringify(latest.accounts.find((a) => a.account_id === "paper_ru_eq")), ruAcc);
   assert.equal(
     JSON.stringify(latest.accounts.find((a) => a.account_id === "paper_crypto_perp")),
     perpAcc,
   );
+  assert.equal(Number(latest.accounts.find((a) => a.account_id === "paper_ru_eq").equity), 1_000_000);
+  assert.equal(Number(latest.accounts.find((a) => a.account_id === "paper_forts").equity), 1_000_000);
 });
 
 test("stale live JSON cache: fetchCabinetSnapshot never returns paper_crypto_spot", async () => {

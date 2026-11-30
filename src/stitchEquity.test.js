@@ -437,7 +437,7 @@ test("sync-equity.mjs does not write backtests.json", () => {
 test("reset_from and chart v2 defaults are untouched", () => {
   assert.deepEqual(
     Object.keys(HISTORY_RESETS).sort(),
-    [RATE_CYCLE_SERIES_KEY, V6B1_SERIES_KEY].sort(),
+    [RATE_CYCLE_SERIES_KEY, V6B1_SERIES_KEY, "who_pays::paper_ru_eq", "who_pays::paper_forts"].sort(),
   );
   assert.equal(DEFAULT_CHART_MODE, "pct");
   assert.equal(DEFAULT_CHART_RANGE, "all");
