@@ -123,24 +123,26 @@ test("stale feed: paper_us_eq dropped; paper_ru_eq stays; OG skips US sleeve", (
   }
 });
 
-test("authored who_pays passport: four wallets, no active five-account or US_EQ glossary", () => {
+test("authored who_pays passport: three wallets, no active five-account or US_EQ glossary", () => {
   const who = getPassport(WHO_PAYS_BOT_ID);
-  assert.equal(who.accounts.length, 4);
+  assert.equal(who.accounts.length, 3);
   assert.equal(
     who.accounts.some((a) => a.accountId === WHO_PAYS_US_EQ_ACCOUNT_ID),
     false,
   );
   assert.deepEqual(
     who.accounts.map((a) => a.accountId),
-    ["paper_ru_eq", "paper_forts", "paper_crypto_spot", "paper_crypto_perp"],
+    ["paper_ru_eq", "paper_forts", "paper_crypto_perp"],
   );
 
   const text = passportUiStrings(WHO_PAYS_BOT_ID).join("\n");
   assert.doesNotMatch(text, /Пять счетов/);
   assert.doesNotMatch(text, /пяти счетов/);
+  assert.doesNotMatch(text, /Четыре счёта/);
+  assert.doesNotMatch(text, /четырёх счетов/);
   assert.doesNotMatch(text, /US_EQ\s*→\s*USD/);
   assert.doesNotMatch(text, /USD \/ RUB \/ USDT/);
-  assert.match(text, /Четыре счёта, валюты не суммируются/);
+  assert.match(text, /Три счёта, валюты не суммируются/);
   assert.match(text, /RUB \/ USDT — по площадке счёта/);
   assert.match(text, /KILL S5×US_EQ/);
 });

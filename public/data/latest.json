@@ -41,24 +41,6 @@
     },
     {
       "bot_id": "who_pays",
-      "account_id": "paper_crypto_spot",
-      "venue": "CRYPTO_SPOT",
-      "currency": "USDT",
-      "equity": "12928.767515200005",
-      "updated_utc": "2026-10-24T06:12:59.989272Z",
-      "positions": [
-        {
-          "position_id": "p_94dc873a5bb3",
-          "symbol": "SOL-USDT",
-          "side": "long",
-          "qty": "31.551",
-          "avg_px": "102.590768",
-          "stop_px": null
-        }
-      ]
-    },
-    {
-      "bot_id": "who_pays",
       "account_id": "paper_crypto_perp",
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
@@ -1519,7 +1501,7 @@
   "manifest": [
     {
       "bot_id": "who_pays",
-      "logic": "Четыре отдельных бумажных счетов: США, РФ, FORTS, крипто-спот, крипто-перп. Новая сделка только если биржа открыта и в latest.json есть сигнал S2–S5. Валюты не складываются. На биржу ордера не идут."
+      "logic": "Три отдельных бумажных счетов: РФ, FORTS, крипто-перп. Новая сделка только если биржа открыта и в latest.json есть сигнал S2–S5. Валюты не складываются. На биржу ордера не идут."
     },
     {
       "bot_id": "three_robots_okx_nasdaq_1h",
