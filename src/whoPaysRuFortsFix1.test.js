@@ -1,7 +1,8 @@
 /**
  * Who-Pays paper_ru_eq / paper_forts fix1 (2026-11-30):
  * drop the old ~2.0M / ~1.5M books (including killcheck) and start from
- * 1 000 000 RUB. paper_crypto_perp and retired sleeves stay as they are.
+ * 1 000 000 RUB. paper_crypto_perp has a later cutoff (12:10Z / 10 000 USDT).
+ * Retired sleeves stay hidden.
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -148,16 +149,14 @@ test("fix1 cutoff is after the 09:34 killcheck prints and is not backdated to Se
   assert.equal(shouldAppendHistoryPoint(RU, "2026-11-30T09:34:04.309325Z"), false);
   assert.equal(shouldAppendHistoryPoint(FORTS, "2026-11-30T09:34:04.311637Z"), false);
   assert.equal(shouldAppendHistoryPoint(RU, WHO_PAYS_FIX1_RESET_FROM), true);
-  assert.equal(shouldAppendHistoryPoint(PERP, "2026-09-19T06:34:49Z"), true);
+  assert.equal(shouldAppendHistoryPoint(PERP, "2026-09-19T06:34:49Z"), false);
   const kept = filterResetPoints(RU, staleHistory().series[RU].points);
   assert.deepEqual(kept, []);
 });
 
-test("stale 2.0M / 1.5M books are replaced by 1 000 000; perp is untouched", () => {
+test("stale 2.0M / 1.5M books are replaced by 1 000 000; perp card stays", () => {
   const latest = staleLatest();
   const hist = staleHistory();
-  const perpBefore = JSON.stringify(hist.series[PERP]);
-  const perpAccBefore = JSON.stringify(latest.accounts.find((a) => a.account_id === "paper_crypto_perp"));
   sanitizeCabinetSnapshot(latest, hist);
 
   const cards = mergePortalAccounts(latest.accounts);
@@ -189,10 +188,10 @@ test("stale 2.0M / 1.5M books are replaced by 1 000 000; perp is untouched", () 
     hist.series[RU].points.some((p) => p.equity >= 1_500_000),
     false,
   );
-  assert.equal(JSON.stringify(hist.series[PERP]), perpBefore);
+  assert.ok(hist.series[PERP]);
   assert.equal(
-    JSON.stringify(latest.accounts.find((a) => a.account_id === "paper_crypto_perp")),
-    perpAccBefore,
+    hist.series[PERP].points.some((p) => p.t.startsWith("2026-09") || Number(p.equity) === 15_000),
+    false,
   );
 });
 
@@ -298,8 +297,9 @@ test("live Pages 1M latest + old 2.0M/1.5M history: unsanitized chart is -50/-33
   const perp = latest.accounts.find((a) => a.account_id === "paper_crypto_perp");
   assert.equal(Number(ru.seed), 1_000_000);
   assert.equal(Number(forts.seed), 1_000_000);
-  assert.equal(perp.seed, undefined);
-  assert.equal(Number(perp.equity), 15_000);
+  assert.ok(perp);
+  assert.equal(perp.venue, "CRYPTO_PERP");
+  assert.equal(Number(perp.seed), 10_000);
 
   const ruPts = resolveEquityPoints(ru, hist);
   const fortsPts = resolveEquityPoints(forts, hist);
@@ -354,7 +354,10 @@ test("sync cannot re-append the 09:34 2.0M / 1.5M prints; post-reset 1M is kept"
   assert.deepEqual(hist.series[FORTS].points, [
     { t: WHO_PAYS_FIX1_RESET_FROM, equity: 1_000_000 },
   ]);
-  assert.equal(hist.series[PERP].points.at(-1).equity, 14416.096504931995);
+  assert.equal(
+    hist.series[PERP].points.some((p) => Number(p.equity) === 15_000 || Number(p.equity) > 14_000),
+    false,
+  );
 
   const live1m = {
     generated_at: "2026-11-30T10:00:00Z",
@@ -429,7 +432,8 @@ test("stale live JSON: fetchCabinetSnapshot shows 1M ru/forts; perp and retired 
     assert.equal(Number(ru.equity), 1_000_000);
     assert.equal(Number(ru.seed), 1_000_000);
     assert.equal(Number(forts.equity), 1_000_000);
-    assert.equal(Number(perp.equity), 14416.096504931995);
+    assert.ok(perp);
+    assert.equal(perp.venue, "CRYPTO_PERP");
     assert.equal(
       snap.latest.accounts.some((a) => a.account_id === WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID),
       false,
@@ -441,13 +445,17 @@ test("stale live JSON: fetchCabinetSnapshot shows 1M ru/forts; perp and retired 
     assert.deepEqual(snap.history.series[RU].points, [
       { t: WHO_PAYS_FIX1_RESET_FROM, equity: 1_000_000 },
     ]);
-    assert.equal(snap.history.series[PERP].points.at(-1).equity, 14416.096504931995);
+    assert.ok(snap.history.series[PERP]);
+    assert.equal(
+      snap.history.series[PERP].points.some((p) => p.t.startsWith("2026-09")),
+      false,
+    );
   } finally {
     globalThis.fetch = prev;
   }
 });
 
-test("tracked latest.json / history.json ru and forts start at 1 000 000; perp remains", () => {
+test("tracked latest.json / history.json ru and forts start at 1 000 000; perp card remains", () => {
   const latest = JSON.parse(readFileSync(join(root, "public/data/latest.json"), "utf8"));
   const history = JSON.parse(readFileSync(join(root, "public/data/history.json"), "utf8"));
   const ru = latest.accounts.find((a) => a.account_id === "paper_ru_eq");
@@ -461,16 +469,17 @@ test("tracked latest.json / history.json ru and forts start at 1 000 000; perp r
   assert.equal(Number(forts.equity), 1_000_000);
   assert.equal(Number(forts.seed), 1_000_000);
   assert.notEqual(Number(perp.equity), 1_000_000);
+  assert.equal(perp.venue, "CRYPTO_PERP");
   assert.deepEqual(history.series[RU].points, [
     { t: WHO_PAYS_FIX1_RESET_FROM, equity: 1_000_000 },
   ]);
   assert.deepEqual(history.series[FORTS].points, [
     { t: WHO_PAYS_FIX1_RESET_FROM, equity: 1_000_000 },
   ]);
-  assert.ok(history.series[PERP].points.length > 1);
+  assert.ok(history.series[PERP]);
   assert.equal(
-    history.series[PERP].points.some((p) => p.t.startsWith("2026-09-19")),
-    true,
+    history.series[PERP].points.some((p) => p.t.startsWith("2026-09")),
+    false,
   );
   applyHistoryResets(history);
   assert.equal(history.series[RU].points.length, 1);

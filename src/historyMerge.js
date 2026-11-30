@@ -47,6 +47,7 @@ export function mergeLatestIntoHistory(hist, latest) {
   // v6b1 reset_from 2026-10-15T17:27:12Z;
   // rf_bonds_rate_cycle reset_from 2026-10-10T08:13:19Z (drop wealth-index 2.44).
   // who_pays paper_ru_eq / paper_forts fix1 reset_from 2026-11-30T09:38:00Z (drop 2.0M / 1.5M).
+  // who_pays paper_crypto_perp fix1 reset_from 2026-11-30T12:10:00Z (drop 15k / killcheck).
   // Drop the old books even if this history.json (or a merge with master) still has them.
   applyHistoryResets(hist);
   for (const a of latest.accounts || []) {

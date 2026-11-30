@@ -117,7 +117,7 @@ test("reset caption shows while the new book has one calendar day", () => {
   assert.equal(historyResetLine({ bot_id: "young_bounce_combo", account_id: "young_bounce_combo" }, V6B1_OLD), "");
 });
 
-test("HISTORY_RESETS lists v6b1, rate-cycle and who_pays ru/forts fix1, not paper_block2 or forts_adr_adaptive", () => {
+test("HISTORY_RESETS lists v6b1, rate-cycle and who_pays ru/forts/perp fix1, not paper_block2 or forts_adr_adaptive", () => {
   assert.deepEqual(
     Object.keys(HISTORY_RESETS).sort(),
     [
@@ -125,10 +125,10 @@ test("HISTORY_RESETS lists v6b1, rate-cycle and who_pays ru/forts fix1, not pape
       V6B1_SERIES_KEY,
       "who_pays::paper_ru_eq",
       "who_pays::paper_forts",
+      "who_pays::paper_crypto_perp",
     ].sort(),
   );
   assert.equal(HISTORY_RESETS[FORTS_ADR_ADAPTIVE_SERIES_KEY], undefined);
-  assert.equal(HISTORY_RESETS["who_pays::paper_crypto_perp"], undefined);
 });
 
 test("rf_bonds_rate_cycle cutoff drops wealth-index 2.44 and keeps the first ruble print", () => {

@@ -375,19 +375,18 @@ test("rf_bonds_rate_cycle: wealth-index 2.44 would explode stitch; reset keeps R
   assert.ok(st.daily.every((row) => row.eq > 1e5));
 });
 
-test("who_pays paper_crypto_perp stitch: join 2026-09-19, no jump", () => {
-  const st = stitchAccount(WHO_PERP);
-  assert.equal(st.ok, true);
-  assert.equal(st.joinDay, "2026-09-19");
-  assert.equal(st.paperStart, "2026-09-19");
-  const gapMs = Date.parse(`${st.paperStart}T00:00:00Z`) - Date.parse(`${st.joinDay}T00:00:00Z`);
-  assert.equal(Math.round(gapMs / 86400000), 0);
-  const paperRows = st.daily.filter((row) => row.segment === "paper");
-  const before = st.daily.filter((row) => row.day < st.paperStart).at(-1);
-  assert.ok(before);
-  assert.ok(Math.abs(paperRows[0].eq - before.eq) < 1e-4);
-  assert.ok(st.daily.every((row) => row.eq < 20000));
-  assert.ok(st.daily.every((row) => row.eq > 10000));
+test("who_pays paper_crypto_perp: after 10k fix1 reset, old 15k backtest is not glued", () => {
+  const paper = stitchPaperPoints(WHO_PERP, null, history);
+  assert.equal(paper[0].t.startsWith("2026-11-30"), true);
+  assert.equal(
+    paper.some((p) => p.t.startsWith("2026-09") || Number(p.equity) === 15_000),
+    false,
+  );
+  const st = stitchEquity(backtestPointsFor(backtests, WHO_PERP), paper);
+  assert.equal(st.ok, false);
+  assert.equal(st.reason, "gap");
+  assert.equal(st.paperStart, "2026-11-30");
+  assert.match(stitchCaption(st), /Склейки нет/);
 });
 
 test("who_pays ru/forts have no tape backtest — one gray line", () => {
@@ -407,7 +406,7 @@ test("who_pays ru/forts have no tape backtest — one gray line", () => {
 });
 
 test("all remaining tester series stitch with history.json within GAP_DAYS", () => {
-  const accounts = SERIES_KEYS.map((k) => {
+  const accounts = SERIES_KEYS.filter((k) => k !== "who_pays::paper_crypto_perp").map((k) => {
     const [bot_id, account_id] = k.split("::");
     return { bot_id, account_id };
   });
@@ -437,7 +436,13 @@ test("sync-equity.mjs does not write backtests.json", () => {
 test("reset_from and chart v2 defaults are untouched", () => {
   assert.deepEqual(
     Object.keys(HISTORY_RESETS).sort(),
-    [RATE_CYCLE_SERIES_KEY, V6B1_SERIES_KEY, "who_pays::paper_ru_eq", "who_pays::paper_forts"].sort(),
+    [
+      RATE_CYCLE_SERIES_KEY,
+      V6B1_SERIES_KEY,
+      "who_pays::paper_ru_eq",
+      "who_pays::paper_forts",
+      "who_pays::paper_crypto_perp",
+    ].sort(),
   );
   assert.equal(DEFAULT_CHART_MODE, "pct");
   assert.equal(DEFAULT_CHART_RANGE, "all");
