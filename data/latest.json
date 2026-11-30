@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-11-30T09:56:46Z",
+  "generated_at": "2026-11-30T10:11:01Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "1000000.0",
-      "updated_utc": "2026-11-30T09:56:42.275827Z",
+      "updated_utc": "2026-11-30T10:10:58.651748Z",
       "positions": []
     },
     {
@@ -36,7 +36,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "1000000.0",
-      "updated_utc": "2026-11-30T09:56:42.278263Z",
+      "updated_utc": "2026-11-30T10:10:58.656154Z",
       "positions": []
     },
     {
@@ -45,7 +45,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "15000.0",
-      "updated_utc": "2026-11-30T09:56:42.280558Z",
+      "updated_utc": "2026-11-30T10:10:58.660391Z",
       "positions": []
     },
     {
@@ -258,20 +258,20 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "338243.6502212721",
-      "cash": "0.45452127202917225",
-      "updated_utc": "2026-11-30T09:02:04Z",
+      "equity": "338940.19871959207",
+      "cash": "1.7314195920290558",
+      "updated_utc": "2026-11-30T10:02:06Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
-          "qty": "121",
-          "avg_px": "1699.0"
+          "qty": "122",
+          "avg_px": "1692.0"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "157623",
+          "qty": "157947",
           "avg_px": "2.1459"
         }
       ],
@@ -2195,6 +2195,10 @@
         {
           "t": "2026-11-30T11:00:00",
           "equity": "338243.65"
+        },
+        {
+          "t": "2026-11-30T12:00:00",
+          "equity": "338940.20"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан, паёв LQDT ноль. На биржу ордера не идут.",
@@ -2203,7 +2207,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-11-30",
-      "pct_return": 12.747883407090699
+      "pct_return": 12.98006623986403
     },
     {
       "bot_id": "cny_mom_h360",
