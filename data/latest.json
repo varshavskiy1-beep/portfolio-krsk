@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-01T21:00:18Z",
+  "generated_at": "2026-12-01T21:17:43Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "988831.77017478",
-      "updated_utc": "2026-12-01T21:00:14.649159Z",
+      "updated_utc": "2026-12-01T21:17:41.112066Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -36,18 +36,9 @@
       "account_id": "paper_forts",
       "venue": "FORTS",
       "currency": "RUB",
-      "equity": "995697.8521998401",
-      "updated_utc": "2026-12-01T21:00:14.658127Z",
-      "positions": [
-        {
-          "position_id": "p_31f43f307953",
-          "symbol": "SiZ6",
-          "side": "long",
-          "qty": "3.0",
-          "avg_px": "82920.1548",
-          "stop_px": "82678.28625"
-        }
-      ],
+      "equity": "995915.1494411201",
+      "updated_utc": "2026-12-01T21:17:41.115212Z",
+      "positions": [],
       "seed": "1000000"
     },
     {
@@ -56,7 +47,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-01T21:00:14.661315Z",
+      "updated_utc": "2026-12-01T21:17:41.119639Z",
       "positions": [],
       "seed": "10000"
     },
@@ -142,7 +133,7 @@
       "seed": "10000",
       "equity": "8639.0447",
       "cash": "-101.35395414379116",
-      "updated_utc": "2026-12-01T21:00:01Z",
+      "updated_utc": "2026-12-01T21:10:01Z",
       "positions": [
         {
           "symbol": "AAPL",
@@ -258,20 +249,20 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "335402.01141396404",
-      "cash": "0.05461396402702906",
-      "updated_utc": "2026-12-01T20:02:05Z",
+      "equity": "335800.51747396396",
+      "cash": "1.4396739640182545",
+      "updated_utc": "2026-12-01T21:02:07Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
           "qty": "118",
-          "avg_px": "1725.5"
+          "avg_px": "1721.4"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "156248",
+          "qty": "156433",
           "avg_px": "2.1466"
         }
       ],
@@ -2335,6 +2326,10 @@
         {
           "t": "2026-12-01T22:00:00",
           "equity": "335402.01"
+        },
+        {
+          "t": "2026-12-01T23:00:00",
+          "equity": "335800.52"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан, паёв LQDT ноль. На биржу ордера не идут.",
@@ -2343,7 +2338,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-01",
-      "pct_return": 11.80067047132134
+      "pct_return": 11.933505824654645
     },
     {
       "bot_id": "cny_mom_h360",
