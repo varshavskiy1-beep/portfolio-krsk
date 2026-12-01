@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-01T00:01:36Z",
+  "generated_at": "2026-12-01T00:16:52Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "999390.3945419999",
-      "updated_utc": "2026-12-01T00:01:32.409345Z",
+      "updated_utc": "2026-12-01T00:16:48.104679Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -37,7 +37,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "1000898.28649408",
-      "updated_utc": "2026-12-01T00:01:32.412942Z",
+      "updated_utc": "2026-12-01T00:16:48.107631Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -47,7 +47,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-01T00:01:32.416034Z",
+      "updated_utc": "2026-12-01T00:16:48.110479Z",
       "positions": [],
       "seed": "10000"
     },
@@ -57,11 +57,20 @@
       "currency": "USDT",
       "seed": "10000",
       "equity": "9311.47",
-      "cash": "9311.47",
-      "updated_utc": "2026-11-30T00:07:25Z",
-      "positions": [],
+      "cash": "8380.32",
+      "updated_utc": "2026-12-01T00:07:10Z",
+      "positions": [
+        {
+          "symbol": "MARSCOINUSDT",
+          "side": "long",
+          "qty": "28216.56819156791",
+          "avg_px": "0.033",
+          "mark": "0.033",
+          "pattern": "listing_dump"
+        }
+      ],
       "note": "Бумага. Young Bounce Combo, Binance spot, старт 10000 USD. На биржу ордера не идут.",
-      "as_of": "2026-11-29"
+      "as_of": "2026-11-30"
     },
     {
       "bot_id": "oac_paper",
@@ -145,7 +154,7 @@
       "seed": "10000",
       "equity": "8639.0447",
       "cash": "-101.35395414379116",
-      "updated_utc": "2026-12-01T00:00:01Z",
+      "updated_utc": "2026-12-01T00:10:01Z",
       "positions": [
         {
           "symbol": "AAPL",
