@@ -17,6 +17,9 @@ import {
   V6B1_BOT_ID,
   WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID,
   WHO_PAYS_US_EQ_ACCOUNT_ID,
+  YOUNG_BOUNCE_ACCOUNT_ID,
+  YOUNG_BOUNCE_ALIASES,
+  YOUNG_BOUNCE_BOT_ID,
   isHiddenPortalAccount,
   isHiddenPortalId,
 } from "./strategyMeta.js";
@@ -34,6 +37,9 @@ const RETIRED_EQUITY_IDS = new Set([
   WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID,
   V6B1_BOT_ID,
   V6B1_ACCOUNT_ID,
+  YOUNG_BOUNCE_BOT_ID,
+  YOUNG_BOUNCE_ACCOUNT_ID,
+  ...YOUNG_BOUNCE_ALIASES,
 ]);
 
 function isRetiredFeedId(id) {

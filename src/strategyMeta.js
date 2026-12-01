@@ -31,8 +31,12 @@ export const WHO_PAYS_CRYPTO_SPOT_SERIES_KEY = `${WHO_PAYS_BOT_ID}::${WHO_PAYS_C
 export const V6B1_BOT_ID = "v6b1";
 export const V6B1_ACCOUNT_ID = "v6b1";
 
+/** Снятый young_bounce_combo: owner KILL 2026-12-01 (CAGR −31.8%, PF 0.07; tester PR #678). */
 export const YOUNG_BOUNCE_BOT_ID = "young_bounce_combo";
 export const YOUNG_BOUNCE_ACCOUNT_ID = "young_bounce_combo";
+export const YOUNG_BOUNCE_SERIES_KEY = `${YOUNG_BOUNCE_BOT_ID}::${YOUNG_BOUNCE_ACCOUNT_ID}`;
+/** Hash/feed aliases that must not resurrect the card. */
+export const YOUNG_BOUNCE_ALIASES = ["young_bounce", "young-bounce", "young-bounce-combo"];
 
 export const OAC_PAPER_BOT_ID = "oac_paper";
 export const OAC_PAPER_ACCOUNT_ID = "oac_paper";
@@ -198,6 +202,9 @@ export const HIDDEN_PORTAL_IDS = new Set([
   WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID,
   V6B1_BOT_ID,
   V6B1_ACCOUNT_ID,
+  YOUNG_BOUNCE_BOT_ID,
+  YOUNG_BOUNCE_ACCOUNT_ID,
+  ...YOUNG_BOUNCE_ALIASES,
 ]);
 
 /** Нормализация bot_id из hash/фида: trim, decode, без query и хвостового /. */
@@ -213,7 +220,6 @@ export function normalizePortalId(id) {
 }
 
 export const BOT_TITLE = {
-  [YOUNG_BOUNCE_BOT_ID]: "Young Bounce Combo",
   [OAC_PAPER_BOT_ID]: "Ядро внимания",
   [DESYATKA_EARN_BOT_ID]: DESYATKA_EARN_TITLE,
   [CYCLE_6040_BOT_ID]: CYCLE_6040_TITLE,
@@ -228,7 +234,6 @@ export const BOT_TITLE = {
 };
 
 export const ACCOUNT_TITLE = {
-  [YOUNG_BOUNCE_ACCOUNT_ID]: "Young Bounce Combo",
   [OAC_PAPER_ACCOUNT_ID]: "Ядро внимания",
   [DESYATKA_EARN_ACCOUNT_ID]: DESYATKA_EARN_TITLE,
   [CYCLE_6040_ACCOUNT_ID]: CYCLE_6040_TITLE,
@@ -280,12 +285,6 @@ export const PAPER_NOT_LIVE_EXCLUDED = new Set([
 
 /** Карточки, которые должны быть на главной даже до публикации счёта в equity-ro. */
 export const PORTAL_SHELLS = [
-  {
-    bot_id: YOUNG_BOUNCE_BOT_ID,
-    account_id: YOUNG_BOUNCE_ACCOUNT_ID,
-    currency: "USDT",
-    seed: "10000",
-  },
   {
     bot_id: OAC_PAPER_BOT_ID,
     account_id: OAC_PAPER_ACCOUNT_ID,
@@ -362,9 +361,6 @@ export function displayTitle(account) {
   if (account.bot_id === OAC_PAPER_BOT_ID || account.account_id === OAC_PAPER_ACCOUNT_ID) {
     return "Ядро внимания";
   }
-  if (account.bot_id === YOUNG_BOUNCE_BOT_ID || account.account_id === YOUNG_BOUNCE_ACCOUNT_ID) {
-    return "Young Bounce Combo";
-  }
   if (account.bot_id === DESYATKA_EARN_BOT_ID || account.account_id === DESYATKA_EARN_ACCOUNT_ID) {
     return DESYATKA_EARN_TITLE;
   }
@@ -407,11 +403,6 @@ export function cardTitle(account) {
   const title = displayTitle(account);
   if (account?.bot_id === OAC_PAPER_BOT_ID || account?.account_id === OAC_PAPER_ACCOUNT_ID) {
     return title === OAC_PAPER_ACCOUNT_ID || title === OAC_PAPER_BOT_ID ? "Ядро внимания" : title;
-  }
-  if (account?.bot_id === YOUNG_BOUNCE_BOT_ID || account?.account_id === YOUNG_BOUNCE_ACCOUNT_ID) {
-    return title === YOUNG_BOUNCE_ACCOUNT_ID || title === YOUNG_BOUNCE_BOT_ID
-      ? "Young Bounce Combo"
-      : title;
   }
   if (account?.bot_id === DESYATKA_EARN_BOT_ID || account?.account_id === DESYATKA_EARN_ACCOUNT_ID) {
     return title === DESYATKA_EARN_ACCOUNT_ID || title === DESYATKA_EARN_BOT_ID
@@ -468,7 +459,6 @@ export function chipLabel(botId) {
   const mayak = mayakSpec(botId);
   if (mayak) return mayak.title;
   if (botId === OAC_PAPER_BOT_ID) return "Ядро внимания";
-  if (botId === YOUNG_BOUNCE_BOT_ID) return "Young Bounce Combo";
   if (botId === DESYATKA_EARN_BOT_ID) return DESYATKA_EARN_TITLE;
   if (botId === CYCLE_6040_BOT_ID) return CYCLE_6040_TITLE;
   if (botId === RF_CONSERVATIVE_BOT_ID) return RF_CONSERVATIVE_TITLE;

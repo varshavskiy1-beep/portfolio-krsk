@@ -106,7 +106,7 @@ test("Finam robot 1 and SPCX/BTC robot 3 stay unhidden", () => {
 
 test("retired robot 2 is not a portal shell and does not come back from the feed", () => {
   const merged = mergePortalAccounts([
-    { bot_id: "young_bounce_combo", account_id: "young_bounce_combo", currency: "USDT", equity: "10000" },
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "USDT", equity: "10000" },
     {
       bot_id: ROBOT2_BOT_ID,
       account_id: ROBOT2_ACCOUNT_ID,
@@ -117,7 +117,7 @@ test("retired robot 2 is not a portal shell and does not come back from the feed
   ]);
   assert.equal(merged.some((a) => a.bot_id === ROBOT2_BOT_ID), false);
   assert.equal(merged.some((a) => a.account_id === ROBOT2_ACCOUNT_ID), false);
-  assert.ok(merged.some((a) => a.bot_id === "young_bounce_combo"));
+  assert.ok(merged.some((a) => a.bot_id === "eth_okx_moex"));
   assert.equal(isHiddenPortalId(ROBOT2_BOT_ID), true);
   assert.equal(isHiddenPortalId(ROBOT2_ACCOUNT_ID), true);
   assert.equal(
@@ -128,7 +128,7 @@ test("retired robot 2 is not a portal shell and does not come back from the feed
 
 test("retired forts_adr_adaptive is not a portal shell and does not come back from the feed", () => {
   const merged = mergePortalAccounts([
-    { bot_id: "young_bounce_combo", account_id: "young_bounce_combo", currency: "USDT", equity: "10000" },
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "USDT", equity: "10000" },
     {
       bot_id: FORTS_ADR_ADAPTIVE_BOT_ID,
       account_id: FORTS_ADR_ADAPTIVE_ACCOUNT_ID,
@@ -140,7 +140,7 @@ test("retired forts_adr_adaptive is not a portal shell and does not come back fr
   ]);
   assert.equal(merged.some((a) => a.bot_id === FORTS_ADR_ADAPTIVE_BOT_ID), false);
   assert.equal(merged.some((a) => a.account_id === FORTS_ADR_ADAPTIVE_ACCOUNT_ID), false);
-  assert.ok(merged.some((a) => a.bot_id === "young_bounce_combo"));
+  assert.ok(merged.some((a) => a.bot_id === "eth_okx_moex"));
   assert.ok(merged.some((a) => a.bot_id === "eth_okx_moex"));
   assert.equal(merged.some((a) => a.bot_id === "forts_adr_static"), false);
   assert.equal(merged.some((a) => a.bot_id === "pump_radar"), false);
@@ -156,52 +156,41 @@ test("retired forts_adr_adaptive is not a portal shell and does not come back fr
 });
 
 test("paper badge is on every account card", () => {
-  assert.equal(showsPaperBadge({ bot_id: "young_bounce_combo", account_id: "young_bounce_combo" }), true);
-  assert.equal(showsPaperBadge({ bot_id: YOUNG_BOUNCE_BOT_ID, account_id: YOUNG_BOUNCE_ACCOUNT_ID }), true);
+  assert.equal(showsPaperBadge({ bot_id: "eth_okx_moex", account_id: "eth_okx_moex" }), true);
+  assert.equal(showsPaperBadge({ bot_id: OAC_PAPER_BOT_ID, account_id: OAC_PAPER_ACCOUNT_ID }), true);
   assert.equal(showsPaperBadge(null), false);
 });
 
-test("displayTitle maps young bounce ids to human title", () => {
-  assert.equal(
-    displayTitle({ bot_id: YOUNG_BOUNCE_BOT_ID, account_id: YOUNG_BOUNCE_ACCOUNT_ID }),
-    "Young Bounce Combo",
-  );
-});
-
-test("mergePortalAccounts adds young bounce shell when absent", () => {
+test("retired young bounce is not a portal shell and does not come back from the feed", () => {
   const merged = mergePortalAccounts([
-    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "RUB", equity: "300000" },
+    {
+      bot_id: YOUNG_BOUNCE_BOT_ID,
+      account_id: YOUNG_BOUNCE_ACCOUNT_ID,
+      currency: "USDT",
+      equity: "9738.22",
+      seed: "10000",
+    },
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "RUB", equity: "308800" },
   ]);
-  const yb = merged.find((a) => a.bot_id === YOUNG_BOUNCE_BOT_ID);
-  assert.ok(yb);
-  assert.equal(yb.account_id, YOUNG_BOUNCE_ACCOUNT_ID);
-  assert.equal(yb.no_data, true);
-  assert.equal(yb.currency, "USDT");
-  assert.equal(yb.seed, "10000");
-  assert.equal(hasAccountData(yb), false);
-});
-
-test("mergePortalAccounts keeps published young bounce account", () => {
-  const published = {
-    bot_id: YOUNG_BOUNCE_BOT_ID,
-    account_id: YOUNG_BOUNCE_ACCOUNT_ID,
-    currency: "USD",
-    equity: "10000",
-    seed: "10000",
-    positions: [],
-  };
-  const merged = mergePortalAccounts([published]);
-  const rows = merged.filter((a) => a.bot_id === YOUNG_BOUNCE_BOT_ID);
-  assert.equal(rows.length, 1);
-  assert.equal(rows[0].no_data, undefined);
-  assert.equal(rows[0].equity, "10000");
-  assert.equal(hasAccountData(rows[0]), true);
+  assert.equal(merged.some((a) => a.bot_id === YOUNG_BOUNCE_BOT_ID), false);
+  assert.equal(merged.some((a) => a.account_id === YOUNG_BOUNCE_ACCOUNT_ID), false);
+  assert.ok(merged.some((a) => a.bot_id === "eth_okx_moex"));
+  assert.equal(isHiddenPortalId(YOUNG_BOUNCE_BOT_ID), true);
+  assert.equal(isHiddenPortalId("young-bounce"), true);
+  assert.equal(
+    isHiddenPortalAccount({ bot_id: YOUNG_BOUNCE_BOT_ID, account_id: YOUNG_BOUNCE_ACCOUNT_ID }),
+    true,
+  );
+  assert.doesNotMatch(
+    displayTitle({ bot_id: YOUNG_BOUNCE_BOT_ID, account_id: YOUNG_BOUNCE_ACCOUNT_ID }),
+    /Young Bounce Combo/,
+  );
 });
 
 test("error + empty equity is no data, never treated as zero", () => {
   const emptySeries = {
-    bot_id: YOUNG_BOUNCE_BOT_ID,
-    account_id: YOUNG_BOUNCE_ACCOUNT_ID,
+    bot_id: OAC_PAPER_BOT_ID,
+    account_id: OAC_PAPER_ACCOUNT_ID,
     currency: "USD",
     seed: "10000",
     error: "mark missing",
@@ -211,14 +200,14 @@ test("error + empty equity is no data, never treated as zero", () => {
   assert.equal(hasAccountData(emptySeries), false);
   assert.equal(hasAccountData({ ...emptySeries, equity: null, equity_curve: [] }), false);
   assert.equal(hasAccountData({ ...emptySeries, equity: undefined }), false);
-  assert.equal(hasAccountData({ bot_id: YOUNG_BOUNCE_BOT_ID, error: "timeout" }), false);
+  assert.equal(hasAccountData({ bot_id: OAC_PAPER_BOT_ID, error: "timeout" }), false);
 });
 
 test("error with equity series still has data", () => {
   assert.equal(
     hasAccountData({
-      bot_id: YOUNG_BOUNCE_BOT_ID,
-      account_id: YOUNG_BOUNCE_ACCOUNT_ID,
+      bot_id: OAC_PAPER_BOT_ID,
+      account_id: OAC_PAPER_ACCOUNT_ID,
       error: "stale mark",
       equity: [{ t: "2026-09-22T00:00:00Z", equity: 10000 }],
     }),
@@ -226,8 +215,8 @@ test("error with equity series still has data", () => {
   );
   assert.equal(
     hasAccountData({
-      bot_id: YOUNG_BOUNCE_BOT_ID,
-      account_id: YOUNG_BOUNCE_ACCOUNT_ID,
+      bot_id: OAC_PAPER_BOT_ID,
+      account_id: OAC_PAPER_ACCOUNT_ID,
       error: "stale mark",
       equity: "10000",
     }),
@@ -244,7 +233,7 @@ test("displayTitle maps oac paper ids to human title", () => {
 
 test("mergePortalAccounts adds oac paper shell when absent", () => {
   const merged = mergePortalAccounts([
-    { bot_id: "young_bounce_combo", account_id: "young_bounce_combo", currency: "USDT", equity: "10000" },
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "USDT", equity: "10000" },
   ]);
   const oac = merged.find((a) => a.bot_id === OAC_PAPER_BOT_ID);
   assert.ok(oac);
@@ -318,16 +307,15 @@ test("oac paper helpers: subtitle, defence, updated line, boxx", () => {
   assert.equal(isOacPaper(account), true);
 });
 
-test("cardTitle never shows raw oac_paper or young_bounce ids", () => {
+test("cardTitle never shows raw oac_paper ids", () => {
   assert.equal(cardTitle({ bot_id: OAC_PAPER_BOT_ID, account_id: OAC_PAPER_ACCOUNT_ID }), "Ядро внимания");
-  assert.equal(
-    cardTitle({ bot_id: YOUNG_BOUNCE_BOT_ID, account_id: YOUNG_BOUNCE_ACCOUNT_ID }),
-    "Young Bounce Combo",
-  );
   assert.equal(displayTitle({ bot_id: OAC_PAPER_BOT_ID, account_id: OAC_PAPER_ACCOUNT_ID }), "Ядро внимания");
   assert.equal(chipLabel(OAC_PAPER_BOT_ID), "Ядро внимания");
-  assert.equal(chipLabel(YOUNG_BOUNCE_BOT_ID), "Young Bounce Combo");
   assert.doesNotMatch(chipLabel("grail_b20_3x"), /Grail B20/);
+  assert.doesNotMatch(
+    cardTitle({ bot_id: YOUNG_BOUNCE_BOT_ID, account_id: YOUNG_BOUNCE_ACCOUNT_ID }),
+    /Young Bounce Combo/,
+  );
 });
 
 test("displayTitle maps desyatka earn ids to Десятка Earn", () => {
@@ -341,7 +329,7 @@ test("displayTitle maps desyatka earn ids to Десятка Earn", () => {
 
 test("mergePortalAccounts adds desyatka earn shell when absent", () => {
   const merged = mergePortalAccounts([
-    { bot_id: "young_bounce_combo", account_id: "young_bounce_combo", currency: "USDT", equity: "10000" },
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "USDT", equity: "10000" },
   ]);
   const row = merged.find((a) => a.bot_id === DESYATKA_EARN_BOT_ID);
   assert.ok(row);
@@ -428,9 +416,9 @@ test("portal bots: id in badge, not under title", () => {
   const oac = { bot_id: OAC_PAPER_BOT_ID, account_id: OAC_PAPER_ACCOUNT_ID };
   assert.equal(accountIdBadge(oac), OAC_PAPER_ACCOUNT_ID);
   assert.equal(underTitleLabel(oac), null);
-  const yb = { bot_id: YOUNG_BOUNCE_BOT_ID, account_id: YOUNG_BOUNCE_ACCOUNT_ID };
-  assert.equal(accountIdBadge(yb), YOUNG_BOUNCE_ACCOUNT_ID);
-  assert.equal(underTitleLabel(yb), null);
+  const eth = { bot_id: ETH_OKX_MOEX_BOT_ID, account_id: ETH_OKX_MOEX_ACCOUNT_ID };
+  assert.equal(accountIdBadge(eth), ETH_OKX_MOEX_CANON_ID);
+  assert.equal(underTitleLabel(eth), null);
   const cyc = { bot_id: CYCLE_6040_BOT_ID, account_id: CYCLE_6040_ACCOUNT_ID };
   assert.equal(accountIdBadge(cyc), CYCLE_6040_ACCOUNT_ID);
   assert.equal(underTitleLabel(cyc), null);
@@ -447,18 +435,18 @@ test("decommissioned grail_b20_3x is hidden from portal accounts", () => {
   assert.equal(isHiddenPortalId("GRAIL_B20_3X"), true);
   assert.equal(isHiddenPortalAccount({ bot_id: "grail_b20_3x", account_id: "grail_b20_3x" }), true);
   const merged = mergePortalAccounts([
-    { bot_id: "young_bounce_combo", account_id: "young_bounce_combo", currency: "USDT", equity: "10000" },
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "USDT", equity: "10000" },
     { bot_id: "grail_b20_3x", account_id: "grail_b20_3x", currency: "USDT", equity: "24440" },
   ]);
   assert.equal(merged.some((a) => a.bot_id === "grail_b20_3x"), false);
   assert.equal(merged.some((a) => a.account_id === "grail_b20_3x"), false);
-  assert.ok(merged.some((a) => a.bot_id === "young_bounce_combo"));
+  assert.ok(merged.some((a) => a.bot_id === "eth_okx_moex"));
   assert.doesNotMatch(cardTitle({ bot_id: "grail_b20_3x", account_id: "grail_b20_3x" }), /Grail B20/);
   assert.equal(cardSubtitle({ bot_id: "grail_b20_3x", account_id: "grail_b20_3x" }), "");
 });
 
 test("non-portal bot still shows account id under title when title differs", () => {
-  assert.equal(underTitleLabel({ bot_id: "young_bounce_combo", account_id: "young_bounce_combo" }), null);
+  assert.equal(underTitleLabel({ bot_id: "eth_okx_moex", account_id: "eth_okx_moex" }), null);
   assert.equal(underTitleLabel({ bot_id: "who_pays", account_id: "paper_us_eq" }), "who_pays");
 });
 
@@ -474,7 +462,7 @@ test("displayTitle maps cycle 60/40 ids to Цикл 60/40", () => {
 
 test("mergePortalAccounts adds cycle 60/40 shell when absent — нет данных, not invented seed", () => {
   const merged = mergePortalAccounts([
-    { bot_id: "young_bounce_combo", account_id: "young_bounce_combo", currency: "USDT", equity: "10000" },
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "USDT", equity: "10000" },
   ]);
   const row = merged.find((a) => a.bot_id === CYCLE_6040_BOT_ID);
   assert.ok(row);
@@ -577,7 +565,7 @@ test("displayTitle maps rf conservative ids to full card title", () => {
 
 test("mergePortalAccounts adds rf conservative shell when absent — нет данных, not invented seed", () => {
   const merged = mergePortalAccounts([
-    { bot_id: "young_bounce_combo", account_id: "young_bounce_combo", currency: "USDT", equity: "10000" },
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "USDT", equity: "10000" },
   ]);
   const row = merged.find((a) => a.bot_id === RF_CONSERVATIVE_BOT_ID);
   assert.ok(row);
@@ -659,7 +647,7 @@ test("rf conservative helpers: subtitle, paper badge, not cycle 60/40", () => {
 
 test("mergePortalAccounts adds four separate Mayak shells when absent — нет данных, seed not hardcoded", () => {
   const merged = mergePortalAccounts([
-    { bot_id: "young_bounce_combo", account_id: "young_bounce_combo", currency: "USDT", equity: "10000" },
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "USDT", equity: "10000" },
   ]);
   const ids = [
     "mayak_imoex_lowvol10",
@@ -718,7 +706,7 @@ test("displayTitle maps rate-cycle ids to full card title", () => {
 
 test("mergePortalAccounts adds rate-cycle shell when absent — нет данных, seed not hardcoded", () => {
   const merged = mergePortalAccounts([
-    { bot_id: "young_bounce_combo", account_id: "young_bounce_combo", currency: "USDT", equity: "10000" },
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "USDT", equity: "10000" },
   ]);
   const row = merged.find((a) => a.bot_id === RF_BONDS_RATE_CYCLE_BOT_ID);
   assert.ok(row);
@@ -770,7 +758,7 @@ test("displayTitle maps yuan-360 ids to Юань 360", () => {
 
 test("mergePortalAccounts adds yuan-360 shell when absent — нет данных, seed not hardcoded", () => {
   const merged = mergePortalAccounts([
-    { bot_id: "young_bounce_combo", account_id: "young_bounce_combo", currency: "USDT", equity: "10000" },
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "USDT", equity: "10000" },
   ]);
   const row = merged.find((a) => a.bot_id === CNY_MOM_H360_BOT_ID);
   assert.ok(row);
@@ -819,7 +807,7 @@ test("displayTitle maps eth-okx ids to ETH по сигналу OKX", () => {
 
 test("mergePortalAccounts adds eth-okx shell when absent — нет данных, seed not hardcoded", () => {
   const merged = mergePortalAccounts([
-    { bot_id: "young_bounce_combo", account_id: "young_bounce_combo", currency: "USDT", equity: "10000" },
+    { bot_id: "oac_paper", account_id: "oac_paper", currency: "USD", equity: "10000" },
   ]);
   const row = merged.find((a) => a.bot_id === ETH_OKX_MOEX_BOT_ID);
   assert.ok(row);
@@ -869,7 +857,7 @@ test("displayTitle maps office-signals ids to Сигналы Офиса · Comon
 
 test("mergePortalAccounts adds office-signals shell when absent — нет данных, seed not hardcoded", () => {
   const merged = mergePortalAccounts([
-    { bot_id: "young_bounce_combo", account_id: "young_bounce_combo", currency: "USDT", equity: "10000" },
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "USDT", equity: "10000" },
   ]);
   const row = merged.find((a) => a.bot_id === OFFICE_SIGNALS_COMON_CNY_BOT_ID);
   assert.ok(row);
@@ -922,7 +910,7 @@ test("displayTitle maps quatro/trio ids to card titles", () => {
 
 test("mergePortalAccounts adds quatro/trio shells when absent — нет данных, seed not hardcoded", () => {
   const merged = mergePortalAccounts([
-    { bot_id: "young_bounce_combo", account_id: "young_bounce_combo", currency: "USDT", equity: "10000" },
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "USDT", equity: "10000" },
   ]);
   const quad = merged.find((a) => a.bot_id === MOEX_QUAD_360_BOT_ID);
   const trio = merged.find((a) => a.bot_id === MOEX_TRIO_360_BOT_ID);

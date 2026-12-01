@@ -259,7 +259,7 @@ test("resolveEquityPoints prefers non-empty equity_curve, else history", () => {
   assert.deepEqual(resolveEquityPoints({ ...account, no_data: true }, history), []);
 });
 
-test("young bounce: equity series at seed stays on 10000, no fake zero", () => {
+test("equity series at seed stays on 10000, no fake zero", () => {
   const points = [
     { t: "2026-09-21T00:00:00Z", equity: 10000 },
     { t: "2026-09-22T00:00:00Z", equity: 10000 },
@@ -278,8 +278,8 @@ test("resolveEquityPoints uses equity field when it is a series", () => {
     { t: "2026-09-23T00:00:00Z", equity: 10000 },
   ];
   const account = {
-    bot_id: "young_bounce_combo",
-    account_id: "young_bounce_combo",
+    bot_id: "oac_paper",
+    account_id: "oac_paper",
     equity: series,
     seed: "10000",
     positions: [],
@@ -290,8 +290,8 @@ test("resolveEquityPoints uses equity field when it is a series", () => {
 
 test("error + empty equity yields no chart points (not a zero line)", () => {
   const account = {
-    bot_id: "young_bounce_combo",
-    account_id: "young_bounce_combo",
+    bot_id: "oac_paper",
+    account_id: "oac_paper",
     error: "feed timeout",
     equity: [],
     seed: "10000",
