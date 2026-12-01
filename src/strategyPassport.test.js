@@ -23,7 +23,6 @@ const latest = JSON.parse(readFileSync(join(root, "public/data/latest.json"), "u
 
 const DISPLAYED = [
   "who_pays",
-  "young_bounce_combo",
   "oac_paper",
   "desyatka_earn_paper",
   "cycle_6040_paper",
@@ -206,6 +205,22 @@ test("unknown bot gets a stub passport, not invented facts", () => {
   assert.deepEqual(errors, []);
 });
 
+test("retired young_bounce_combo has no passport, card or dashboard id", () => {
+  assert.equal(hasAuthoredPassport("young_bounce_combo"), false);
+  assert.equal(authoredPassportIds().includes("young_bounce_combo"), false);
+  assert.equal(displayedBotIds(latest.accounts).includes("young_bounce_combo"), false);
+  assert.equal(isHiddenPortalId("young_bounce_combo"), true);
+  assert.equal(isHiddenPortalId("young-bounce"), true);
+  const stub = getPassport("young_bounce_combo");
+  assert.equal(stub.authored, false);
+  assert.equal(stub.hidden, true);
+  assert.doesNotMatch(stub.title, /Young Bounce/);
+  for (const s of passportUiStrings("young_bounce_combo")) {
+    assert.doesNotMatch(s, /young_bounce/);
+    assert.doesNotMatch(s, /Young Bounce/);
+  }
+});
+
 test("retired v6b1 has no passport, card or dashboard id", () => {
   assert.equal(hasAuthoredPassport("v6b1"), false);
   assert.equal(authoredPassportIds().includes("v6b1"), false);
@@ -300,10 +315,6 @@ test("known facts stay tied to snapshot or pack, not invented numbers", () => {
   const who = getPassport("who_pays");
   assert.equal(who.parameters.find((r) => r.name === "Начальный капитал счетов").known, false);
   assert.match(who.parameters.find((r) => r.name === "Условие допуска сделки").value, /S2–S5/);
-
-  const yb = getPassport("young_bounce_combo");
-  assert.match(yb.parameters.find((r) => r.name === "Фильтр имён").value, /25–90/);
-  assert.match(yb.parameters.find((r) => r.name === "Выход").value, /10 дней/);
 
   const de = getPassport("desyatka_earn_paper");
   assert.equal(de.title, "Десятка Earn");

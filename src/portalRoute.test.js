@@ -64,6 +64,16 @@ test("hash #/s/v6b1 is a blocked strategy route", () => {
   assert.equal(isHiddenPortalId("v6b1"), true);
 });
 
+test("hash #/s/young_bounce_combo and aliases are blocked strategy routes", () => {
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/young_bounce_combo")), true);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/YOUNG_BOUNCE_COMBO")), true);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/young-bounce")), true);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/young_bounce")), true);
+  assert.equal(isHiddenPortalId("young_bounce_combo"), true);
+  assert.equal(isHiddenPortalId("young-bounce"), true);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/oac_paper")), false);
+});
+
 test("blocked hash has no authored passport and no Grail title", () => {
   assert.equal(hasAuthoredPassport("grail_b20_3x"), false);
   const p = getPassport("grail_b20_3x", "не должен попасть в UI");
