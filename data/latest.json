@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-02T16:55:11Z",
+  "generated_at": "2026-12-02T17:16:25Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "979883.7888526701",
-      "updated_utc": "2026-12-02T16:55:07.581204Z",
+      "updated_utc": "2026-12-02T17:16:22.949688Z",
       "positions": [
         {
           "position_id": "p_c45659ad70b7",
@@ -54,7 +54,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "993826.1035295201",
-      "updated_utc": "2026-12-02T16:55:07.584812Z",
+      "updated_utc": "2026-12-02T17:16:22.952922Z",
       "positions": [
         {
           "position_id": "p_25decdfd3b66",
@@ -73,7 +73,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-02T16:55:07.587925Z",
+      "updated_utc": "2026-12-02T17:16:22.960206Z",
       "positions": [],
       "seed": "10000"
     },
@@ -84,7 +84,7 @@
       "seed": "10000",
       "equity": "10000.0",
       "cash": "10000.0",
-      "updated_utc": "2026-12-02T16:50:01Z",
+      "updated_utc": "2026-12-02T17:10:01Z",
       "positions": [],
       "note": "Бумага. «Десятка Earn», акции США, старт 10000 USD. На биржу ордера не идут."
     },
@@ -138,21 +138,21 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "338022.7831419961",
-      "cash": "1.2811419960275998",
-      "updated_utc": "2026-12-02T16:02:04Z",
+      "equity": "337408.872309516",
+      "cash": "0.11480951602756162",
+      "updated_utc": "2026-12-02T17:02:05Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
-          "qty": "120",
-          "avg_px": "1700.0"
+          "qty": "119",
+          "avg_px": "1706.0"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "157395",
-          "avg_px": "2.1476"
+          "qty": "157117",
+          "avg_px": "2.1475"
         }
       ],
       "history": [
@@ -2295,6 +2295,10 @@
         {
           "t": "2026-12-02T18:00:00",
           "equity": "338022.78"
+        },
+        {
+          "t": "2026-12-02T19:00:00",
+          "equity": "337408.87"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан, паёв LQDT ноль. На биржу ордера не идут.",
@@ -2303,7 +2307,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-02",
-      "pct_return": 12.674261047332024
+      "pct_return": 12.469624103172006
     },
     {
       "bot_id": "cny_mom_h360",
@@ -7394,6 +7398,34 @@
       "go_used_rub": 82468.13,
       "go_pct": 8.19,
       "collateral_coverage_x": 11.36
+    },
+    {
+      "bot_id": "moex_crypto_wave",
+      "account_id": "moex_crypto_wave",
+      "canonical_id": "MOEX_CRYPTO_PERP_TS1_LO_v1",
+      "currency": "RUB",
+      "seed": "500000",
+      "equity": "499951.01",
+      "cash": "10001.84",
+      "updated_utc": "2026-12-02T17:06:27Z",
+      "positions": [
+        {
+          "symbol": "LQDT",
+          "side": "long",
+          "qty": "228138",
+          "avg_px": "2.1476",
+          "mark": "2.1476"
+        }
+      ],
+      "history": [
+        {
+          "t": "2026-12-02",
+          "equity": 499951.01
+        }
+      ],
+      "note": "Бумага. «Крипто-Волна MOEX» (4 вечных крипто-фьючерса *USDF, Long-Only, 3 транша, 0,50× + VolTarget, залог в LQDT), старт 500 000 RUB. На биржу ордера не идут.",
+      "as_of": "2026-12-02",
+      "regime": "LQDT_PARK"
     }
   ],
   "manifest": [
@@ -7452,6 +7484,10 @@
     {
       "bot_id": "moex_trio_360_clean_v1",
       "logic": "РФ, бумага, старт 1 000 000 ₽. «Трио-360 · Всепогодный»: только MOEX без внешних фидов, 100% залог в ближних ОФЗ-ПД <= 1 г. (auto-cover, дисконт 7%), 3 фьючерсных рукава — CR (F2/F1 10%/8%), мини-MXI и GLDRUBF (360ч, ±0,50%, вых 0, VT Профиль B), суточный Inverse-Vol + портфельный VT 13%, потолок ГО <= 45%. На биржу ордера не идут."
+    },
+    {
+      "bot_id": "moex_crypto_wave",
+      "logic": "РФ, бумага, старт 500 000 ₽. «Крипто-Волна MOEX» (MOEX_CRYPTO_PERP_TS1_LO_v1): 4 вечных крипто-фьючерса MOEX (BTCUSDF 35% / ETHUSDF 30% / SOLUSDF 20% / XRPUSDF 15%), Long-Only, сигнал 24/7 OKX 1Dutc (SMA60 + EMA10 + Wilder PSAR, 3 транша выхода, аварийный fallback MOEX-5D), масштаб 0,50× + VolTarget shift(1), Funding Guard >+15% к RUSFAR, 100% капитала и залога в LQDT@TQBR (дисконт 10%). На биржу ордера не идут."
     }
   ]
 }
