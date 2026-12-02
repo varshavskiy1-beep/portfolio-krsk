@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-02T15:27:10Z",
+  "generated_at": "2026-12-02T15:41:18Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "979883.7888526701",
-      "updated_utc": "2026-12-02T15:27:07.638946Z",
+      "updated_utc": "2026-12-02T15:41:14.182805Z",
       "positions": [
         {
           "position_id": "p_c45659ad70b7",
@@ -36,6 +36,14 @@
           "qty": "2309.0",
           "avg_px": "106.31313",
           "stop_px": "105.984375"
+        },
+        {
+          "position_id": "p_585c2aeafe7c",
+          "symbol": "NVTK",
+          "side": "short",
+          "qty": "248.0",
+          "avg_px": "985.1072",
+          "stop_px": "988.114125"
         }
       ],
       "seed": "1000000"
@@ -46,7 +54,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "993826.1035295201",
-      "updated_utc": "2026-12-02T15:27:07.643645Z",
+      "updated_utc": "2026-12-02T15:41:14.185067Z",
       "positions": [
         {
           "position_id": "p_25decdfd3b66",
@@ -65,7 +73,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-02T15:27:07.647587Z",
+      "updated_utc": "2026-12-02T15:41:14.187167Z",
       "positions": [],
       "seed": "10000"
     },
@@ -76,7 +84,7 @@
       "seed": "10000",
       "equity": "10000.0",
       "cash": "10000.0",
-      "updated_utc": "2026-12-02T15:20:01Z",
+      "updated_utc": "2026-12-02T15:40:01Z",
       "positions": [],
       "note": "Бумага. «Десятка Earn», акции США, старт 10000 USD. На биржу ордера не идут."
     },
@@ -6406,9 +6414,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1006224.08",
+      "equity": "1006582.10",
       "cash": "6906.02",
-      "updated_utc": "2026-12-02T15:22:05Z",
+      "updated_utc": "2026-12-02T15:40:07Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -6417,10 +6425,10 @@
           "side": "long",
           "qty": "1053",
           "signed_qty": 1053,
-          "value_rub": 999318.06,
+          "value_rub": 999676.08,
           "status": "ok",
-          "avg_px": "949.02",
-          "mark": "949.02"
+          "avg_px": "949.36",
+          "mark": "949.36"
         },
         {
           "symbol": "CRZ6",
@@ -6671,6 +6679,10 @@
         {
           "t": "2026-12-02T15:00:00Z",
           "equity": 1006224.08
+        },
+        {
+          "t": "2026-12-02T15:40:07Z",
+          "equity": 1006582.1
         }
       ],
       "equity_curve": [
@@ -6869,6 +6881,10 @@
         {
           "t": "2026-12-02T15:00:00Z",
           "equity": "1006224.08"
+        },
+        {
+          "t": "2026-12-02T15:40:07Z",
+          "equity": "1006582.10"
         }
       ],
       "note": "Бумага. «Кватро-360 Ставка и Крипта» (CR, IMOEXF, GLDRUBF, EH под 100% залог ближних ОФЗ <= 1 г.), старт 1 000 000 RUB. На биржу ордера не идут.",
@@ -6876,12 +6892,12 @@
       "cash_rub": 6906.02,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1053,
-      "ofz_value_rub": 999318.06,
-      "pct_return": 0.6224,
+      "ofz_value_rub": 999676.08,
+      "pct_return": 0.6582,
       "as_of": "2026-12-02",
       "go_used_rub": 118611.83,
-      "go_pct": 11.79,
-      "collateral_coverage_x": 7.89
+      "go_pct": 11.78,
+      "collateral_coverage_x": 7.9
     },
     {
       "bot_id": "moex_trio_360_clean_v1",
