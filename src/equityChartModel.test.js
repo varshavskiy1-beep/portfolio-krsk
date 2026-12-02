@@ -607,6 +607,51 @@ test("office signals comon cny: line comes only from account.history, replay ser
   assert.deepEqual(resolveEquityPoints(shell, { series: {} }), []);
 });
 
+test("moex crypto wave: snapshot history wins over stored series; empty history falls back", () => {
+  const account = {
+    bot_id: "moex_crypto_wave",
+    account_id: "moex_crypto_wave",
+    currency: "RUB",
+    equity: "499951.01",
+    seed: "500000",
+    history: [{ t: "2026-12-02", equity: 499951.01 }],
+    positions: [{ symbol: "LQDT", side: "long", qty: "228138", mark: "2.1476" }],
+  };
+  assert.equal(lastEquityValue(account), 499951.01);
+  const points = resolveEquityPoints(account, {
+    series: {
+      "moex_crypto_wave::moex_crypto_wave": {
+        points: [{ t: "2026-12-02T17:06:27Z", equity: 499951.01 }],
+      },
+    },
+  });
+  assert.equal(points.length, 1);
+  assert.equal(points[0].t, "2026-12-02");
+  assert.equal(Number(points[0].equity), 499951.01);
+  const pct = buildSeries(points, 500000, "pct");
+  assert.equal(pct.length, 1);
+  assert.ok(Math.abs(pct[0].value + 0.009798) < 1e-6);
+
+  const noHist = { ...account, history: [] };
+  const fallback = resolveEquityPoints(noHist, {
+    series: {
+      "moex_crypto_wave::moex_crypto_wave": {
+        points: [{ t: "2026-12-02T17:06:27Z", equity: 499951.01 }],
+      },
+    },
+  });
+  assert.equal(fallback.length, 1);
+  assert.equal(fallback[0].t, "2026-12-02T17:06:27Z");
+
+  const shell = {
+    bot_id: "moex_crypto_wave",
+    account_id: "moex_crypto_wave",
+    currency: "RUB",
+    no_data: true,
+  };
+  assert.deepEqual(resolveEquityPoints(shell, { series: {} }), []);
+});
+
 test("v6b1 historyReset: resolveEquityPoints drops pre-reset history and keeps 10000", () => {
   // historyReset cutoff still keyed to v6b1 even after portal card retirement
   const account = {

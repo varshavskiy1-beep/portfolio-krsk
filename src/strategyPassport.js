@@ -10,6 +10,7 @@ import {
   cnyMomFuturesSnapshotLine,
   hasCnyMomAccountLine,
 } from "./cnyMomCard.js";
+import { hasMoexCryptoWaveAccountLine } from "./moexCryptoWaveCard.js";
 import { hasMoexMulti360AccountLine } from "./moexMulti360Card.js";
 import { parseFeedNumber } from "./rateCycleCard.js";
 import {
@@ -20,6 +21,10 @@ import {
   ETH_OKX_MOEX_LOGIC,
   MAYAK_ACCOUNTS,
   MAYAK_COMMON_LOGIC,
+  MOEX_CRYPTO_WAVE_ACCOUNT_ID,
+  MOEX_CRYPTO_WAVE_BOT_ID,
+  MOEX_CRYPTO_WAVE_CANON_ID,
+  MOEX_CRYPTO_WAVE_LOGIC,
   MOEX_QUAD_360_ACCOUNT_ID,
   MOEX_QUAD_360_BOT_ID,
   MOEX_QUAD_360_CANON_ID,
@@ -33,6 +38,7 @@ import {
   RF_BONDS_RATE_CYCLE_CANON_ID,
   RF_BONDS_RATE_CYCLE_LOGIC,
   isHiddenPortalId,
+  isMoexCryptoWave,
   isMoexQuad360,
   isMoexTrio360,
   mergePortalAccounts,
@@ -1197,6 +1203,138 @@ const PASSPORTS = {
     }),
   },
 
+  moex_crypto_wave: {
+    botId: MOEX_CRYPTO_WAVE_BOT_ID,
+    title: "Крипто-Волна MOEX",
+    accounts: [{ botId: MOEX_CRYPTO_WAVE_BOT_ID, accountId: MOEX_CRYPTO_WAVE_ACCOUNT_ID, currency: "RUB" }],
+    essence: {
+      paragraphs: [
+        "Ловим только растущие дневные волны четырёх ликвидных вечных крипто-фьючерсов Мосбиржи (BTCUSDF 35%, ETHUSDF 30%, SOLUSDF 20%, XRPUSDF 15%; TRXUSDF исключён из-за низкой ликвидности) тремя траншами. В боковиках и криптозиме 100% капитала работает в LQDT (RUSFAR − 0,4%), что компенсирует ~75% стоимости фандинга SWAPRATE при удержании лонга.",
+        "Сигнал — каузальные дневные свечи 24/7 (OKX REST v5, bar=1Dutc, confirm=1), индикаторы SMA(60) + EMA(10) + Wilder PSAR(0.02, 0.20). Аварийный fallback при недоступности OKX дольше 24 ч — автономный расчёт на 5-дневках MOEX (SMA43 / EMA7 / PSAR / 4 бара EMA).",
+        "Это бумажный рублёвый счёт кабинета (Pre-Live soak 4–8 недель, ENABLE_EXCHANGE_ORDERS=0). Ожидаемый стартовый капитал 500 000 ₽. Стартовый капитал и NAV берём только из снимка. Пока идентификатора нет или поле equity пустое, кабинет показывает «нет данных». Главный график — поле history бумажной книги. Номинал фьючерсов BTCUSDF / ETHUSDF / SOLUSDF / XRPUSDF к эквити повторно не прибавляем: equity уже полный NAV (рублёвый остаток плюс паи LQDT после вариационной маржи и SWAPRATE). Live и live-кластер не используются, кнопки ордеров нет. На биржу ордера не идут.",
+        "Проверенные окна — исторический replay канона и движка @ 7e3ccc8, не кривая кабинета и не live. 7 лет (2020-01 → 2026-12, реальный RUSFAR(t)): CAGR +25,05%, MaxDD −8,89%, MAR 2,82, Sharpe 2,27, альфа сверх LQDT +11,22 п.п., IS/OOS +23,9% / +26,2%, 7/7 лет в плюсе; стресс 2× комиссий +24,94% / −8,95%. 1 год срочных крипто-фьючерсов MOEX (2025-11 → 2026-12, медвежий рынок BTC −34% / ETH −44%): +20,72% (CAGR +20,0%), MaxDD −3,11%, Sharpe 2,57 против LQDT +15,87%. 50 живых торговых дней вечных *USDF (2026-09-22 → 2026-12-01, обвал корзины −35,3%): бумага canon_4 с VolTarget 500 000 → 507 648 ₽ (+1,53%), MaxDD −0,98%, макс. ГО 3,01%, расхождение с тенью −0,03 п.п., ParityError = нет. Форвардный бумажный счёт кабинета эти числа не повторяет.",
+      ],
+    },
+    decisionSteps: [
+      "Держать корзину только из четырёх контрактов: BTCUSDF 35%, ETHUSDF 30%, SOLUSDF 20%, XRPUSDF 15%. TRXUSDF не включать.",
+      "Раз в сутки читать каузальные дневные свечи OKX 24/7 (bar=1Dutc, confirm=1) и считать SMA(60) + EMA(10) + Wilder PSAR(0.02, 0.20). Если OKX недоступен дольше 24 ч — считать аварийный fallback на 5-дневках MOEX (SMA43 / EMA7 / PSAR / 4 бара EMA).",
+      "Вход 3/3 слота Long-Only: EMA(10) пересекает SMA(60) снизу вверх и PSAR подтверждает под свечой (confirm). Сигналы выходных и праздников агрегировать на открытие следующего торгового дня MOEX (10:25 МСК).",
+      "Выходить по 1/3: (1) PSAR переворачивается над свечой; (2) пять подряд дневных закрытий ниже EMA(10); (3) обратный крест EMA(10) < SMA(60) плюс PSAR над свечой закрывает остаток.",
+      "В боковике и криптозиме держать 100% капитала в LQDT@TQBR (98% паи + 2% рублёвый буфер). Дисконт залога LQDT 10%; без дисконта вход fail-closed.",
+      "Масштаб позиции: базовая загрузка 0,50× капитала плюс сглаживающий оверлей EQUITY_VOL_TARGETING_OVERLAY_v1 (k=0,90, [0,20..1,50], каузальный shift(1)). Мёртвая зона ребаланса 25%, монотонность частичного выхода.",
+      "Funding Guard: если 10-дневный спред SWAPRATE_ann − RUSFAR > +15,0%, новые входы по контракту блокируются; открытые доводятся штатными выходами.",
+      "Таймеры Пн–Пт МСК: 10:25 morning-exec (сигналы и бумажные сделки) и 20:30 eod-mark (клиринг SETTLEPRICE/SWAPRATE, переоценка LQDT, тень shadow_canon и контроль паритета).",
+      "На биржу ордера не отправляются. Live, брокер и Автоследование не используются.",
+    ],
+    parameters: [
+      param("Режим", "бумага", "Ордера на живую биржу не отправляются. ENABLE_EXCHANGE_ORDERS=0, Pre-Live soak 4–8 недель. Live и live-кластер не используются."),
+      param("Рынок", "4 вечных крипто-фьючерса MOEX (*USDF) и залог LQDT", MOEX_CRYPTO_WAVE_LOGIC),
+      param(
+        "Канон (документация)",
+        MOEX_CRYPTO_WAVE_CANON_ID,
+        "Идентификатор канона на карточке мелким бейджем (frozen_moex_crypto_perp_ts1_lo_v1.json). Ссылок на аудит на карточке нет.",
+      ),
+      param(
+        "Корзина",
+        "BTCUSDF 35% / ETHUSDF 30% / SOLUSDF 20% / XRPUSDF 15%",
+        "Только лонг. TRXUSDF исключён из-за низкой ликвидности.",
+      ),
+      param(
+        "Сторона и транши",
+        "Long-Only, 3 транша",
+        "Вход 3/3. Выход по 1/3: PSAR / 5×EMA / REV. Шорты не используются.",
+      ),
+      param(
+        "Сигнал",
+        "SMA(60) + EMA(10) + Wilder PSAR(0.02, 0.20), 24/7 OKX 1Dutc",
+        "Каузальные дневные свечи OKX REST v5, confirm=1. Сигналы выходных и праздников агрегируются на 10:25 МСК.",
+      ),
+      param(
+        "Аварийный fallback",
+        "5-дневки MOEX: SMA43 / EMA7 / PSAR / 4 бара EMA",
+        "Только если OKX недоступен дольше 24 ч.",
+      ),
+      param(
+        "Масштаб и волатильность",
+        "0,50× + EQUITY_VOL_TARGETING_OVERLAY_v1, shift(1)",
+        "k=0,90, диапазон [0,20..1,50], каузальный лаг 1 день. Плечо выше 0,75× не используется.",
+      ),
+      param(
+        "Залог LQDT@TQBR",
+        "98% паи + 2% рубли, дисконт 10%",
+        "LQDT_COLLATERAL_HAIRCUT=0.10, fail-closed при отсутствии дисконта. В боковике и криптозиме 100% капитала в LQDT.",
+      ),
+      param(
+        "Funding Guard",
+        "10-дневный спред SWAPRATE_ann − RUSFAR > +15,0%",
+        "Новые входы по контракту блокируются. Открытые лонги доводятся штатными выходами.",
+      ),
+      param(
+        "Издержки бумажной книги",
+        "LQDT 1 б.п./сторона, фьючерсы 3 б.п./сторона",
+        "Мёртвая зона ребаланса 25%, монотонность частичного выхода.",
+      ),
+      param(
+        "Расписание таймеров (Пн–Пт, МСК)",
+        "10:25 morning-exec · 20:30 eod-mark",
+        "Утро: сигналы и бумажные сделки. Вечер: клиринг SETTLEPRICE/SWAPRATE, переоценка LQDT, тень shadow_canon и контроль паритета.",
+      ),
+      param(
+        "Проверенный replay 7 лет (не живая доходность)",
+        "2020-01 → 2026-12: CAGR +25,05%, MaxDD −8,89%, MAR 2,82, Sharpe 2,27, 7/7 лет в плюсе",
+        "Реальный RUSFAR(t). Альфа сверх LQDT +11,22 п.п., IS/OOS +23,9% / +26,2%. Стресс 2× комиссий: +24,94% / −8,95%. Исторический replay канона @ 7e3ccc8, не форвардная бумага кабинета и не live.",
+      ),
+      param(
+        "Проверенный replay 1 год срочных MOEX (не живая доходность)",
+        "2025-11 → 2026-12: +20,72% (CAGR +20,0%), MaxDD −3,11%, Sharpe 2,57",
+        "Медвежий рынок BTC −34% / ETH −44% против LQDT +15,87%. Исторический replay, не кривая кабинета и не live.",
+      ),
+      param(
+        "Проверенный replay 50д вечных *USDF (не живая доходность)",
+        "2026-09-22 → 2026-12-01: бумага +1,53%, MaxDD −0,98%, макс. ГО 3,01%",
+        "Обвал корзины −35,3%. canon_4 с VolTarget: 500 000 → 507 648 ₽. Расхождение с тенью −0,03 п.п., ParityError = нет. Короткая живая история вечных *USDF на MOEX (с 22.09.2026). Исторический replay, не кривая кабинета и не live.",
+      ),
+      param(
+        "Заявки на биржу",
+        "не используются",
+        "Кнопки Live нет. Ордера на живую биржу не уходят.",
+      ),
+      gap(
+        "Начальный капитал",
+        "Приходит в снимке. Ожидается 500 000 ₽. Пока id нет или equity пустой — на карточке «нет данных», сумму не подставляем.",
+      ),
+      param("Валюта счёта", "RUB", "Каноническая валюта кабинета для этого счёта, не USD и не USDT. Суммы в ₽."),
+      param(
+        "Эквити",
+        "NAV бумажной книги",
+        "Линия карточки из поля history счёта в снимке, с фоллбэком на накопленный ряд history.json. Номинал фьючерсов *USDF к equity не прибавляется. Исторический replay на главный график не клеим.",
+      ),
+      param(
+        "Источник данных кабинета",
+        "снимок кабинета, схема equity_ro.v1",
+        "Идентификатор счёта moex_crypto_wave. Цифры — из accounts[]. Пока объекта нет или equity пустой — «нет данных».",
+      ),
+    ],
+    risk: {
+      paragraphs: [
+        "Бумажный счёт, не торговая рекомендация. Лонги четырёх вечных крипто-фьючерсов и залог LQDT не гарантируют доходность.",
+        "Цифры трёх контуров — исторический replay канона @ 7e3ccc8, не live и не кривая кабинета. Короткая живая история вечных *USDF на MOEX (с 22.09.2026). Риск высокого SWAPRATE закрыт залогом LQDT и Funding Guard. Пока объекта нет или equity пустой — «нет данных».",
+        "Стратегии не приписывать шорты, TRXUSDF, плечо выше 0,75× или live-торговлю.",
+      ],
+      items: [
+        "Режим: только бумага, без live-кластера и без брокера.",
+        "Пока id нет в снимке или equity пустой: «нет данных», не ноль.",
+        "Только Long-Only; TRXUSDF исключён.",
+        "Номинал фьючерсов *USDF к эквити не прибавляется.",
+        "Исторический replay отдельно от форвардной бумаги кабинета.",
+        "Ставка проскальзывания сверх бумажных издержек канона: нет данных.",
+      ],
+    },
+    testing: paperTesting({
+      extra: ["журнал сделок форвардного бумажного счёта кабинета после появления объекта в снимке"],
+    }),
+  },
+
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((spec) => [spec.bot_id, mayakPassport(spec)])),
 };
 
@@ -1243,6 +1381,23 @@ export function authoredPassportIds() {
 export function hasAuthoredPassport(botId) {
   if (isHiddenPortalId(botId)) return false;
   return Boolean(PASSPORTS[botId]);
+}
+
+function applyMoexCryptoWaveAccountToPassport(passport, account) {
+  if (!account || passport.botId !== MOEX_CRYPTO_WAVE_BOT_ID || !isMoexCryptoWave(account)) {
+    return passport;
+  }
+  const copy = {
+    ...passport,
+    parameters: passport.parameters.map((row) => ({ ...row })),
+  };
+  const seedN = parseFeedNumber(account.seed);
+  const seedRow = copy.parameters.find((row) => row.name === "Начальный капитал");
+  if (seedRow && seedN != null && hasMoexCryptoWaveAccountLine(account)) {
+    seedRow.known = true;
+    seedRow.value = `${formatMoneyRu(seedN, "RUB")} ₽`;
+  }
+  return copy;
 }
 
 function applyMoexMulti360AccountToPassport(passport, account) {
@@ -1315,6 +1470,7 @@ export function getPassport(botId, fallbackLogic = "", account = null) {
     if (botId === MOEX_QUAD_360_BOT_ID || botId === MOEX_TRIO_360_BOT_ID) {
       return applyMoexMulti360AccountToPassport(base, account);
     }
+    if (botId === MOEX_CRYPTO_WAVE_BOT_ID) return applyMoexCryptoWaveAccountToPassport(base, account);
     return base;
   }
   return stubPassport(botId, fallbackLogic);

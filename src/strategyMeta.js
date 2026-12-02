@@ -118,6 +118,16 @@ export const MOEX_TRIO_360_CURRENCY = "RUB";
 export const MOEX_TRIO_360_LOGIC =
   "MOEX FORTS ЕДП, 3 фьючерса (CR, MXI, GLDRUBF) под 100% залог ближних ОФЗ ≤ 1 г., без внешних фидов, старт 1 000 000 ₽. На биржу ордера не идут.";
 
+/** Paper id: moex_crypto_wave. Бумажный рублёвый счёт. Канон: MOEX_CRYPTO_PERP_TS1_LO_v1. Пока нет в accounts[] или equity пустой — «нет данных». */
+export const MOEX_CRYPTO_WAVE_BOT_ID = "moex_crypto_wave";
+export const MOEX_CRYPTO_WAVE_ACCOUNT_ID = "moex_crypto_wave";
+export const MOEX_CRYPTO_WAVE_SERIES_KEY = `${MOEX_CRYPTO_WAVE_BOT_ID}::${MOEX_CRYPTO_WAVE_ACCOUNT_ID}`;
+export const MOEX_CRYPTO_WAVE_TITLE = "Крипто-Волна MOEX";
+export const MOEX_CRYPTO_WAVE_CANON_ID = "MOEX_CRYPTO_PERP_TS1_LO_v1";
+export const MOEX_CRYPTO_WAVE_CURRENCY = "RUB";
+export const MOEX_CRYPTO_WAVE_LOGIC =
+  "РФ, 4 вечных крипто-фьючерса MOEX (*USDF), Long-Only 0,50× + VolTarget, залог в LQDT, старт 500 000 ₽. На биржу ордера не идут.";
+
 /**
  * Семейство бумажных счетов «Маяк». Четыре отдельные карточки.
  * Стартовый капитал не зашит: только поле seed из accounts[] снимка.
@@ -236,6 +246,7 @@ export const BOT_TITLE = {
   [OFFICE_SIGNALS_COMON_CNY_BOT_ID]: OFFICE_SIGNALS_COMON_CNY_TITLE,
   [MOEX_QUAD_360_BOT_ID]: MOEX_QUAD_360_TITLE,
   [MOEX_TRIO_360_BOT_ID]: MOEX_TRIO_360_TITLE,
+  [MOEX_CRYPTO_WAVE_BOT_ID]: MOEX_CRYPTO_WAVE_TITLE,
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((s) => [s.bot_id, s.title])),
 };
 
@@ -251,6 +262,8 @@ export const ACCOUNT_TITLE = {
   [MOEX_QUAD_360_BOT_ID]: MOEX_QUAD_360_TITLE,
   [MOEX_TRIO_360_ACCOUNT_ID]: MOEX_TRIO_360_TITLE,
   [MOEX_TRIO_360_BOT_ID]: MOEX_TRIO_360_TITLE,
+  [MOEX_CRYPTO_WAVE_ACCOUNT_ID]: MOEX_CRYPTO_WAVE_TITLE,
+  [MOEX_CRYPTO_WAVE_BOT_ID]: MOEX_CRYPTO_WAVE_TITLE,
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((s) => [s.account_id, s.title])),
 };
 
@@ -267,6 +280,7 @@ export const ACCOUNT_SUBTITLE = {
   [OFFICE_SIGNALS_COMON_CNY_BOT_ID]: OFFICE_SIGNALS_COMON_CNY_LOGIC,
   [MOEX_QUAD_360_BOT_ID]: MOEX_QUAD_360_LOGIC,
   [MOEX_TRIO_360_BOT_ID]: MOEX_TRIO_360_LOGIC,
+  [MOEX_CRYPTO_WAVE_BOT_ID]: MOEX_CRYPTO_WAVE_LOGIC,
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((s) => [s.bot_id, s.subtitle])),
 };
 
@@ -284,6 +298,8 @@ export const PAPER_NOT_LIVE_EXCLUDED = new Set([
   MOEX_QUAD_360_ACCOUNT_ID,
   MOEX_TRIO_360_BOT_ID,
   MOEX_TRIO_360_ACCOUNT_ID,
+  MOEX_CRYPTO_WAVE_BOT_ID,
+  MOEX_CRYPTO_WAVE_ACCOUNT_ID,
   ...MAYAK_BOT_IDS,
 ]);
 
@@ -342,6 +358,11 @@ export const PORTAL_SHELLS = [
     account_id: MOEX_TRIO_360_ACCOUNT_ID,
     currency: MOEX_TRIO_360_CURRENCY,
   },
+  {
+    bot_id: MOEX_CRYPTO_WAVE_BOT_ID,
+    account_id: MOEX_CRYPTO_WAVE_ACCOUNT_ID,
+    currency: MOEX_CRYPTO_WAVE_CURRENCY,
+  },
 ];
 
 export function accountKey(a) {
@@ -382,6 +403,7 @@ export function displayTitle(account) {
   }
   if (isMoexQuad360(account)) return MOEX_QUAD_360_TITLE;
   if (isMoexTrio360(account)) return MOEX_TRIO_360_TITLE;
+  if (isMoexCryptoWave(account)) return MOEX_CRYPTO_WAVE_TITLE;
   return (
     ACCOUNT_TITLE[account.account_id] ||
     BOT_TITLE[account.bot_id] ||
@@ -444,6 +466,11 @@ export function cardTitle(account) {
       ? MOEX_TRIO_360_TITLE
       : title;
   }
+  if (isMoexCryptoWave(account)) {
+    return title === MOEX_CRYPTO_WAVE_ACCOUNT_ID || title === MOEX_CRYPTO_WAVE_BOT_ID
+      ? MOEX_CRYPTO_WAVE_TITLE
+      : title;
+  }
   return title;
 }
 
@@ -459,6 +486,7 @@ export function chipLabel(botId) {
   if (botId === OFFICE_SIGNALS_COMON_CNY_BOT_ID) return OFFICE_SIGNALS_COMON_CNY_TITLE;
   if (botId === MOEX_QUAD_360_BOT_ID) return MOEX_QUAD_360_TITLE;
   if (botId === MOEX_TRIO_360_BOT_ID) return MOEX_TRIO_360_TITLE;
+  if (botId === MOEX_CRYPTO_WAVE_BOT_ID) return MOEX_CRYPTO_WAVE_TITLE;
   return BOT_TITLE[botId] || botId;
 }
 
@@ -496,6 +524,7 @@ export function accountSubtitle(account) {
   }
   if (isMoexQuad360(account)) return ACCOUNT_SUBTITLE[MOEX_QUAD_360_BOT_ID];
   if (isMoexTrio360(account)) return ACCOUNT_SUBTITLE[MOEX_TRIO_360_BOT_ID];
+  if (isMoexCryptoWave(account)) return ACCOUNT_SUBTITLE[MOEX_CRYPTO_WAVE_BOT_ID];
   return ACCOUNT_SUBTITLE[account.bot_id] || ACCOUNT_SUBTITLE[account.account_id] || "";
 }
 
@@ -531,6 +560,7 @@ export function cardSubtitle(account) {
   }
   if (isMoexQuad360(account)) return ACCOUNT_SUBTITLE[MOEX_QUAD_360_BOT_ID];
   if (isMoexTrio360(account)) return ACCOUNT_SUBTITLE[MOEX_TRIO_360_BOT_ID];
+  if (isMoexCryptoWave(account)) return ACCOUNT_SUBTITLE[MOEX_CRYPTO_WAVE_BOT_ID];
   return "";
 }
 
@@ -574,6 +604,7 @@ export function accountIdBadge(account) {
   }
   if (isMoexQuad360(account)) return MOEX_QUAD_360_CANON_ID;
   if (isMoexTrio360(account)) return MOEX_TRIO_360_CANON_ID;
+  if (isMoexCryptoWave(account)) return MOEX_CRYPTO_WAVE_CANON_ID;
   if (isKnownPortalBot(account.bot_id)) return account.account_id;
   return null;
 }
@@ -688,6 +719,19 @@ export function isMoexMulti360(accountOrId) {
   return isMoexQuad360(accountOrId) || isMoexTrio360(accountOrId);
 }
 
+/** Крипто-Волна MOEX: bot_id = account_id = moex_crypto_wave. */
+export function isMoexCryptoWave(accountOrId) {
+  const bot = typeof accountOrId === "string" ? "" : accountOrId?.bot_id;
+  const acc = typeof accountOrId === "string" ? accountOrId : accountOrId?.account_id;
+  const id = moexId(accountOrId);
+  return (
+    bot === MOEX_CRYPTO_WAVE_BOT_ID ||
+    acc === MOEX_CRYPTO_WAVE_ACCOUNT_ID ||
+    id === MOEX_CRYPTO_WAVE_BOT_ID ||
+    id === MOEX_CRYPTO_WAVE_ACCOUNT_ID
+  );
+}
+
 /** seed/cash/updated_utc из синонимов снимка; equity не подменяем. */
 export function withMoexMulti360Aliases(account) {
   if (!account || !isMoexMulti360(account)) return account;
@@ -715,7 +759,8 @@ export function isHistoryOnlyRubPaper(account) {
     isCnyMomH360(account) ||
     isEthOkxMoex(account) ||
     isOfficeSignalsComonCny(account) ||
-    isMoexMulti360(account)
+    isMoexMulti360(account) ||
+    isMoexCryptoWave(account)
   );
 }
 

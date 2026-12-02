@@ -30,6 +30,11 @@ import {
   MOEX_TRIO_360_BOT_ID,
   MOEX_TRIO_360_CANON_ID,
   MOEX_TRIO_360_TITLE,
+  MOEX_CRYPTO_WAVE_ACCOUNT_ID,
+  MOEX_CRYPTO_WAVE_BOT_ID,
+  MOEX_CRYPTO_WAVE_CANON_ID,
+  MOEX_CRYPTO_WAVE_LOGIC,
+  MOEX_CRYPTO_WAVE_TITLE,
   DESYATKA_EARN_ACCOUNT_ID,
   DESYATKA_EARN_BOT_ID,
   DESYATKA_EARN_TITLE,
@@ -55,6 +60,7 @@ import {
   isDesyatkaEarn,
   isCnyMomH360,
   isEthOkxMoex,
+  isMoexCryptoWave,
   isMoexQuad360,
   isMoexTrio360,
   isOfficeSignalsComonCny,
@@ -88,6 +94,7 @@ test("portalExcluded drops outdated live OKX mark and retired robot 2", () => {
     { id: "paper_moex_quad_360_carry_v1", reason: "live cluster" },
     { id: "moex_trio_360_clean_v1", reason: "live cluster" },
     { id: "paper_moex_trio_360_clean_v1", reason: "live cluster" },
+    { id: "moex_crypto_wave", reason: "live cluster" },
     { id: "mayak_imoex_lowvol10", reason: "live cluster" },
     { id: "mayak_imoex_mom10", reason: "live cluster" },
     { id: "mayak_imoex_mom10_lev15", reason: "live cluster" },
@@ -932,4 +939,58 @@ test("published quatro/trio books replace the shells and keep seed from the feed
   assert.equal(quad[0].seed, "1000000");
   assert.equal(quad[0].equity, "999705.16");
   assert.equal(trio[0].equity, "999734.12");
+});
+
+test("displayTitle maps moex-crypto-wave ids to Крипто-Волна MOEX", () => {
+  assert.equal(
+    displayTitle({ bot_id: MOEX_CRYPTO_WAVE_BOT_ID, account_id: MOEX_CRYPTO_WAVE_ACCOUNT_ID }),
+    MOEX_CRYPTO_WAVE_TITLE,
+  );
+  assert.equal(
+    cardTitle({ bot_id: MOEX_CRYPTO_WAVE_BOT_ID, account_id: MOEX_CRYPTO_WAVE_ACCOUNT_ID }),
+    MOEX_CRYPTO_WAVE_TITLE,
+  );
+  assert.equal(chipLabel(MOEX_CRYPTO_WAVE_BOT_ID), MOEX_CRYPTO_WAVE_TITLE);
+  assert.equal(
+    cardSubtitle({ bot_id: MOEX_CRYPTO_WAVE_BOT_ID, account_id: MOEX_CRYPTO_WAVE_ACCOUNT_ID }),
+    MOEX_CRYPTO_WAVE_LOGIC,
+  );
+  assert.doesNotMatch(MOEX_CRYPTO_WAVE_TITLE, /Кватро-360|Трио-360|Сигналы Офиса|ETH по сигналу OKX/);
+});
+
+test("mergePortalAccounts adds crypto-wave shell when absent — нет данных, seed not hardcoded", () => {
+  const merged = mergePortalAccounts([
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "USDT", equity: "10000" },
+  ]);
+  const row = merged.find((a) => a.bot_id === MOEX_CRYPTO_WAVE_BOT_ID);
+  assert.ok(row);
+  assert.equal(row.account_id, MOEX_CRYPTO_WAVE_ACCOUNT_ID);
+  assert.equal(row.no_data, true);
+  assert.equal(row.currency, "RUB");
+  assert.equal(row.seed, undefined);
+  assert.equal(hasAccountData(row), false);
+  assert.equal(isMoexCryptoWave(row), true);
+  assert.equal(isMoexQuad360(row), false);
+  assert.equal(isEthOkxMoex(row), false);
+  assert.equal(accountIdBadge(row), MOEX_CRYPTO_WAVE_CANON_ID);
+  assert.equal(underTitleLabel(row), null);
+  assert.equal(showsPaperBadge(row), true);
+});
+
+test("published crypto-wave book replaces the shell and keeps seed from the feed", () => {
+  const published = {
+    bot_id: MOEX_CRYPTO_WAVE_BOT_ID,
+    account_id: MOEX_CRYPTO_WAVE_ACCOUNT_ID,
+    currency: "RUB",
+    equity: "499951.01",
+    seed: "500000",
+    positions: [{ symbol: "LQDT", side: "long", qty: "228138", mark: "2.1476" }],
+  };
+  const merged = mergePortalAccounts([published]);
+  const rows = merged.filter((a) => a.bot_id === MOEX_CRYPTO_WAVE_BOT_ID);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].no_data, undefined);
+  assert.equal(hasAccountData(rows[0]), true);
+  assert.equal(rows[0].seed, "500000");
+  assert.equal(rows[0].equity, "499951.01");
 });
