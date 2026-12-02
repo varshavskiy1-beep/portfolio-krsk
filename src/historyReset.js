@@ -42,6 +42,19 @@ export const WHO_PAYS_PERP_FIX1_RESET_EQUITY = 10_000;
 export const WHO_PAYS_PERP_FIX1_RESET_LINE =
   "Счёт обнулён 30.11 (fix1), история с 10 000 USDT.";
 
+/**
+ * Десятка Earn paper: owner seed reset 2026-12-02 after auditor CODE_GO
+ * paper tip 21fcf523 (cash/restore, paper only). Cutoff after the last old
+ * 8878.9825 print (2026-12-02T03:05:01Z) and before the first host 10000
+ * print (2026-12-02T07:16:06Z). Do not backdate to 00:00:00Z — that would
+ * keep today's 01:10Z–03:05Z tail at 8878.9825.
+ */
+export const DESYATKA_EARN_SERIES_KEY = "desyatka_earn_paper::desyatka_earn_paper";
+export const DESYATKA_EARN_RESET_FROM = "2026-12-02T07:15:00Z";
+export const DESYATKA_EARN_RESET_EQUITY = 10_000;
+export const DESYATKA_EARN_RESET_LINE =
+  "Счёт обнулён 02.12, история с 10 000 USD.";
+
 export const HISTORY_RESETS = {
   [V6B1_SERIES_KEY]: {
     resetFrom: V6B1_RESET_FROM,
@@ -73,6 +86,13 @@ export const HISTORY_RESETS = {
     caption: WHO_PAYS_PERP_FIX1_RESET_LINE,
     clampStaleEquity: true,
     currency: "USDT",
+  },
+  [DESYATKA_EARN_SERIES_KEY]: {
+    resetFrom: DESYATKA_EARN_RESET_FROM,
+    seedPoint: { t: DESYATKA_EARN_RESET_FROM, equity: DESYATKA_EARN_RESET_EQUITY },
+    caption: DESYATKA_EARN_RESET_LINE,
+    clampStaleEquity: true,
+    currency: "USD",
   },
 };
 

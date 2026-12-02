@@ -58,6 +58,7 @@ function staleLatest() {
         currency: "USDT",
         equity: "14515.61",
         seed: "10000",
+        updated_utc: "2026-12-02T07:16:06Z",
       },
       {
         bot_id: PUMP_RADAR_BOT_ID,
@@ -104,7 +105,7 @@ function staleHistory() {
         account_id: "desyatka_earn_paper",
         currency: "USDT",
         seed: 10000,
-        points: [{ t: "2026-10-15T17:27:12Z", equity: 14515.61 }],
+        points: [{ t: "2026-12-02T07:16:06Z", equity: 14515.61 }],
       },
       [PUMP_RADAR_SERIES_KEY]: {
         bot_id: PUMP_RADAR_BOT_ID,

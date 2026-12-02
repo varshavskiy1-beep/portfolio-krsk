@@ -221,7 +221,7 @@ test("hung live github.io times out and uses bundled fallback, tagged fallback",
     if (u === "/data/latest.json") {
       return jsonResponse({
         generated_at: "2026-10-24T06:13:05Z",
-        accounts: [{ bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", seed: "10000", equity: "10365" }],
+        accounts: [{ bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", seed: "10000", equity: "10365", updated_utc: "2026-12-02T07:16:06Z" }],
       });
     }
     if (u === "/data/history.json") return jsonResponse({ series: {} });
@@ -252,7 +252,7 @@ test("hung CDN body after headers still times out; not painted as live", async (
     if (u === "/data/latest.json") {
       return jsonResponse({
         generated_at: "2026-10-24T06:13:05Z",
-        accounts: [{ bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", seed: "10000", equity: "10365" }],
+        accounts: [{ bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", seed: "10000", equity: "10365", updated_utc: "2026-12-02T07:16:06Z" }],
       });
     }
     if (u === "/data/history.json") return jsonResponse({ series: {} });
@@ -305,7 +305,7 @@ test("hung equity-live and hung github.io both 8s-class timeouts then tagged fal
     if (u === "/data/latest.json") {
       return jsonResponse({
         generated_at: "2026-10-24T06:13:05Z",
-        accounts: [{ bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", seed: "10000", equity: "10365" }],
+        accounts: [{ bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", seed: "10000", equity: "10365", updated_utc: "2026-12-02T07:16:06Z" }],
       });
     }
     if (u === "/data/history.json") return jsonResponse({ series: {} });
@@ -331,7 +331,7 @@ test("blocked live CDN uses tagged fallback, not a quiet Oct 24 live frame", asy
       return jsonResponse({
         generated_at: "2026-10-24T06:13:05Z",
         accounts: [
-          { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", seed: "10000", equity: "10365" },
+          { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", seed: "10000", equity: "10365", updated_utc: "2026-12-02T07:16:06Z" },
           {
             bot_id: "cny_mom_h360",
             account_id: "cny_mom_h360",
@@ -455,7 +455,7 @@ test("same-origin equity-live pair is used when github.io is blocked", async () 
       return jsonResponse({
         generated_at: "2026-11-12T05:03:37Z",
         accounts: [
-          { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", seed: "10000", equity: "10112.25605731400" },
+          { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", seed: "10000", equity: "10112.25605731400", updated_utc: "2026-12-02T07:16:06Z" },
           { ...extract.account, history: extract.history, equity_curve: extract.equity_curve },
         ],
       });
@@ -466,7 +466,7 @@ test("same-origin equity-live pair is used when github.io is blocked", async () 
           "desyatka_earn_paper::desyatka_earn_paper": {
             bot_id: "desyatka_earn_paper",
             account_id: "desyatka_earn_paper",
-            points: [{ t: "2026-11-08T11:03:21Z", equity: 10112.256057314 }],
+            points: [{ t: "2026-12-02T07:16:06Z", equity: 10112.256057314 }],
           },
           "cny_mom_h360::cny_mom_h360": {
             bot_id: "cny_mom_h360",
@@ -584,7 +584,7 @@ test("fallback snapshot still hides retired paper_block2", async () => {
       return jsonResponse({
         generated_at: "2026-10-24T06:13:05Z",
         accounts: [
-          { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", seed: "10000", equity: "10365" },
+          { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", seed: "10000", equity: "10365", updated_utc: "2026-12-02T07:16:06Z" },
           {
             bot_id: "three_robots_okx_nasdaq_1h",
             account_id: "paper_block2",
@@ -629,7 +629,7 @@ test("live Pages CNY replace 479 is used; polluted 570 Oct12 series is not stitc
       return jsonResponse({
         generated_at: "2026-11-12T05:03:37Z",
         accounts: [
-          { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", seed: "10000", equity: "10112.25605731400" },
+          { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", seed: "10000", equity: "10112.25605731400", updated_utc: "2026-12-02T07:16:06Z" },
           { ...extract.account, history: extract.history, equity_curve: extract.equity_curve },
           { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "RUB", seed: "300000", equity: "302889.836190622" },
         ],
@@ -641,7 +641,7 @@ test("live Pages CNY replace 479 is used; polluted 570 Oct12 series is not stitc
           "desyatka_earn_paper::desyatka_earn_paper": {
             bot_id: "desyatka_earn_paper",
             account_id: "desyatka_earn_paper",
-            points: [{ t: "2026-10-15T17:27:12Z", equity: 10000 }, { t: "2026-11-08T11:03:21Z", equity: 10112.256057314 }],
+            points: [{ t: "2026-12-02T07:16:06Z", equity: 10000 }, { t: "2026-12-02T08:00:00Z", equity: 10112.256057314 }],
           },
           "cny_mom_h360::cny_mom_h360": {
             bot_id: "cny_mom_h360",
