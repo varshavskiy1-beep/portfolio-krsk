@@ -245,10 +245,10 @@ test("flat range around seed is padded so Area has height", () => {
 });
 
 test("resolveEquityPoints prefers non-empty equity_curve, else history", () => {
-  const account = { bot_id: "oac_paper", account_id: "oac_paper", equity_curve: [] };
+  const account = { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity_curve: [] };
   const history = {
     series: {
-      "oac_paper::oac_paper": { points: staticPoints },
+      "desyatka_earn_paper::desyatka_earn_paper": { points: staticPoints },
     },
   };
   assert.equal(resolveEquityPoints(account, history).length, 6);
@@ -278,8 +278,8 @@ test("resolveEquityPoints uses equity field when it is a series", () => {
     { t: "2026-09-23T00:00:00Z", equity: 10000 },
   ];
   const account = {
-    bot_id: "oac_paper",
-    account_id: "oac_paper",
+    bot_id: "desyatka_earn_paper",
+    account_id: "desyatka_earn_paper",
     equity: series,
     seed: "10000",
     positions: [],
@@ -290,8 +290,8 @@ test("resolveEquityPoints uses equity field when it is a series", () => {
 
 test("error + empty equity yields no chart points (not a zero line)", () => {
   const account = {
-    bot_id: "oac_paper",
-    account_id: "oac_paper",
+    bot_id: "desyatka_earn_paper",
+    account_id: "desyatka_earn_paper",
     error: "feed timeout",
     equity: [],
     seed: "10000",
@@ -301,10 +301,10 @@ test("error + empty equity yields no chart points (not a zero line)", () => {
   assert.equal(lastEquityValue(account), null);
 });
 
-test("oac paper: scalar equity at seed draws line at 10000, not zero", () => {
+test("scalar equity at seed draws line at 10000, not zero", () => {
   const account = {
-    bot_id: "oac_paper",
-    account_id: "oac_paper",
+    bot_id: "desyatka_earn_paper",
+    account_id: "desyatka_earn_paper",
     equity: "10000.0",
     seed: "10000",
     updated_utc: "2026-09-25T14:34:39Z",
@@ -319,10 +319,10 @@ test("oac paper: scalar equity at seed draws line at 10000, not zero", () => {
   assert.equal(isChartUpVsSeed(money, 10000, "money"), true);
 });
 
-test("oac paper: error + empty equity yields no chart points", () => {
+test("error + empty equity yields no chart points for a USD paper book", () => {
   const account = {
-    bot_id: "oac_paper",
-    account_id: "oac_paper",
+    bot_id: "desyatka_earn_paper",
+    account_id: "desyatka_earn_paper",
     error: "ledger_missing",
     equity: [],
     seed: "10000",

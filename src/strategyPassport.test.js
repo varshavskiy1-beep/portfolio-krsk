@@ -23,7 +23,6 @@ const latest = JSON.parse(readFileSync(join(root, "public/data/latest.json"), "u
 
 const DISPLAYED = [
   "who_pays",
-  "oac_paper",
   "desyatka_earn_paper",
   "cycle_6040_paper",
   "rf_conservative_comon",
@@ -205,6 +204,23 @@ test("unknown bot gets a stub passport, not invented facts", () => {
   assert.deepEqual(errors, []);
 });
 
+test("retired oac_paper has no passport, card or dashboard id", () => {
+  assert.equal(hasAuthoredPassport("oac_paper"), false);
+  assert.equal(authoredPassportIds().includes("oac_paper"), false);
+  assert.equal(displayedBotIds(latest.accounts).includes("oac_paper"), false);
+  assert.equal(isHiddenPortalId("oac_paper"), true);
+  assert.equal(isHiddenPortalId("oac-paper"), true);
+  assert.equal(isHiddenPortalId("oac"), true);
+  const stub = getPassport("oac_paper");
+  assert.equal(stub.authored, false);
+  assert.equal(stub.hidden, true);
+  assert.doesNotMatch(stub.title, /Ядро внимания/);
+  for (const s of passportUiStrings("oac_paper")) {
+    assert.doesNotMatch(s, /oac_paper/);
+    assert.doesNotMatch(s, /Ядро внимания/);
+  }
+});
+
 test("retired young_bounce_combo has no passport, card or dashboard id", () => {
   assert.equal(hasAuthoredPassport("young_bounce_combo"), false);
   assert.equal(authoredPassportIds().includes("young_bounce_combo"), false);
@@ -308,10 +324,6 @@ test("retired paper_block2 / robot 2 has no passport, card or dashboard id", () 
 });
 
 test("known facts stay tied to snapshot or pack, not invented numbers", () => {
-  const oac = getPassport("oac_paper");
-  assert.match(oac.parameters.find((r) => r.name === "Размер позиции (базовый)").value, /10%/);
-  assert.equal(oac.parameters.find((r) => r.name === "День недели пересборки").known, false);
-
   const who = getPassport("who_pays");
   assert.equal(who.parameters.find((r) => r.name === "Начальный капитал счетов").known, false);
   assert.match(who.parameters.find((r) => r.name === "Условие допуска сделки").value, /S2–S5/);
@@ -540,6 +552,8 @@ test("displayed passport UI has no Grail / grail_b20_3x copy", () => {
     assert.doesNotMatch(text, /forts_adr_static/, botId);
     assert.doesNotMatch(text, /фиксированный коридор/, botId);
     assert.doesNotMatch(text, /Радар резких движений/, botId);
+    assert.doesNotMatch(text, /oac_paper/, botId);
+    assert.doesNotMatch(text, /Ядро внимания/, botId);
   }
 });
 

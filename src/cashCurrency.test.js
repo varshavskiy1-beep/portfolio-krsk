@@ -34,7 +34,7 @@ test("bot_id maps crypto and FORTS when venue is missing", () => {
   );
 });
 
-test("currency chips: Young Bounce under USDT, OAC and Десятка under USD", () => {
+test("currency chips: Young Bounce under USDT, retired OAC mapping and Десятка under USD", () => {
   const accounts = [
     { bot_id: "young_bounce_combo", account_id: "young_bounce_combo", currency: "USDT" },
     { bot_id: "young_bounce_combo", account_id: "young_bounce_combo", currency: "USD", equity: "10000" },

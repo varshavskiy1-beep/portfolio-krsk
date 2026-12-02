@@ -40,8 +40,8 @@ test("displayNote rewrites Young Bounce account currency to USDT", () => {
   });
   assert.equal(ybCopy, "банк 10 000 USDT");
   const oac = displayNote("Стартовый капитал 10 000 USD", {
-    bot_id: "oac_paper",
-    account_id: "oac_paper",
+    bot_id: "desyatka_earn_paper",
+    account_id: "desyatka_earn_paper",
   });
   assert.match(oac, /10 000 USD/);
   assert.doesNotMatch(oac, /USDT/);

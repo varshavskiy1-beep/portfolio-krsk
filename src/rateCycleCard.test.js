@@ -33,7 +33,7 @@ import {
 
 const FEED_WITHOUT = {
   accounts: [
-    { bot_id: "oac_paper", account_id: "oac_paper", currency: "USDT", equity: "10000" },
+    { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", equity: "10000" },
     { bot_id: "rf_conservative_comon", account_id: "rf_conservative_comon", currency: "RUB", equity: "50000" },
   ],
 };

@@ -36,7 +36,7 @@ import {
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const TARGET = FORTS_ADR_ADAPTIVE_BOT_ID;
 const ETH = "eth_okx_moex::eth_okx_moex";
-const YB = "oac_paper::oac_paper";
+const YB = "desyatka_earn_paper::desyatka_earn_paper";
 
 function jsonResponse(body, ok = true) {
   return {
@@ -50,8 +50,8 @@ function staleLatest() {
     generated_at: "2026-11-11T00:00:00Z",
     accounts: [
       {
-        bot_id: "oac_paper",
-        account_id: "oac_paper",
+        bot_id: "desyatka_earn_paper",
+        account_id: "desyatka_earn_paper",
         currency: "USDT",
         equity: "14515.61",
         seed: "10000",
@@ -76,7 +76,7 @@ function staleLatest() {
       },
     ],
     manifest: [
-      { bot_id: "oac_paper", logic: "ok" },
+      { bot_id: "desyatka_earn_paper", logic: "ok" },
       { bot_id: TARGET, logic: "lookahead in entry hour" },
       { bot_id: "eth_okx_moex", logic: "ok" },
     ],
@@ -89,8 +89,8 @@ function staleHistory() {
     updated_at: "2026-11-11T00:00:00Z",
     series: {
       [YB]: {
-        bot_id: "oac_paper",
-        account_id: "oac_paper",
+        bot_id: "desyatka_earn_paper",
+        account_id: "desyatka_earn_paper",
         currency: "USDT",
         seed: 10000,
         points: [{ t: "2026-10-15T17:27:12Z", equity: 14515.61 }],
@@ -136,7 +136,7 @@ test("stale feed + history: card, chips, OG, passport and %PnL never surface; ot
   const cards = mergePortalAccounts(latest.accounts);
   assert.equal(cards.some((a) => a.bot_id === TARGET || a.account_id === TARGET), false);
   assert.equal(displayedBotIds(latest.accounts).includes(TARGET), false);
-  assert.ok(cards.some((a) => a.bot_id === "oac_paper"));
+  assert.ok(cards.some((a) => a.bot_id === "desyatka_earn_paper"));
   assert.ok(cards.some((a) => a.bot_id === "eth_okx_moex"));
 
   const winner = pickOgWinner(latest, hist);
@@ -162,7 +162,7 @@ test("direct hash #/s/forts_adr_adaptive is blocked and does not keep the old re
   assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/FORTS_ADR_ADAPTIVE")), true);
   assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/forts_adr_adaptive/")), true);
   assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/eth_okx_moex")), false);
-  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/oac_paper")), false);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/desyatka_earn_paper")), false);
 });
 
 test("incoming bot_id on a later sync still cannot recreate the series", () => {
@@ -177,13 +177,13 @@ test("publisher sanitize drops adaptive from gh-pages payloads and keeps other r
   const latest = staleLatest();
   const hist = staleHistory();
   const ethAcc = JSON.stringify(latest.accounts.find((a) => a.bot_id === "eth_okx_moex"));
-  const v6Acc = JSON.stringify(latest.accounts.find((a) => a.bot_id === "oac_paper"));
+  const v6Acc = JSON.stringify(latest.accounts.find((a) => a.bot_id === "desyatka_earn_paper"));
   sanitizeCabinetSnapshot(latest, hist);
   assert.equal(latest.accounts.some((a) => a.bot_id === TARGET), false);
   assert.equal(latest.manifest.some((m) => m.bot_id === TARGET), false);
   assert.equal(hist.series[FORTS_ADR_ADAPTIVE_SERIES_KEY], undefined);
   assert.equal(JSON.stringify(latest.accounts.find((a) => a.bot_id === "eth_okx_moex")), ethAcc);
-  assert.equal(JSON.stringify(latest.accounts.find((a) => a.bot_id === "oac_paper")), v6Acc);
+  assert.equal(JSON.stringify(latest.accounts.find((a) => a.bot_id === "desyatka_earn_paper")), v6Acc);
 });
 
 test("stale live JSON cache: fetchCabinetSnapshot never returns the retired account", async () => {
@@ -206,7 +206,7 @@ test("stale live JSON cache: fetchCabinetSnapshot never returns the retired acco
       false,
     );
     assert.equal(snap.history.series[FORTS_ADR_ADAPTIVE_SERIES_KEY], undefined);
-    assert.ok(snap.latest.accounts.some((a) => a.bot_id === "oac_paper"));
+    assert.ok(snap.latest.accounts.some((a) => a.bot_id === "desyatka_earn_paper"));
     assert.ok(snap.latest.accounts.some((a) => a.bot_id === "eth_okx_moex"));
     assert.ok(snap.history.series[YB]);
     assert.ok(snap.history.series[ETH]);
@@ -223,7 +223,7 @@ test("tracked latest.json / history.json have no forts_adr_adaptive; other live 
   const latest = JSON.parse(latestText);
   const history = JSON.parse(historyText);
   assert.ok(latest.accounts.some((a) => a.bot_id === "eth_okx_moex"));
-  assert.ok(latest.accounts.some((a) => a.bot_id === "oac_paper"));
+  assert.ok(latest.accounts.some((a) => a.bot_id === "desyatka_earn_paper"));
   assert.ok(history.series[ETH]);
   assert.ok(history.series[YB]);
   assert.equal(history.series[FORTS_ADR_ADAPTIVE_SERIES_KEY], undefined);

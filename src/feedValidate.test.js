@@ -30,10 +30,10 @@ test("P01: latest.json must be an object with an accounts array of objects with 
   assert.equal(validateLatest({ accounts: [null] }).ok, false);
   assert.equal(validateLatest({ accounts: {} }).ok, false);
   assert.equal(validateLatest([{ bot_id: "x" }]).ok, false);
-  assert.equal(validateLatest({ accounts: [{ bot_id: "oac_paper" }] }).ok, false);
+  assert.equal(validateLatest({ accounts: [{ bot_id: "desyatka_earn_paper" }] }).ok, false);
   assert.equal(
     validateLatest({
-      accounts: [{ bot_id: "oac_paper", account_id: "oac_paper" }],
+      accounts: [{ bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper" }],
     }).ok,
     true,
   );
@@ -41,7 +41,7 @@ test("P01: latest.json must be an object with an accounts array of objects with 
   assert.equal(assembleSnapshot({ accounts: {} }, null, null).ok, false);
   assert.equal(
     assembleSnapshot(
-      { accounts: [{ bot_id: "oac_paper", account_id: "oac_paper" }] },
+      { accounts: [{ bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper" }] },
       { series: {} },
       { series: {} },
     ).ok,

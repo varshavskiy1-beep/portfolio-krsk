@@ -23,7 +23,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const latest = JSON.parse(readFileSync(join(root, "public/data/latest.json"), "utf8"));
 const history = JSON.parse(readFileSync(join(root, "public/data/history.json"), "utf8"));
 const ETH = "eth_okx_moex::eth_okx_moex";
-const OAC = "oac_paper::oac_paper";
+const OAC = "desyatka_earn_paper::desyatka_earn_paper";
 const clone = (x) => JSON.parse(JSON.stringify(x));
 
 test("equityCurvePoints: string equity becomes number, sorted, bad points dropped", () => {
@@ -50,8 +50,8 @@ test("merge: equity_curve replaces the stored series entirely (old 1 950 000 gon
     updated_at: null,
     series: {
       [OAC]: {
-        bot_id: "oac_paper",
-        account_id: "oac_paper",
+        bot_id: "desyatka_earn_paper",
+        account_id: "desyatka_earn_paper",
         currency: "USD",
         seed: 10000,
         points: [
@@ -62,8 +62,8 @@ test("merge: equity_curve replaces the stored series entirely (old 1 950 000 gon
     },
   };
   const acc = {
-    bot_id: "oac_paper",
-    account_id: "oac_paper",
+    bot_id: "desyatka_earn_paper",
+    account_id: "desyatka_earn_paper",
     currency: "USD",
     seed: "10000",
     equity: "9900",
@@ -87,18 +87,18 @@ test("merge: equity_curve replaces the stored series entirely (old 1 950 000 gon
 test("merge: accounts without equity_curve stay append-only", () => {
   const hist = {
     series: {
-      "oac_paper::oac_paper": {
-        bot_id: "oac_paper",
-        account_id: "oac_paper",
+      "desyatka_earn_paper::desyatka_earn_paper": {
+        bot_id: "desyatka_earn_paper",
+        account_id: "desyatka_earn_paper",
         points: [{ t: "2026-10-19T00:00:00Z", equity: 10000 }],
       },
     },
   };
   mergeLatestIntoHistory(hist, {
     generated_at: "2026-10-20T00:00:00Z",
-    accounts: [{ bot_id: "oac_paper", account_id: "oac_paper", equity: "9900", updated_utc: "2026-10-20T00:00:00Z", equity_curve: [] }],
+    accounts: [{ bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "9900", updated_utc: "2026-10-20T00:00:00Z", equity_curve: [] }],
   });
-  assert.deepEqual(hist.series["oac_paper::oac_paper"].points, [
+  assert.deepEqual(hist.series["desyatka_earn_paper::desyatka_earn_paper"].points, [
     { t: "2026-10-19T00:00:00Z", equity: 10000 },
     { t: "2026-10-20T00:00:00Z", equity: 9900 },
   ]);
@@ -140,9 +140,9 @@ test("merge drops retired paper_block2 even if leftover feed still has the accou
           { t: "2026-10-23T19:09:44Z", equity: 10306.11 },
         ],
       },
-      "oac_paper::oac_paper": {
-        bot_id: "oac_paper",
-        account_id: "oac_paper",
+      "desyatka_earn_paper::desyatka_earn_paper": {
+        bot_id: "desyatka_earn_paper",
+        account_id: "desyatka_earn_paper",
         points: [{ t: "2026-10-15T17:27:12Z", equity: 10000 }],
       },
     },
@@ -150,7 +150,7 @@ test("merge drops retired paper_block2 even if leftover feed still has the accou
   mergeLatestIntoHistory(hist, {
     generated_at: "2026-10-28T00:00:00Z",
     accounts: [
-      { bot_id: "oac_paper", account_id: "oac_paper", equity: "10100", updated_utc: "2026-10-28T00:00:00Z" },
+      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "10100", updated_utc: "2026-10-28T00:00:00Z" },
       {
         bot_id: "three_robots_okx_nasdaq_1h",
         account_id: "paper_block2",
@@ -160,7 +160,7 @@ test("merge drops retired paper_block2 even if leftover feed still has the accou
     ],
   });
   assert.equal(hist.series[key], undefined);
-  assert.equal(hist.series["oac_paper::oac_paper"].points.at(-1).equity, 10100);
+  assert.equal(hist.series["desyatka_earn_paper::desyatka_earn_paper"].points.at(-1).equity, 10100);
 });
 
 test("orphan series is dropped when account_id left the feed; other books stay", () => {
@@ -177,26 +177,26 @@ test("orphan series is dropped when account_id left the feed; other books stay",
         account_id: "grail_b20_3x",
         points: [{ t: "2026-09-01T00:00:00Z", equity: 20000 }],
       },
-      "oac_paper::oac_paper": { bot_id: "oac_paper", account_id: "oac_paper", points: [{ t: "2026-10-15T17:27:12Z", equity: 10000 }] },
+      "desyatka_earn_paper::desyatka_earn_paper": { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", points: [{ t: "2026-10-15T17:27:12Z", equity: 10000 }] },
     },
   };
   const dropped = dropOrphanHistorySeries(hist, {
-    accounts: [{ bot_id: "oac_paper", account_id: "oac_paper", equity: "10000" }],
+    accounts: [{ bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "10000" }],
   });
   assert.deepEqual(dropped, [key]);
   assert.equal(hist.series[key], undefined);
   assert.ok(hist.series["grail_b20_3x::grail_b20_3x"]);
-  assert.ok(hist.series["oac_paper::oac_paper"]);
+  assert.ok(hist.series["desyatka_earn_paper::desyatka_earn_paper"]);
 });
 
 test("dropHiddenFeedRows strips paper_block2 from accounts and manifest, keeps robot 3 live mark", () => {
   const latest = {
     accounts: [
-      { bot_id: "oac_paper", account_id: "oac_paper", equity: "10000" },
+      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "10000" },
       { bot_id: "three_robots_okx_nasdaq_1h", account_id: "paper_block2", equity: "10306" },
     ],
     manifest: [
-      { bot_id: "oac_paper", logic: "ok" },
+      { bot_id: "desyatka_earn_paper", logic: "ok" },
       { bot_id: "three_robots_okx_nasdaq_1h", logic: "retired" },
     ],
     excluded: [
@@ -208,11 +208,11 @@ test("dropHiddenFeedRows strips paper_block2 from accounts and manifest, keeps r
   dropHiddenFeedRows(latest);
   assert.deepEqual(
     latest.accounts.map((a) => a.account_id),
-    ["oac_paper"],
+    ["desyatka_earn_paper"],
   );
   assert.deepEqual(
     latest.manifest.map((m) => m.bot_id),
-    ["oac_paper"],
+    ["desyatka_earn_paper"],
   );
   assert.deepEqual(
     latest.excluded.map((e) => e.id),
@@ -231,9 +231,9 @@ test("merge drops retired forts_adr_adaptive even if leftover feed still has the
           { t: "2026-10-23T13:10:50Z", equity: 2249400 },
         ],
       },
-      "oac_paper::oac_paper": {
-        bot_id: "oac_paper",
-        account_id: "oac_paper",
+      "desyatka_earn_paper::desyatka_earn_paper": {
+        bot_id: "desyatka_earn_paper",
+        account_id: "desyatka_earn_paper",
         points: [{ t: "2026-10-15T17:27:12Z", equity: 10000 }],
       },
       [ETH]: {
@@ -246,7 +246,7 @@ test("merge drops retired forts_adr_adaptive even if leftover feed still has the
   mergeLatestIntoHistory(hist, {
     generated_at: "2026-11-11T00:00:00Z",
     accounts: [
-      { bot_id: "oac_paper", account_id: "oac_paper", equity: "10100", updated_utc: "2026-11-11T00:00:00Z" },
+      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "10100", updated_utc: "2026-11-11T00:00:00Z" },
       {
         bot_id: FORTS_ADR_ADAPTIVE_BOT_ID,
         account_id: FORTS_ADR_ADAPTIVE_ACCOUNT_ID,
@@ -264,14 +264,14 @@ test("merge drops retired forts_adr_adaptive even if leftover feed still has the
     ],
   });
   assert.equal(hist.series[FORTS_ADR_ADAPTIVE_SERIES_KEY], undefined);
-  assert.equal(hist.series["oac_paper::oac_paper"].points.at(-1).equity, 10100);
+  assert.equal(hist.series["desyatka_earn_paper::desyatka_earn_paper"].points.at(-1).equity, 10100);
   assert.equal(hist.series[ETH].points.at(-1).equity, 301000);
 });
 
 test("sanitizeCabinetSnapshot strips adaptive from latest+history and keeps other books", () => {
   const latest = {
     accounts: [
-      { bot_id: "oac_paper", account_id: "oac_paper", equity: "10000" },
+      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "10000" },
       {
         bot_id: FORTS_ADR_ADAPTIVE_BOT_ID,
         account_id: FORTS_ADR_ADAPTIVE_ACCOUNT_ID,
@@ -281,7 +281,7 @@ test("sanitizeCabinetSnapshot strips adaptive from latest+history and keeps othe
       { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", equity: "308800" },
     ],
     manifest: [
-      { bot_id: "oac_paper", logic: "ok" },
+      { bot_id: "desyatka_earn_paper", logic: "ok" },
       { bot_id: FORTS_ADR_ADAPTIVE_BOT_ID, logic: "retired lookahead" },
       { bot_id: "eth_okx_moex", logic: "ok" },
     ],
@@ -293,7 +293,7 @@ test("sanitizeCabinetSnapshot strips adaptive from latest+history and keeps othe
         account_id: FORTS_ADR_ADAPTIVE_ACCOUNT_ID,
         points: [{ t: "2026-10-23T13:10:50Z", equity: 2249400 }],
       },
-      "oac_paper::oac_paper": { bot_id: "oac_paper", account_id: "oac_paper", points: [{ t: "2026-10-15T17:27:12Z", equity: 10000 }] },
+      "desyatka_earn_paper::desyatka_earn_paper": { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", points: [{ t: "2026-10-15T17:27:12Z", equity: 10000 }] },
       [ETH]: {
         bot_id: "eth_okx_moex",
         account_id: "eth_okx_moex",
@@ -301,18 +301,18 @@ test("sanitizeCabinetSnapshot strips adaptive from latest+history and keeps othe
       },
     },
   };
-  const v6Before = JSON.stringify(hist.series["oac_paper::oac_paper"]);
+  const v6Before = JSON.stringify(hist.series["desyatka_earn_paper::desyatka_earn_paper"]);
   const ethBefore = JSON.stringify(hist.series[ETH]);
   sanitizeCabinetSnapshot(latest, hist);
   assert.deepEqual(
     latest.accounts.map((a) => a.account_id),
-    ["oac_paper", "eth_okx_moex"],
+    ["desyatka_earn_paper", "eth_okx_moex"],
   );
   assert.deepEqual(
     latest.manifest.map((m) => m.bot_id),
-    ["oac_paper", "eth_okx_moex"],
+    ["desyatka_earn_paper", "eth_okx_moex"],
   );
   assert.equal(hist.series[FORTS_ADR_ADAPTIVE_SERIES_KEY], undefined);
-  assert.equal(JSON.stringify(hist.series["oac_paper::oac_paper"]), v6Before);
+  assert.equal(JSON.stringify(hist.series["desyatka_earn_paper::desyatka_earn_paper"]), v6Before);
   assert.equal(JSON.stringify(hist.series[ETH]), ethBefore);
 });

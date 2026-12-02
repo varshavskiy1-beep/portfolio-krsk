@@ -265,8 +265,6 @@ export function extraHonestyLine(account) {
 
 /** Карточка: путь, sha и англ. жаргон остаются в MANIFEST, не здесь. */
 export const SOURCE_RU_BY_KEY = {
-  "oac_paper::oac_paper":
-    "Источник ряда: пересчёт тестировщика по правилам, зафиксированным заранее (коммит 0bc436a), дневная стоимость счёта с октября 2024.",
   "desyatka_earn_paper::desyatka_earn_paper":
     "Источник ряда: повтор тестировщика по коду бота (коммит 6b6ef27), цены открытия следующего дня, с октября 2024.",
   "cycle_6040_paper::cycle_6040_paper":
@@ -291,8 +289,6 @@ export const SOURCE_RU_BY_KEY = {
 };
 
 export const COSTS_RU_BY_KEY = {
-  "oac_paper::oac_paper":
-    "Комиссия 5 б.п., проскальзывание 10 б.п. у ликвидных бумаг и 25 б.п. у остальных; фонд коротких казначейских 2 б.п.; сделка по открытию следующего дня.",
   "desyatka_earn_paper::desyatka_earn_paper":
     "Комиссия 5 б.п. и проскальзывание 10 б.п.; сделка по открытию следующего дня; доли бумаг можно дробные.",
   "cycle_6040_paper::cycle_6040_paper":

@@ -71,7 +71,20 @@ test("hash #/s/young_bounce_combo and aliases are blocked strategy routes", () =
   assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/young_bounce")), true);
   assert.equal(isHiddenPortalId("young_bounce_combo"), true);
   assert.equal(isHiddenPortalId("young-bounce"), true);
-  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/oac_paper")), false);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/desyatka_earn_paper")), false);
+});
+
+test("hash #/s/oac_paper and aliases are blocked strategy routes", () => {
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/oac_paper")), true);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/OAC_PAPER")), true);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/oac-paper")), true);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/oac")), true);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/oac_paper/")), true);
+  assert.equal(isHiddenPortalId("oac_paper"), true);
+  assert.equal(isHiddenPortalId("oac-paper"), true);
+  assert.equal(isHiddenPortalId("oac"), true);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/desyatka_earn_paper")), false);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/eth_okx_moex")), false);
 });
 
 test("blocked hash has no authored passport and no Grail title", () => {

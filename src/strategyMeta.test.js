@@ -34,6 +34,7 @@ import {
   DESYATKA_EARN_BOT_ID,
   DESYATKA_EARN_TITLE,
   OAC_PAPER_ACCOUNT_ID,
+  OAC_PAPER_ALIASES,
   OAC_PAPER_BOT_ID,
   FORTS_ADR_ADAPTIVE_ACCOUNT_ID,
   FORTS_ADR_ADAPTIVE_BOT_ID,
@@ -157,7 +158,7 @@ test("retired forts_adr_adaptive is not a portal shell and does not come back fr
 
 test("paper badge is on every account card", () => {
   assert.equal(showsPaperBadge({ bot_id: "eth_okx_moex", account_id: "eth_okx_moex" }), true);
-  assert.equal(showsPaperBadge({ bot_id: OAC_PAPER_BOT_ID, account_id: OAC_PAPER_ACCOUNT_ID }), true);
+  assert.equal(showsPaperBadge({ bot_id: DESYATKA_EARN_BOT_ID, account_id: DESYATKA_EARN_ACCOUNT_ID }), true);
   assert.equal(showsPaperBadge(null), false);
 });
 
@@ -189,8 +190,8 @@ test("retired young bounce is not a portal shell and does not come back from the
 
 test("error + empty equity is no data, never treated as zero", () => {
   const emptySeries = {
-    bot_id: OAC_PAPER_BOT_ID,
-    account_id: OAC_PAPER_ACCOUNT_ID,
+    bot_id: DESYATKA_EARN_BOT_ID,
+    account_id: DESYATKA_EARN_ACCOUNT_ID,
     currency: "USD",
     seed: "10000",
     error: "mark missing",
@@ -200,14 +201,14 @@ test("error + empty equity is no data, never treated as zero", () => {
   assert.equal(hasAccountData(emptySeries), false);
   assert.equal(hasAccountData({ ...emptySeries, equity: null, equity_curve: [] }), false);
   assert.equal(hasAccountData({ ...emptySeries, equity: undefined }), false);
-  assert.equal(hasAccountData({ bot_id: OAC_PAPER_BOT_ID, error: "timeout" }), false);
+  assert.equal(hasAccountData({ bot_id: DESYATKA_EARN_BOT_ID, error: "timeout" }), false);
 });
 
 test("error with equity series still has data", () => {
   assert.equal(
     hasAccountData({
-      bot_id: OAC_PAPER_BOT_ID,
-      account_id: OAC_PAPER_ACCOUNT_ID,
+      bot_id: DESYATKA_EARN_BOT_ID,
+      account_id: DESYATKA_EARN_ACCOUNT_ID,
       error: "stale mark",
       equity: [{ t: "2026-09-22T00:00:00Z", equity: 10000 }],
     }),
@@ -215,8 +216,8 @@ test("error with equity series still has data", () => {
   );
   assert.equal(
     hasAccountData({
-      bot_id: OAC_PAPER_BOT_ID,
-      account_id: OAC_PAPER_ACCOUNT_ID,
+      bot_id: DESYATKA_EARN_BOT_ID,
+      account_id: DESYATKA_EARN_ACCOUNT_ID,
       error: "stale mark",
       equity: "10000",
     }),
@@ -224,93 +225,64 @@ test("error with equity series still has data", () => {
   );
 });
 
-test("displayTitle maps oac paper ids to human title", () => {
-  assert.equal(
-    displayTitle({ bot_id: OAC_PAPER_BOT_ID, account_id: OAC_PAPER_ACCOUNT_ID }),
-    "Ядро внимания",
-  );
-});
-
-test("mergePortalAccounts adds oac paper shell when absent", () => {
+test("retired oac paper is not a portal shell and does not come back from the feed", () => {
   const merged = mergePortalAccounts([
-    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "USDT", equity: "10000" },
+    {
+      bot_id: OAC_PAPER_BOT_ID,
+      account_id: OAC_PAPER_ACCOUNT_ID,
+      currency: "USD",
+      equity: "9444.13",
+      seed: "10000",
+    },
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "RUB", equity: "308800" },
   ]);
-  const oac = merged.find((a) => a.bot_id === OAC_PAPER_BOT_ID);
-  assert.ok(oac);
-  assert.equal(oac.account_id, OAC_PAPER_ACCOUNT_ID);
-  assert.equal(oac.no_data, true);
-  assert.equal(oac.currency, "USD");
-  assert.equal(oac.seed, "10000");
-  assert.equal(hasAccountData(oac), false);
-});
-
-test("mergePortalAccounts keeps published oac paper account", () => {
-  const published = {
-    bot_id: OAC_PAPER_BOT_ID,
-    account_id: OAC_PAPER_ACCOUNT_ID,
-    currency: "USD",
-    equity: "10000.0",
-    seed: "10000",
-    cash: "10000.0",
-    boxx_usd: "0.0",
-    positions: [],
-    defence: true,
-    as_of: "2026-09-24",
-  };
-  const merged = mergePortalAccounts([published]);
-  const rows = merged.filter((a) => a.bot_id === OAC_PAPER_BOT_ID);
-  assert.equal(rows.length, 1);
-  assert.equal(rows[0].no_data, undefined);
-  assert.equal(rows[0].equity, "10000.0");
-  assert.equal(hasAccountData(rows[0]), true);
-});
-
-test("oac paper error + empty equity is no data", () => {
+  assert.equal(merged.some((a) => a.bot_id === OAC_PAPER_BOT_ID), false);
+  assert.equal(merged.some((a) => a.account_id === OAC_PAPER_ACCOUNT_ID), false);
+  assert.ok(merged.some((a) => a.bot_id === "eth_okx_moex"));
+  assert.equal(isHiddenPortalId(OAC_PAPER_BOT_ID), true);
+  assert.equal(isHiddenPortalId("oac-paper"), true);
+  assert.equal(isHiddenPortalId("oac"), true);
+  for (const alias of OAC_PAPER_ALIASES) {
+    assert.equal(isHiddenPortalId(alias), true, alias);
+  }
   assert.equal(
-    hasAccountData({
-      bot_id: OAC_PAPER_BOT_ID,
-      account_id: OAC_PAPER_ACCOUNT_ID,
-      error: "ledger_missing",
-      equity: [],
-      seed: "10000",
-    }),
-    false,
+    isHiddenPortalAccount({ bot_id: OAC_PAPER_BOT_ID, account_id: OAC_PAPER_ACCOUNT_ID }),
+    true,
   );
-  assert.equal(
-    hasAccountData({
-      bot_id: OAC_PAPER_BOT_ID,
-      account_id: OAC_PAPER_ACCOUNT_ID,
-      error: "no_equity_yet",
-      equity: null,
-      seed: "10000",
-    }),
-    false,
+  assert.doesNotMatch(
+    displayTitle({ bot_id: OAC_PAPER_BOT_ID, account_id: OAC_PAPER_ACCOUNT_ID }),
+    /Ядро внимания/,
   );
 });
 
-test("oac paper helpers: subtitle, defence, updated line, boxx", () => {
+test("defence badge, updated line and boxx helper stay generic", () => {
   const account = {
-    bot_id: OAC_PAPER_BOT_ID,
-    account_id: OAC_PAPER_ACCOUNT_ID,
+    bot_id: DESYATKA_EARN_BOT_ID,
+    account_id: DESYATKA_EARN_ACCOUNT_ID,
     as_of: "2026-09-24",
     updated_utc: "2026-09-25T14:34:39Z",
     defence: true,
     boxx_usd: "125.5",
   };
-  assert.match(accountSubtitle(account), /акции США/);
-  assert.match(cardSubtitle(account), /акции США/);
   assert.equal(showsDefenceBadge(account), true);
   assert.equal(showsDefenceBadge({ defence: false }), false);
   assert.match(formatUpdatedLine(account), /сессия 2026-09-24/);
   assert.match(formatUpdatedLine(account), /обновлено 2026-09-25T14:34:39Z/);
   assert.equal(hasBoxxCash(account), true);
-  assert.equal(isOacPaper(account), true);
+  assert.equal(isOacPaper({ bot_id: OAC_PAPER_BOT_ID, account_id: OAC_PAPER_ACCOUNT_ID }), true);
+  assert.equal(isOacPaper(account), false);
 });
 
-test("cardTitle never shows raw oac_paper ids", () => {
-  assert.equal(cardTitle({ bot_id: OAC_PAPER_BOT_ID, account_id: OAC_PAPER_ACCOUNT_ID }), "Ядро внимания");
-  assert.equal(displayTitle({ bot_id: OAC_PAPER_BOT_ID, account_id: OAC_PAPER_ACCOUNT_ID }), "Ядро внимания");
-  assert.equal(chipLabel(OAC_PAPER_BOT_ID), "Ядро внимания");
+test("cardTitle never shows raw retired oac_paper ids or Ядро внимания", () => {
+  assert.doesNotMatch(
+    cardTitle({ bot_id: OAC_PAPER_BOT_ID, account_id: OAC_PAPER_ACCOUNT_ID }),
+    /Ядро внимания/,
+  );
+  assert.doesNotMatch(
+    displayTitle({ bot_id: OAC_PAPER_BOT_ID, account_id: OAC_PAPER_ACCOUNT_ID }),
+    /Ядро внимания/,
+  );
+  assert.doesNotMatch(chipLabel(OAC_PAPER_BOT_ID), /Ядро внимания/);
   assert.doesNotMatch(chipLabel("grail_b20_3x"), /Grail B20/);
   assert.doesNotMatch(
     cardTitle({ bot_id: YOUNG_BOUNCE_BOT_ID, account_id: YOUNG_BOUNCE_ACCOUNT_ID }),
@@ -413,9 +385,9 @@ test("desyatka helpers: subtitle, cash, badge", () => {
 });
 
 test("portal bots: id in badge, not under title", () => {
-  const oac = { bot_id: OAC_PAPER_BOT_ID, account_id: OAC_PAPER_ACCOUNT_ID };
-  assert.equal(accountIdBadge(oac), OAC_PAPER_ACCOUNT_ID);
-  assert.equal(underTitleLabel(oac), null);
+  const de = { bot_id: DESYATKA_EARN_BOT_ID, account_id: DESYATKA_EARN_ACCOUNT_ID };
+  assert.equal(accountIdBadge(de), DESYATKA_EARN_ACCOUNT_ID);
+  assert.equal(underTitleLabel(de), null);
   const eth = { bot_id: ETH_OKX_MOEX_BOT_ID, account_id: ETH_OKX_MOEX_ACCOUNT_ID };
   assert.equal(accountIdBadge(eth), ETH_OKX_MOEX_CANON_ID);
   assert.equal(underTitleLabel(eth), null);
@@ -807,7 +779,7 @@ test("displayTitle maps eth-okx ids to ETH по сигналу OKX", () => {
 
 test("mergePortalAccounts adds eth-okx shell when absent — нет данных, seed not hardcoded", () => {
   const merged = mergePortalAccounts([
-    { bot_id: "oac_paper", account_id: "oac_paper", currency: "USD", equity: "10000" },
+    { bot_id: DESYATKA_EARN_BOT_ID, account_id: DESYATKA_EARN_ACCOUNT_ID, currency: "USD", equity: "10000" },
   ]);
   const row = merged.find((a) => a.bot_id === ETH_OKX_MOEX_BOT_ID);
   assert.ok(row);

@@ -76,7 +76,7 @@ const latest = JSON.parse(readFileSync(join(root, "public/data/latest.json"), "u
 
 const FEED_WITHOUT = {
   accounts: [
-    { bot_id: "oac_paper", account_id: "oac_paper", currency: "USDT", equity: "10000" },
+    { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", equity: "10000" },
     { bot_id: RF_BONDS_RATE_CYCLE_BOT_ID, account_id: RF_BONDS_RATE_CYCLE_BOT_ID, currency: "RUB", equity: "300000" },
     { bot_id: CNY_MOM_H360_BOT_ID, account_id: CNY_MOM_H360_BOT_ID, currency: "RUB", equity: "300000" },
     { bot_id: ETH_OKX_MOEX_BOT_ID, account_id: ETH_OKX_MOEX_BOT_ID, currency: "RUB", equity: "300000" },

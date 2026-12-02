@@ -37,7 +37,7 @@ import {
 } from "./strategyMeta.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const YB = "oac_paper::oac_paper";
+const YB = "desyatka_earn_paper::desyatka_earn_paper";
 const ETH = "eth_okx_moex::eth_okx_moex";
 const TARGETS = [PUMP_RADAR_BOT_ID, FORTS_ADR_STATIC_BOT_ID];
 
@@ -53,8 +53,8 @@ function staleLatest() {
     generated_at: "2026-11-11T00:00:00Z",
     accounts: [
       {
-        bot_id: "oac_paper",
-        account_id: "oac_paper",
+        bot_id: "desyatka_earn_paper",
+        account_id: "desyatka_earn_paper",
         currency: "USDT",
         equity: "14515.61",
         seed: "10000",
@@ -86,7 +86,7 @@ function staleLatest() {
       },
     ],
     manifest: [
-      { bot_id: "oac_paper", logic: "ok" },
+      { bot_id: "desyatka_earn_paper", logic: "ok" },
       { bot_id: PUMP_RADAR_BOT_ID, logic: "retired" },
       { bot_id: FORTS_ADR_STATIC_BOT_ID, logic: "retired" },
       { bot_id: "eth_okx_moex", logic: "ok" },
@@ -100,8 +100,8 @@ function staleHistory() {
     updated_at: "2026-11-11T00:00:00Z",
     series: {
       [YB]: {
-        bot_id: "oac_paper",
-        account_id: "oac_paper",
+        bot_id: "desyatka_earn_paper",
+        account_id: "desyatka_earn_paper",
         currency: "USDT",
         seed: 10000,
         points: [{ t: "2026-10-15T17:27:12Z", equity: 14515.61 }],
@@ -151,7 +151,7 @@ test("exclusion list names retired pump and static ids", () => {
   assert.equal(isDroppedEquitySeries(ETH, staleHistory().series[ETH]), false);
 });
 
-test("stale feed + history: neither target surfaces; oac_paper and ETH stay; OG skips both", () => {
+test("stale feed + history: neither target surfaces; desyatka and ETH stay; OG skips both", () => {
   const latest = staleLatest();
   const hist = staleHistory();
   const v6First = hist.series[YB].points[0].equity;
@@ -166,7 +166,7 @@ test("stale feed + history: neither target surfaces; oac_paper and ETH stay; OG 
     assert.equal(passport.hidden, true, id);
     assert.equal(passport.title, "");
   }
-  assert.ok(cards.some((a) => a.bot_id === "oac_paper"));
+  assert.ok(cards.some((a) => a.bot_id === "desyatka_earn_paper"));
   assert.ok(cards.some((a) => a.bot_id === "eth_okx_moex"));
 
   const winner = pickOgWinner(latest, hist);
@@ -190,7 +190,7 @@ test("direct hashes #/s/pump_radar and #/s/forts_adr_static are blocked", () => 
     assert.equal(isBlockedStrategyRoute(parsePortalHash(`#/s/${id.toUpperCase()}`)), true, id);
     assert.equal(isBlockedStrategyRoute(parsePortalHash(`#/s/${id}/`)), true, id);
   }
-  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/oac_paper")), false);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/desyatka_earn_paper")), false);
   assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/eth_okx_moex")), false);
 });
 
@@ -207,10 +207,10 @@ test("publisher sanitize drops both series even if accounts were already removed
   const latest = {
     generated_at: "2026-11-11T00:00:00Z",
     accounts: [
-      { bot_id: "oac_paper", account_id: "oac_paper", equity: "10000" },
+      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "10000" },
       { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", equity: "308800" },
     ],
-    manifest: [{ bot_id: "oac_paper" }, { bot_id: "eth_okx_moex" }],
+    manifest: [{ bot_id: "desyatka_earn_paper" }, { bot_id: "eth_okx_moex" }],
   };
   const hist = staleHistory();
   const v6Before = JSON.stringify(hist.series[YB]);
@@ -222,20 +222,20 @@ test("publisher sanitize drops both series even if accounts were already removed
   assert.equal(JSON.stringify(hist.series[ETH]), ethBefore);
   assert.deepEqual(
     latest.accounts.map((a) => a.bot_id),
-    ["oac_paper", "eth_okx_moex"],
+    ["desyatka_earn_paper", "eth_okx_moex"],
   );
 });
 
 test("sanitize of leftover accounts is byte-identical for neighbors", () => {
   const latest = staleLatest();
   const hist = staleHistory();
-  const v6Acc = JSON.stringify(latest.accounts.find((a) => a.bot_id === "oac_paper"));
+  const v6Acc = JSON.stringify(latest.accounts.find((a) => a.bot_id === "desyatka_earn_paper"));
   const ethAcc = JSON.stringify(latest.accounts.find((a) => a.bot_id === "eth_okx_moex"));
   const v6Ser = JSON.stringify(hist.series[YB]);
   const ethSer = JSON.stringify(hist.series[ETH]);
   sanitizeCabinetSnapshot(latest, hist);
   assert.equal(latest.accounts.some((a) => TARGETS.includes(a.bot_id)), false);
-  assert.equal(JSON.stringify(latest.accounts.find((a) => a.bot_id === "oac_paper")), v6Acc);
+  assert.equal(JSON.stringify(latest.accounts.find((a) => a.bot_id === "desyatka_earn_paper")), v6Acc);
   assert.equal(JSON.stringify(latest.accounts.find((a) => a.bot_id === "eth_okx_moex")), ethAcc);
   assert.equal(JSON.stringify(hist.series[YB]), v6Ser);
   assert.equal(JSON.stringify(hist.series[ETH]), ethSer);
@@ -265,7 +265,7 @@ test("stale live JSON cache: fetchCabinetSnapshot never returns pump or static",
     }
     assert.equal(snap.history.series[PUMP_RADAR_SERIES_KEY], undefined);
     assert.equal(snap.history.series[FORTS_ADR_STATIC_SERIES_KEY], undefined);
-    assert.ok(snap.latest.accounts.some((a) => a.bot_id === "oac_paper"));
+    assert.ok(snap.latest.accounts.some((a) => a.bot_id === "desyatka_earn_paper"));
     assert.ok(snap.latest.accounts.some((a) => a.bot_id === "eth_okx_moex"));
     assert.ok(snap.history.series[YB]);
     assert.ok(snap.history.series[ETH]);
@@ -274,7 +274,7 @@ test("stale live JSON cache: fetchCabinetSnapshot never returns pump or static",
   }
 });
 
-test("tracked latest.json / history.json have no pump or static; ETH and oac_paper remain", () => {
+test("tracked latest.json / history.json have no pump or static; ETH and desyatka remain", () => {
   const latestText = readFileSync(join(root, "public/data/latest.json"), "utf8");
   const historyText = readFileSync(join(root, "public/data/history.json"), "utf8");
   for (const id of TARGETS) {
@@ -283,7 +283,7 @@ test("tracked latest.json / history.json have no pump or static; ETH and oac_pap
   }
   const latest = JSON.parse(latestText);
   const history = JSON.parse(historyText);
-  assert.ok(latest.accounts.some((a) => a.bot_id === "oac_paper"));
+  assert.ok(latest.accounts.some((a) => a.bot_id === "desyatka_earn_paper"));
   assert.ok(latest.accounts.some((a) => a.bot_id === "eth_okx_moex"));
   assert.ok(history.series[YB]);
   assert.ok(history.series[ETH]);

@@ -38,8 +38,12 @@ export const YOUNG_BOUNCE_SERIES_KEY = `${YOUNG_BOUNCE_BOT_ID}::${YOUNG_BOUNCE_A
 /** Hash/feed aliases that must not resurrect the card. */
 export const YOUNG_BOUNCE_ALIASES = ["young_bounce", "young-bounce", "young-bounce-combo"];
 
+/** Снятый oac_paper: owner KILL 2026-12-02 (CAGR −48.8%, MaxDD −17.2%; tester PR #685). */
 export const OAC_PAPER_BOT_ID = "oac_paper";
 export const OAC_PAPER_ACCOUNT_ID = "oac_paper";
+export const OAC_PAPER_SERIES_KEY = `${OAC_PAPER_BOT_ID}::${OAC_PAPER_ACCOUNT_ID}`;
+/** Hash/feed aliases that must not resurrect the card. */
+export const OAC_PAPER_ALIASES = ["oac-paper", "oac"];
 
 /** Paper id на хосте: DESYATKA_EARN_PAPER. В кабинете — desyatka_earn_paper. Только бумага. */
 export const DESYATKA_EARN_BOT_ID = "desyatka_earn_paper";
@@ -205,6 +209,9 @@ export const HIDDEN_PORTAL_IDS = new Set([
   YOUNG_BOUNCE_BOT_ID,
   YOUNG_BOUNCE_ACCOUNT_ID,
   ...YOUNG_BOUNCE_ALIASES,
+  OAC_PAPER_BOT_ID,
+  OAC_PAPER_ACCOUNT_ID,
+  ...OAC_PAPER_ALIASES,
 ]);
 
 /** Нормализация bot_id из hash/фида: trim, decode, без query и хвостового /. */
@@ -220,7 +227,6 @@ export function normalizePortalId(id) {
 }
 
 export const BOT_TITLE = {
-  [OAC_PAPER_BOT_ID]: "Ядро внимания",
   [DESYATKA_EARN_BOT_ID]: DESYATKA_EARN_TITLE,
   [CYCLE_6040_BOT_ID]: CYCLE_6040_TITLE,
   [RF_CONSERVATIVE_BOT_ID]: RF_CONSERVATIVE_TITLE,
@@ -234,7 +240,6 @@ export const BOT_TITLE = {
 };
 
 export const ACCOUNT_TITLE = {
-  [OAC_PAPER_ACCOUNT_ID]: "Ядро внимания",
   [DESYATKA_EARN_ACCOUNT_ID]: DESYATKA_EARN_TITLE,
   [CYCLE_6040_ACCOUNT_ID]: CYCLE_6040_TITLE,
   [RF_CONSERVATIVE_ACCOUNT_ID]: RF_CONSERVATIVE_TITLE,
@@ -251,7 +256,6 @@ export const ACCOUNT_TITLE = {
 
 /** Подзаголовок на карточке (только для отдельных paper-ботов). */
 export const ACCOUNT_SUBTITLE = {
-  [OAC_PAPER_BOT_ID]: "акции США, старт $10 000. На биржу ордера не идут.",
   /** Формат как у эквити: «10 000 USD», без знака $ вплотную к цифрам. */
   [DESYATKA_EARN_BOT_ID]: "акции США, старт 10 000 USD. На биржу ордера не идут.",
   [CYCLE_6040_BOT_ID]: "РФ, DIVD/SBLB/LQDT, старт 1 000 000 ₽. На биржу ордера не идут.",
@@ -285,12 +289,6 @@ export const PAPER_NOT_LIVE_EXCLUDED = new Set([
 
 /** Карточки, которые должны быть на главной даже до публикации счёта в equity-ro. */
 export const PORTAL_SHELLS = [
-  {
-    bot_id: OAC_PAPER_BOT_ID,
-    account_id: OAC_PAPER_ACCOUNT_ID,
-    currency: "USD",
-    seed: "10000",
-  },
   {
     bot_id: DESYATKA_EARN_BOT_ID,
     account_id: DESYATKA_EARN_ACCOUNT_ID,
@@ -358,9 +356,6 @@ export function displayTitle(account) {
   if (!account) return "";
   const mayak = mayakSpec(account);
   if (mayak) return mayak.title;
-  if (account.bot_id === OAC_PAPER_BOT_ID || account.account_id === OAC_PAPER_ACCOUNT_ID) {
-    return "Ядро внимания";
-  }
   if (account.bot_id === DESYATKA_EARN_BOT_ID || account.account_id === DESYATKA_EARN_ACCOUNT_ID) {
     return DESYATKA_EARN_TITLE;
   }
@@ -401,9 +396,6 @@ export function cardTitle(account) {
   const mayak = mayakSpec(account);
   if (mayak) return mayak.title;
   const title = displayTitle(account);
-  if (account?.bot_id === OAC_PAPER_BOT_ID || account?.account_id === OAC_PAPER_ACCOUNT_ID) {
-    return title === OAC_PAPER_ACCOUNT_ID || title === OAC_PAPER_BOT_ID ? "Ядро внимания" : title;
-  }
   if (account?.bot_id === DESYATKA_EARN_BOT_ID || account?.account_id === DESYATKA_EARN_ACCOUNT_ID) {
     return title === DESYATKA_EARN_ACCOUNT_ID || title === DESYATKA_EARN_BOT_ID
       ? DESYATKA_EARN_TITLE
@@ -458,7 +450,6 @@ export function cardTitle(account) {
 export function chipLabel(botId) {
   const mayak = mayakSpec(botId);
   if (mayak) return mayak.title;
-  if (botId === OAC_PAPER_BOT_ID) return "Ядро внимания";
   if (botId === DESYATKA_EARN_BOT_ID) return DESYATKA_EARN_TITLE;
   if (botId === CYCLE_6040_BOT_ID) return CYCLE_6040_TITLE;
   if (botId === RF_CONSERVATIVE_BOT_ID) return RF_CONSERVATIVE_TITLE;
@@ -479,9 +470,6 @@ export function accountSubtitle(account) {
   if (!account) return "";
   const mayak = mayakSpec(account);
   if (mayak) return mayak.subtitle;
-  if (account.bot_id === OAC_PAPER_BOT_ID || account.account_id === OAC_PAPER_ACCOUNT_ID) {
-    return ACCOUNT_SUBTITLE[OAC_PAPER_BOT_ID];
-  }
   if (account.bot_id === DESYATKA_EARN_BOT_ID || account.account_id === DESYATKA_EARN_ACCOUNT_ID) {
     return ACCOUNT_SUBTITLE[DESYATKA_EARN_BOT_ID];
   }
@@ -511,15 +499,12 @@ export function accountSubtitle(account) {
   return ACCOUNT_SUBTITLE[account.bot_id] || ACCOUNT_SUBTITLE[account.account_id] || "";
 }
 
-/** Подзаголовок карточки (обязателен для OAC, Десятки, Цикла 60/40, РФ Консерватив и Маяка даже при пустом фиде). */
+/** Подзаголовок карточки (обязателен для Десятки, Цикла 60/40, РФ Консерватив и Маяка даже при пустом фиде). */
 export function cardSubtitle(account) {
   const mayak = mayakSpec(account);
   if (mayak) return mayak.subtitle;
   const subtitle = accountSubtitle(account);
   if (subtitle) return subtitle;
-  if (account?.bot_id === OAC_PAPER_BOT_ID || account?.account_id === OAC_PAPER_ACCOUNT_ID) {
-    return ACCOUNT_SUBTITLE[OAC_PAPER_BOT_ID];
-  }
   if (account?.bot_id === DESYATKA_EARN_BOT_ID || account?.account_id === DESYATKA_EARN_ACCOUNT_ID) {
     return ACCOUNT_SUBTITLE[DESYATKA_EARN_BOT_ID];
   }
@@ -563,9 +548,6 @@ export function accountIdBadge(account) {
   if (!account?.account_id) return null;
   const mayak = mayakSpec(account);
   if (mayak) return mayak.account_id;
-  if (account.bot_id === OAC_PAPER_BOT_ID || account.account_id === OAC_PAPER_ACCOUNT_ID) {
-    return OAC_PAPER_ACCOUNT_ID;
-  }
   if (account.bot_id === DESYATKA_EARN_BOT_ID || account.account_id === DESYATKA_EARN_ACCOUNT_ID) {
     return DESYATKA_EARN_ACCOUNT_ID;
   }
