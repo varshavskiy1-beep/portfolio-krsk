@@ -2,6 +2,11 @@ import { visibleCnyMomPositions } from "./cnyMomCard.js";
 import { formatEthOkxMark, visibleEthOkxPositions } from "./ethOkxCard.js";
 import { emptyPositionsHint } from "./mayakCard.js";
 import {
+  formatMoexCryptoWaveMark,
+  moexCryptoWavePositionSide,
+  visibleMoexCryptoWavePositions,
+} from "./moexCryptoWaveCard.js";
+import {
   formatMoexMulti360Mark,
   moexMulti360PositionSide,
   visibleMoexMulti360Positions,
@@ -16,6 +21,7 @@ import {
   isCnyMomH360,
   isEthOkxMoex,
   isMayak,
+  isMoexCryptoWave,
   isMoexMulti360,
   isOfficeSignalsComonCny,
   isRfBondsRateCycle,
@@ -34,6 +40,7 @@ import { formatMoneyRu, patternLabel, positionHasField, sideLabel } from "./uiCo
  * ETH по сигналу OKX: qty ≠ 0; цена — текущая отметка, не вход; LQDT не выдумываем.
  * Сигналы Офиса: акции TQBR, MM*, CR*, FMMM/LQDT с qty ≠ 0; IMOEXF скрыт; номинал фьючерса не суммируется.
  * Кватро/Трио-360: залог ОФЗ + фьючерсы CR/IMOEXF/GLDRUBF/EH/MM с qty ≠ 0; шорт штатный.
+ * Крипто-Волна MOEX: LQDT и *USDF (BTC/ETH/SOL/XRP) с qty ≠ 0; TRXUSDF скрыт; цена — mark, иначе avg_px.
  */
 export default function PositionsTable({ positions, compact = false, botId, account }) {
   const acc = account || { bot_id: botId };
@@ -43,7 +50,9 @@ export default function PositionsTable({ positions, compact = false, botId, acco
   const ethOkx = isEthOkxMoex(acc);
   const officeSignals = isOfficeSignalsComonCny(acc);
   const moexMulti = isMoexMulti360(acc);
-  const paperBook = rateCycle || cnyMom || ethOkx || officeSignals || moexMulti;
+  const cryptoWave = isMoexCryptoWave(acc);
+  const paperBook = rateCycle || cnyMom || ethOkx || officeSignals || moexMulti || cryptoWave;
+  const markPrice = ethOkx || officeSignals || moexMulti || cryptoWave;
   const rows = rateCycle
     ? visibleRateCyclePositions({ ...acc, positions: positions || acc.positions })
     : cnyMom
@@ -54,7 +63,9 @@ export default function PositionsTable({ positions, compact = false, botId, acco
           ? visibleOfficeSignalsPositions({ ...acc, positions: positions || acc.positions })
           : moexMulti
             ? visibleMoexMulti360Positions({ ...acc, positions: positions || acc.positions })
-            : positions;
+            : cryptoWave
+              ? visibleMoexCryptoWavePositions({ ...acc, positions: positions || acc.positions })
+              : positions;
   if (!rows?.length) {
     if (paperBook) {
       return (
@@ -65,7 +76,7 @@ export default function PositionsTable({ positions, compact = false, botId, acco
                 <th>{compact ? "Позиция" : "Инструмент"}</th>
                 <th>Сторона</th>
                 <th>Кол-во</th>
-                <th>{ethOkx || officeSignals || moexMulti ? "Цена (отметка)" : compact ? "Цена" : "Цена пая / контракта"}</th>
+                <th>{markPrice ? "Цена (отметка)" : compact ? "Цена" : "Цена пая / контракта"}</th>
               </tr>
             </thead>
             <tbody />
@@ -81,13 +92,13 @@ export default function PositionsTable({ positions, compact = false, botId, acco
     return compact ? null : <p className="muted">Открытых позиций сейчас нет.</p>;
   }
 
-  const showMark = ethOkx || officeSignals || moexMulti ? false : rows.some((p) => positionHasField(p, "mark"));
+  const showMark = markPrice ? false : rows.some((p) => positionHasField(p, "mark"));
   const showPattern = rows.some((p) => positionHasField(p, "pattern"));
-  const showValueUsd = ethOkx || officeSignals || moexMulti ? false : rows.some((p) => positionHasField(p, "value_usd"));
-  const showValueRub = ethOkx || officeSignals || moexMulti ? false : rows.some((p) => positionHasField(p, "value_rub"));
+  const showValueUsd = markPrice ? false : rows.some((p) => positionHasField(p, "value_usd"));
+  const showValueRub = markPrice ? false : rows.some((p) => positionHasField(p, "value_rub"));
   const showAvgPx = mayak ? rows.some((p) => positionHasField(p, "avg_px")) : true;
   const showStop = compact ? false : mayak ? rows.some((p) => positionHasField(p, "stop_px")) : true;
-  const priceHead = ethOkx || officeSignals || moexMulti
+  const priceHead = markPrice
     ? "Цена (отметка)"
     : paperBook
       ? compact
@@ -122,7 +133,9 @@ export default function PositionsTable({ positions, compact = false, botId, acco
                     ? officeSignalsPositionSide(p)
                     : moexMulti
                       ? moexMulti360PositionSide(p)
-                      : p.side,
+                      : cryptoWave
+                        ? moexCryptoWavePositionSide(p)
+                        : p.side,
                 )}
               </td>
               <td>{p.qty == null || p.qty === "" ? "" : String(p.qty)}</td>
@@ -134,7 +147,9 @@ export default function PositionsTable({ positions, compact = false, botId, acco
                       ? formatOfficeSignalsMark(p)
                       : moexMulti
                         ? formatMoexMulti360Mark(p)
-                        : (p.avg_px ?? "—")}
+                        : cryptoWave
+                          ? formatMoexCryptoWaveMark(p)
+                          : (p.avg_px ?? "—")}
                 </td>
               ) : null}
               {showValueUsd ? (

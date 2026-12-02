@@ -36,6 +36,7 @@ const DISPLAYED = [
   "office_signals_comon_cny",
   "moex_quad_360_carry_v1",
   "moex_trio_360_clean_v1",
+  "moex_crypto_wave",
 ];
 
 test("cycle_6040_paper stays on the dashboard; snapshot row is used when present", () => {
@@ -83,6 +84,19 @@ test("moex quatro/trio stay on the dashboard; absent snapshot → нет дан�
     if (!row) {
       assert.equal(hasAccountData({ bot_id: botId, no_data: true }), false);
     }
+  }
+});
+
+test("moex_crypto_wave stays on the dashboard; absent snapshot → нет данных", () => {
+  const ids = displayedBotIds(latest.accounts);
+  assert.equal(ids.includes("moex_crypto_wave"), true);
+  const row = (latest.accounts || []).find((a) => a.bot_id === "moex_crypto_wave");
+  if (row) {
+    assert.equal(hasAccountData(row), true);
+    assert.equal(row.currency, "RUB");
+    assert.equal(Number(row.seed), 500000);
+  } else {
+    assert.equal(hasAccountData({ bot_id: "moex_crypto_wave", no_data: true }), false);
   }
 });
 
@@ -486,6 +500,33 @@ test("known facts stay tied to snapshot or pack, not invented numbers", () => {
     assert.doesNotMatch(s, /\bseed\b/i, s);
     assert.doesNotMatch(s, /включить ордера/, s);
   }
+  const wave = getPassport("moex_crypto_wave");
+  assert.equal(wave.title, "Крипто-Волна MOEX");
+  assert.equal(wave.accounts[0].currency, "RUB");
+  assert.equal(wave.parameters.find((r) => r.name === "Начальный капитал").known, false);
+  assert.equal(wave.parameters.find((r) => r.name === "Начальный капитал").value, NO_DATA);
+  assert.match(wave.parameters.find((r) => r.name === "Канон (документация)").value, /MOEX_CRYPTO_PERP_TS1_LO_v1/);
+  assert.match(wave.essence.paragraphs.join("\n"), /BTCUSDF 35%/);
+  assert.match(wave.essence.paragraphs.join("\n"), /ENABLE_EXCHANGE_ORDERS=0/);
+  assert.match(wave.parameters.find((r) => r.name.startsWith("Проверенный replay 7 лет")).value, /\+25,05%/);
+  assert.match(wave.parameters.find((r) => r.name.startsWith("Проверенный replay 1 год")).value, /\+20,72%/);
+  assert.match(wave.parameters.find((r) => r.name.startsWith("Проверенный replay 50д")).value, /\+1,53%/);
+  assert.doesNotMatch(wave.essence.paragraphs.join("\n"), /\bseed\b/i);
+  assert.doesNotMatch(wave.essence.paragraphs.join("\n"), /TRXUSDF  /);
+  for (const s of passportUiStrings("moex_crypto_wave")) {
+    assert.doesNotMatch(s, /\bseed\b/i, s);
+    assert.doesNotMatch(s, /включить ордера/, s);
+  }
+  const liveWave = getPassport("moex_crypto_wave", "", {
+    bot_id: "moex_crypto_wave",
+    account_id: "moex_crypto_wave",
+    seed: "500000",
+    equity: "499951.01",
+  });
+  assert.equal(liveWave.parameters.find((r) => r.name === "Начальный капитал").known, true);
+  assert.match(liveWave.parameters.find((r) => r.name === "Начальный капитал").value, /500\s?000\s?₽/);
+  assert.doesNotMatch(liveWave.parameters.find((r) => r.name === "Начальный капитал").value, /\bseed\b/i);
+
   const liveTrio = getPassport("moex_trio_360_clean_v1", "", {
     bot_id: "moex_trio_360_clean_v1",
     account_id: "paper_moex_trio_360_clean_v1",
