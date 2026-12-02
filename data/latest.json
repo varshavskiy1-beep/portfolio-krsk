@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-02T15:41:18Z",
+  "generated_at": "2026-12-02T16:03:35Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "979883.7888526701",
-      "updated_utc": "2026-12-02T15:41:14.182805Z",
+      "updated_utc": "2026-12-02T16:03:35.007568Z",
       "positions": [
         {
           "position_id": "p_c45659ad70b7",
@@ -54,7 +54,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "993826.1035295201",
-      "updated_utc": "2026-12-02T15:41:14.185067Z",
+      "updated_utc": "2026-12-02T16:03:35.012686Z",
       "positions": [
         {
           "position_id": "p_25decdfd3b66",
@@ -73,7 +73,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-02T15:41:14.187167Z",
+      "updated_utc": "2026-12-02T16:03:35.015539Z",
       "positions": [],
       "seed": "10000"
     },
@@ -84,7 +84,7 @@
       "seed": "10000",
       "equity": "10000.0",
       "cash": "10000.0",
-      "updated_utc": "2026-12-02T15:40:01Z",
+      "updated_utc": "2026-12-02T16:00:01Z",
       "positions": [],
       "note": "Бумага. «Десятка Earn», акции США, старт 10000 USD. На биржу ордера не идут."
     },
@@ -138,20 +138,20 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "336739.71549399605",
-      "cash": "0.3306939960367572",
-      "updated_utc": "2026-12-02T15:02:09Z",
+      "equity": "338022.7831419961",
+      "cash": "1.2811419960275998",
+      "updated_utc": "2026-12-02T16:02:04Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
-          "qty": "118",
-          "avg_px": "1713.1"
+          "qty": "120",
+          "avg_px": "1700.0"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "156798",
+          "qty": "157395",
           "avg_px": "2.1476"
         }
       ],
@@ -2291,6 +2291,10 @@
         {
           "t": "2026-12-02T17:00:00",
           "equity": "336739.72"
+        },
+        {
+          "t": "2026-12-02T18:00:00",
+          "equity": "338022.78"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан, паёв LQDT ноль. На биржу ордера не идут.",
@@ -2299,7 +2303,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-02",
-      "pct_return": 12.24657183133202
+      "pct_return": 12.674261047332024
     },
     {
       "bot_id": "cny_mom_h360",
@@ -6907,9 +6911,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1004848.90",
+      "equity": "1005217.10",
       "cash": "6490.38",
-      "updated_utc": "2026-12-02T15:24:03Z",
+      "updated_utc": "2026-12-02T15:42:02Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -6918,10 +6922,10 @@
           "side": "long",
           "qty": "1052",
           "signed_qty": 1052,
-          "value_rub": 998358.52,
+          "value_rub": 998726.72,
           "status": "ok",
-          "avg_px": "949.01",
-          "mark": "949.01"
+          "avg_px": "949.36",
+          "mark": "949.36"
         },
         {
           "symbol": "CRZ6",
@@ -7159,6 +7163,10 @@
         {
           "t": "2026-12-02T15:00:00Z",
           "equity": 1004848.9
+        },
+        {
+          "t": "2026-12-02T15:42:02Z",
+          "equity": 1005217.1
         }
       ],
       "equity_curve": [
@@ -7357,6 +7365,10 @@
         {
           "t": "2026-12-02T15:00:00Z",
           "equity": "1004848.90"
+        },
+        {
+          "t": "2026-12-02T15:42:02Z",
+          "equity": "1005217.10"
         }
       ],
       "note": "Бумага. «Трио-360 · Всепогодный» (CR, MXI, GLDRUBF под 100% залог ближних ОФЗ <= 1 г., только MOEX), старт 1 000 000 RUB. На биржу ордера не идут.",
@@ -7364,11 +7376,11 @@
       "cash_rub": 6490.38,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1052,
-      "ofz_value_rub": 998358.52,
-      "pct_return": 0.4849,
+      "ofz_value_rub": 998726.72,
+      "pct_return": 0.5217,
       "as_of": "2026-12-02",
       "go_used_rub": 82468.13,
-      "go_pct": 8.21,
+      "go_pct": 8.2,
       "collateral_coverage_x": 11.34
     }
   ],
