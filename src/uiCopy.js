@@ -41,7 +41,7 @@ function isUsdtAccountCopy(account) {
   return USDT_ACCOUNT_COPY_IDS.has(account.bot_id) || USDT_ACCOUNT_COPY_IDS.has(account.account_id);
 }
 
-/** В текстах фида про валюту счёта: retired USDT-счета → USDT; OAC не трогаем. */
+/** В текстах фида про валюту счёта: retired USDT-счета → USDT; USD-счета не трогаем. */
 export function rewriteAccountCurrencyCopy(text, account) {
   if (text == null || text === "") return "";
   const raw = String(text);

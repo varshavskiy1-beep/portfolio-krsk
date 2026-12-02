@@ -85,81 +85,6 @@
       "note": "Бумага. Робот 2 MSTR/TSLA/SPCX 1h. Ордера на биржу не идут. equity = mark-to-market на тиках US RTH; cash = реализованный кэш."
     },
     {
-      "bot_id": "oac_paper",
-      "account_id": "oac_paper",
-      "currency": "USD",
-      "seed": "10000",
-      "equity": "9444.13",
-      "cash": "0.0",
-      "boxx_usd": "4771.02",
-      "updated_utc": "2026-10-24T03:45:14Z",
-      "positions": [
-        {
-          "symbol": "AAPL",
-          "side": "long",
-          "qty": "1.4050242041784535",
-          "value_usd": "488.57"
-        },
-        {
-          "symbol": "AMD",
-          "side": "long",
-          "qty": "0.9009310740243197",
-          "value_usd": "465.59"
-        },
-        {
-          "symbol": "AMZN",
-          "side": "long",
-          "qty": "1.8082078526613705",
-          "value_usd": "448.44"
-        },
-        {
-          "symbol": "INTC",
-          "side": "long",
-          "qty": "5.262994464710206",
-          "value_usd": "457.67"
-        },
-        {
-          "symbol": "META",
-          "side": "long",
-          "qty": "0.6870867059056983",
-          "value_usd": "441.54"
-        },
-        {
-          "symbol": "MSFT",
-          "side": "long",
-          "qty": "0.8943670833461206",
-          "value_usd": "469.1"
-        },
-        {
-          "symbol": "MU",
-          "side": "long",
-          "qty": "0.5400919579852649",
-          "value_usd": "473.96"
-        },
-        {
-          "symbol": "NVDA",
-          "side": "long",
-          "qty": "2.2109061713894356",
-          "value_usd": "466.41"
-        },
-        {
-          "symbol": "SPCX",
-          "side": "long",
-          "qty": "3.2668229556845554",
-          "value_usd": "481.82"
-        },
-        {
-          "symbol": "TSLA",
-          "side": "long",
-          "qty": "1.2895957303254117",
-          "value_usd": "480.01"
-        }
-      ],
-      "note": "Бумага. «Ядро внимания», акции США, старт 10000 USD. На биржу ордера не идут.",
-      "as_of": "2026-10-23",
-      "defence": true
-    },
-    {
       "bot_id": "desyatka_earn_paper",
       "account_id": "desyatka_earn_paper",
       "currency": "USD",
@@ -1497,10 +1422,6 @@
     {
       "bot_id": "three_robots_okx_nasdaq_1h",
       "logic": "OKX USDT-SWAP, бумага, 1h. MSTR/TSLA/SPCX. На биржу ордера не идут."
-    },
-    {
-      "bot_id": "oac_paper",
-      "logic": "Акции США, бумага, $10 000. Каждый день берёт топ-20 бумаг по объёму опционов OCC. Раз в неделю покупает до 10 имён, которые держались в топе 15 из последних 20 сессий, по 10% на имя. Если JPM или BTC ниже своей EMA100, по 5% на имя. Всё остальное стоит в BOXX. На биржу ордера не идут."
     },
     {
       "bot_id": "desyatka_earn_paper",

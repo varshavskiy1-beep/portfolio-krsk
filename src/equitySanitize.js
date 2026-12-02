@@ -20,6 +20,9 @@ import {
   YOUNG_BOUNCE_ACCOUNT_ID,
   YOUNG_BOUNCE_ALIASES,
   YOUNG_BOUNCE_BOT_ID,
+  OAC_PAPER_ACCOUNT_ID,
+  OAC_PAPER_ALIASES,
+  OAC_PAPER_BOT_ID,
   isHiddenPortalAccount,
   isHiddenPortalId,
 } from "./strategyMeta.js";
@@ -40,6 +43,9 @@ const RETIRED_EQUITY_IDS = new Set([
   YOUNG_BOUNCE_BOT_ID,
   YOUNG_BOUNCE_ACCOUNT_ID,
   ...YOUNG_BOUNCE_ALIASES,
+  OAC_PAPER_BOT_ID,
+  OAC_PAPER_ACCOUNT_ID,
+  ...OAC_PAPER_ALIASES,
 ]);
 
 function isRetiredFeedId(id) {

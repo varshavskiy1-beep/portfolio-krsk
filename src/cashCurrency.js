@@ -34,7 +34,7 @@ export const BOT_CURRENCY = {
   mayak_imoex_mom10_lev2: "RUB",
 };
 
-/** Валюта карточки = инструмент: OAC и Десятка Earn — USD; Цикл 60/40 и РФ Консерватив — RUB. */
+/** Валюта карточки = инструмент: Десятка Earn — USD; Цикл 60/40 и РФ Консерватив — RUB. */
 export const FORCE_CURRENCY = {
   young_bounce_combo: "USDT",
   oac_paper: "USD",

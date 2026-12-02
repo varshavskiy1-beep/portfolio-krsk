@@ -47,7 +47,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const TARGET = YOUNG_BOUNCE_BOT_ID;
 const YB = YOUNG_BOUNCE_SERIES_KEY;
 const ETH = "eth_okx_moex::eth_okx_moex";
-const OAC = "oac_paper::oac_paper";
+const OAC = "desyatka_earn_paper::desyatka_earn_paper";
 const CNY = "cny_mom_h360::cny_mom_h360";
 const RU = "who_pays::paper_ru_eq";
 const FORTS = "who_pays::paper_forts";
@@ -60,6 +60,7 @@ const PREVIOUSLY_RETIRED = [
   WHO_PAYS_US_EQ_ACCOUNT_ID,
   V6B1_BOT_ID,
   WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID,
+  "oac_paper",
 ];
 
 function jsonResponse(body, ok = true) {
@@ -81,8 +82,8 @@ function staleLatest() {
         seed: "10000",
       },
       {
-        bot_id: "oac_paper",
-        account_id: "oac_paper",
+        bot_id: "desyatka_earn_paper",
+        account_id: "desyatka_earn_paper",
         currency: "USD",
         equity: "9444.13",
         seed: "10000",
@@ -121,7 +122,7 @@ function staleLatest() {
     ],
     manifest: [
       { bot_id: YOUNG_BOUNCE_BOT_ID, logic: "retired" },
-      { bot_id: "oac_paper", logic: "ok" },
+      { bot_id: "desyatka_earn_paper", logic: "ok" },
       { bot_id: "eth_okx_moex", logic: "ok" },
       { bot_id: WHO_PAYS_BOT_ID, logic: "ok" },
     ],
@@ -144,8 +145,8 @@ function staleHistory() {
         ],
       },
       [OAC]: {
-        bot_id: "oac_paper",
-        account_id: "oac_paper",
+        bot_id: "desyatka_earn_paper",
+        account_id: "desyatka_earn_paper",
         currency: "USD",
         seed: 10000,
         points: [{ t: "2026-10-24T03:45:14Z", equity: 9444.13 }],
@@ -218,7 +219,7 @@ test("stale feed + history: young bounce card/OG/passport gone; neighbors stay",
   const cards = mergePortalAccounts(latest.accounts);
   assert.equal(cards.some((a) => a.bot_id === TARGET || a.account_id === TARGET), false);
   assert.equal(displayedBotIds(latest.accounts).includes(TARGET), false);
-  assert.ok(cards.some((a) => a.bot_id === "oac_paper"));
+  assert.ok(cards.some((a) => a.bot_id === "desyatka_earn_paper"));
   assert.ok(cards.some((a) => a.bot_id === "eth_okx_moex"));
   assert.ok(cards.some((a) => a.bot_id === WHO_PAYS_BOT_ID && a.account_id === "paper_ru_eq"));
   assert.ok(cards.some((a) => a.bot_id === WHO_PAYS_BOT_ID && a.account_id === "paper_forts"));
@@ -248,7 +249,7 @@ test("direct hashes #/s/young-bounce and #/s/young_bounce_combo are blocked", ()
   assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/young_bounce")), true);
   assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/young-bounce-combo")), true);
   assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/eth_okx_moex")), false);
-  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/oac_paper")), false);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/desyatka_earn_paper")), false);
 });
 
 test("incoming bot_id on a later sync still cannot recreate the series", () => {
@@ -265,13 +266,13 @@ test("publisher sanitize drops young bounce from gh-pages payloads and keeps nei
   const latest = staleLatest();
   const hist = staleHistory();
   const ethAcc = JSON.stringify(latest.accounts.find((a) => a.bot_id === "eth_okx_moex"));
-  const oacAcc = JSON.stringify(latest.accounts.find((a) => a.bot_id === "oac_paper"));
+  const oacAcc = JSON.stringify(latest.accounts.find((a) => a.bot_id === "desyatka_earn_paper"));
   sanitizeCabinetSnapshot(latest, hist);
   assert.equal(latest.accounts.some((a) => a.bot_id === TARGET), false);
   assert.equal(latest.manifest.some((m) => m.bot_id === TARGET), false);
   assert.equal(hist.series[YB], undefined);
   assert.equal(JSON.stringify(latest.accounts.find((a) => a.bot_id === "eth_okx_moex")), ethAcc);
-  assert.equal(JSON.stringify(latest.accounts.find((a) => a.bot_id === "oac_paper")), oacAcc);
+  assert.equal(JSON.stringify(latest.accounts.find((a) => a.bot_id === "desyatka_earn_paper")), oacAcc);
 });
 
 test("stale live JSON cache: fetchCabinetSnapshot never returns young bounce", async () => {
@@ -290,7 +291,7 @@ test("stale live JSON cache: fetchCabinetSnapshot never returns young bounce", a
     assert.equal(snap.latest.accounts.some((a) => a.bot_id === TARGET), false);
     assert.equal(snap.history.series[YB], undefined);
     assert.ok(snap.latest.accounts.some((a) => a.bot_id === "eth_okx_moex"));
-    assert.ok(snap.latest.accounts.some((a) => a.bot_id === "oac_paper"));
+    assert.ok(snap.latest.accounts.some((a) => a.bot_id === "desyatka_earn_paper"));
     assert.ok(snap.history.series[ETH]);
     assert.ok(snap.history.series[OAC]);
   } finally {
@@ -310,7 +311,7 @@ test("tracked latest.json / history.json / backtests.json have no young bounce; 
   const latest = JSON.parse(latestText);
   const history = JSON.parse(historyText);
   assert.ok(latest.accounts.some((a) => a.bot_id === "eth_okx_moex"));
-  assert.ok(latest.accounts.some((a) => a.bot_id === "oac_paper"));
+  assert.ok(latest.accounts.some((a) => a.bot_id === "desyatka_earn_paper"));
   assert.ok(latest.accounts.some((a) => a.bot_id === WHO_PAYS_BOT_ID && a.account_id === "paper_ru_eq"));
   assert.ok(latest.accounts.some((a) => a.bot_id === WHO_PAYS_BOT_ID && a.account_id === "paper_forts"));
   assert.ok(latest.accounts.some((a) => a.bot_id === WHO_PAYS_BOT_ID && a.account_id === "paper_crypto_perp"));

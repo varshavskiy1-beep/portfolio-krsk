@@ -5,11 +5,11 @@ import { ogDescription, ogImageHref, ogTitle } from "./ogWinner.js";
 
 test("share page keeps og/twitter tags and redirects browsers to the portal", () => {
   const row = {
-    account: { bot_id: "oac_paper", account_id: "oac_paper" },
+    account: { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper" },
     pnl: 4515.61,
     pct: 0.451561,
     currency: "USDT",
-    key: "oac_paper::oac_paper",
+    key: "desyatka_earn_paper::desyatka_earn_paper",
   };
   const image = ogImageHref("2026-09-20T08:45:43Z");
   const html = renderSharePage({ row, image });

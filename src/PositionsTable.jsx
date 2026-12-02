@@ -19,14 +19,12 @@ import {
   isMoexMulti360,
   isOfficeSignalsComonCny,
   isRfBondsRateCycle,
-  OAC_PAPER_BOT_ID,
 } from "./strategyMeta.js";
 import { formatMoneyRu, patternLabel, positionHasField, sideLabel } from "./uiCopy.js";
 
 /**
  * Таблица позиций. mark, pattern, value_usd и value_rub — только если есть хотя бы у одной строки.
  * compact: карточка на главной (без стопа, без текста «позиций нет»).
- * oac_paper: Тикер | Кол-во | Стоимость, $ (value_usd, без цены и стороны).
  * desyatka_earn_paper: тикер, сторона, qty строкой, avg_px и/или value_usd если есть.
  * cycle_6040_paper: DIVD|SBLB|LQDT, long, qty строкой, avg_px и/или value_rub если есть.
  * rf_conservative_comon: SBMX|SBRB|LQDT, long, qty строкой, avg_px и/или value_rub если есть.
@@ -81,31 +79,6 @@ export default function PositionsTable({ positions, compact = false, botId, acco
       return <p className="muted">{hint}</p>;
     }
     return compact ? null : <p className="muted">Открытых позиций сейчас нет.</p>;
-  }
-
-  if (botId === OAC_PAPER_BOT_ID) {
-    return (
-      <div className="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Тикер</th>
-              <th>Кол-во</th>
-              <th>Стоимость, $</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((p, i) => (
-              <tr key={p.position_id || `${p.symbol}-${i}`}>
-                <td>{p.symbol}</td>
-                <td>{p.qty}</td>
-                <td>{formatMoneyRu(Number(p.value_usd), "USD")}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    );
   }
 
   const showMark = ethOkx || officeSignals || moexMulti ? false : rows.some((p) => positionHasField(p, "mark"));

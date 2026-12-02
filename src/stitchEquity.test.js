@@ -42,7 +42,7 @@ import {
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const backtests = JSON.parse(readFileSync(join(root, "public/data/backtests.json"), "utf8"));
 const history = JSON.parse(readFileSync(join(root, "public/data/history.json"), "utf8"));
-const OAC = { bot_id: "oac_paper", account_id: "oac_paper" };
+const DESYATKA = { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper" };
 const RETIRED_BACKTEST_KEYS = [
   "three_robots_okx_nasdaq_1h::paper_block2",
   "v6b1::v6b1",
@@ -50,7 +50,6 @@ const RETIRED_BACKTEST_KEYS = [
 /** Portal-retired series that still keep Russian stitch copy for archival curves. */
 const RETIRED_STITCH_COPY_KEYS = ["v6b1::v6b1"];
 const SERIES_KEYS = [
-  "oac_paper::oac_paper",
   "desyatka_earn_paper::desyatka_earn_paper",
   "cycle_6040_paper::cycle_6040_paper",
   "rf_conservative_comon::rf_conservative_comon",
@@ -77,11 +76,6 @@ const WHO_PERP = { bot_id: "who_pays", account_id: "paper_crypto_perp" };
 const IN_SAMPLE_ONLY = "Бэктест: только на тех же данных, где подбирались правила.";
 const IN_SAMPLE_UNTIL_SEP = "Бэктест: на тех же данных, где подбирались правила, до 08.09.2026, дальше вне выборки.";
 const IN_SAMPLE_UNTIL_JUN = "Бэктест: на тех же данных, где подбирались правила, до 30.06.2026, дальше вне выборки.";
-
-function stitchAccount(account) {
-  const paper = stitchPaperPoints(account, null, history);
-  return stitchEquity(backtestPointsFor(backtests, account), paper);
-}
 
 function daily(start, n, step = 1) {
   const out = [];
@@ -175,10 +169,10 @@ test("backtests.json has the live tester series — no invented keys", () => {
     Object.keys(backtests.series).sort(),
     [...SERIES_KEYS, ...RETIRED_BACKTEST_KEYS].sort(),
   );
-  const pts = backtestPointsFor(backtests, OAC);
-  assert.equal(pts.length, 481);
-  assert.equal(pts[0].t, "2024-10-24");
-  assert.equal(pts.at(-1).t, "2026-09-24");
+  const pts = backtestPointsFor(backtests, DESYATKA);
+  assert.equal(pts.length, 496);
+  assert.equal(pts[0].t, "2024-10-04");
+  assert.equal(pts.at(-1).t, "2026-09-28");
   const rate = backtestPointsFor(backtests, { bot_id: "rf_bonds_rate_cycle", account_id: "rf_bonds_rate_cycle" });
   assert.equal(rate.length, 378);
   assert.equal(rate[0].t, "2019-06-21");
@@ -263,11 +257,11 @@ test("kindHonestyLine maps known kinds and hides unknown", () => {
   assert.equal(kindHonestyLine("other_kind"), "");
   assert.equal(kindHonestyLine(""), "");
   assert.equal(kindHonestyLine(null), "");
-  const oac = backtestHonestyLines(backtestRowFor(backtests, OAC), OAC);
-  assert.equal(oac[0], "Бэктест: правила зафиксированы заранее.");
-  assert.equal(oac[1], COSTS_RU_BY_KEY[seriesKey(OAC)]);
-  const oacRow = backtestRowFor(backtests, OAC);
-  assert.equal(backtestSourceDisplay(oacRow, OAC), SOURCE_RU_BY_KEY[seriesKey(OAC)]);
+  const desyatka = backtestHonestyLines(backtestRowFor(backtests, DESYATKA), DESYATKA);
+  assert.equal(desyatka[0], IN_SAMPLE_ONLY);
+  assert.equal(desyatka[1], COSTS_RU_BY_KEY[seriesKey(DESYATKA)]);
+  const desyatkaRow = backtestRowFor(backtests, DESYATKA);
+  assert.equal(backtestSourceDisplay(desyatkaRow, DESYATKA), SOURCE_RU_BY_KEY[seriesKey(DESYATKA)]);
   assert.match(feedSourceLine("2026-10-17T10:45:45Z"), /лента бумажных счетов/);
   const ethAcc = { bot_id: "eth_okx_moex", account_id: "eth_okx_moex" };
   const ethLines = backtestHonestyLines(backtestRowFor(backtests, ethAcc), ethAcc);
@@ -334,22 +328,6 @@ test("accounts without a series stay Склейки нет: …", () => {
   assert.equal(missing.ok, false);
   assert.equal(stitchCaption({ ok: false, reason: "no_paper" }), "Склейки нет: у бумаги ещё нет точек эквити.");
   assert.equal(stitchCaption({ ok: false, reason: "backtest_after_paper" }), "Склейки нет: бэктест начинается позже бумаги.");
-});
-
-test("oac_paper stitch from backtests.json + history.json: join ≤7d, yoy bars, no sma36", () => {
-  const st = stitchAccount(OAC);
-  assert.equal(st.ok, true);
-  assert.equal(st.joinDay, "2026-09-24");
-  assert.equal(st.paperStart, "2026-09-25");
-  const gapMs = Date.parse(`${st.paperStart}T00:00:00Z`) - Date.parse(`${st.joinDay}T00:00:00Z`);
-  const gapDays = Math.round(gapMs / 86400000);
-  assert.ok(gapDays <= GAP_DAYS);
-  const paperRows = st.daily.filter((row) => row.segment === "paper");
-  const before = st.daily.filter((row) => row.day < st.paperStart).at(-1);
-  assert.ok(before);
-  assert.ok(Math.abs(paperRows[0].eq - before.eq) < 1e-6);
-  assert.ok(st.yoy.length >= 1, `yoy bars: ${st.yoy.length}`);
-  assert.equal(st.yoy.every((row) => row.sma36 == null), true);
 });
 
 test("rf_bonds_rate_cycle: wealth-index 2.44 would explode stitch; reset keeps RUB scale", () => {
@@ -527,7 +505,7 @@ test("moex quad/trio official CSVs: sha256, window, stitch on 2026-11-27", () =>
 test("stitchPaperPoints: equity_curve wins over stale history.json", () => {
   const stale = {
     series: {
-      "oac_paper::oac_paper": {
+      "desyatka_earn_paper::desyatka_earn_paper": {
         points: [
           { t: "2026-09-21T13:10:00Z", equity: 19500 },
           { t: "2026-09-22T13:10:33Z", equity: 18379.91 },
@@ -536,8 +514,8 @@ test("stitchPaperPoints: equity_curve wins over stale history.json", () => {
     },
   };
   const acc = {
-    bot_id: "oac_paper",
-    account_id: "oac_paper",
+    bot_id: "desyatka_earn_paper",
+    account_id: "desyatka_earn_paper",
     equity_curve: [
       { t: "2026-09-18T16:39:08Z", equity: "10000.0" },
       { t: "2026-09-21T13:10:00Z", equity: "10000.0" },
@@ -548,7 +526,7 @@ test("stitchPaperPoints: equity_curve wins over stale history.json", () => {
   assert.equal(pts.length, 3);
   assert.deepEqual(pts[0], { t: "2026-09-18T16:39:08Z", equity: 10000 });
   assert.ok(!pts.some((p) => p.equity === 19500));
-  const noCurve = stitchPaperPoints({ bot_id: "oac_paper", account_id: "oac_paper" }, null, stale);
+  const noCurve = stitchPaperPoints({ bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper" }, null, stale);
   assert.equal(noCurve[0].equity, 19500);
 });
 
