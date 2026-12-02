@@ -87,6 +87,7 @@ function staleLatest() {
         currency: "USD",
         equity: "9444.13",
         seed: "10000",
+        updated_utc: "2026-12-02T07:16:06Z",
       },
       {
         bot_id: "eth_okx_moex",
@@ -149,7 +150,7 @@ function staleHistory() {
         account_id: "desyatka_earn_paper",
         currency: "USD",
         seed: 10000,
-        points: [{ t: "2026-10-24T03:45:14Z", equity: 9444.13 }],
+        points: [{ t: "2026-12-02T07:16:06Z", equity: 9444.13 }],
       },
       [ETH]: {
         bot_id: "eth_okx_moex",

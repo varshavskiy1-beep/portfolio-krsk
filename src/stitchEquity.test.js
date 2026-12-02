@@ -367,6 +367,27 @@ test("who_pays paper_crypto_perp: after 10k fix1 reset, old 15k backtest is not 
   assert.match(stitchCaption(st), /Склейки нет/);
 });
 
+test("desyatka_earn_paper: after 10k seed reset, old backtest is not glued", () => {
+  const paper = stitchPaperPoints(DESYATKA, null, history);
+  assert.equal(paper[0].t.startsWith("2026-12-02"), true);
+  assert.equal(
+    paper.some(
+      (p) =>
+        p.t.startsWith("2026-09") ||
+        p.t.startsWith("2026-10") ||
+        p.t.startsWith("2026-11") ||
+        p.t.startsWith("2026-12-02T03") ||
+        Number(p.equity) === 8878.9825,
+    ),
+    false,
+  );
+  const st = stitchEquity(backtestPointsFor(backtests, DESYATKA), paper);
+  assert.equal(st.ok, false);
+  assert.equal(st.reason, "gap");
+  assert.equal(st.paperStart, "2026-12-02");
+  assert.match(stitchCaption(st), /Склейки нет/);
+});
+
 test("who_pays ru/forts have no tape backtest — one gray line", () => {
   assert.equal(WHO_PAYS_NO_TAPE_KEYS.length, 2);
   assert.ok(!WHO_PAYS_NO_TAPE_KEYS.includes("who_pays::paper_us_eq"));
@@ -384,7 +405,9 @@ test("who_pays ru/forts have no tape backtest — one gray line", () => {
 });
 
 test("all remaining tester series stitch with history.json within GAP_DAYS", () => {
-  const accounts = SERIES_KEYS.filter((k) => k !== "who_pays::paper_crypto_perp").map((k) => {
+  const accounts = SERIES_KEYS.filter(
+    (k) => k !== "who_pays::paper_crypto_perp" && k !== "desyatka_earn_paper::desyatka_earn_paper",
+  ).map((k) => {
     const [bot_id, account_id] = k.split("::");
     return { bot_id, account_id };
   });
@@ -417,6 +440,7 @@ test("reset_from and chart v2 defaults are untouched", () => {
     [
       RATE_CYCLE_SERIES_KEY,
       V6B1_SERIES_KEY,
+      "desyatka_earn_paper::desyatka_earn_paper",
       "who_pays::paper_ru_eq",
       "who_pays::paper_forts",
       "who_pays::paper_crypto_perp",
@@ -505,7 +529,7 @@ test("moex quad/trio official CSVs: sha256, window, stitch on 2026-11-27", () =>
 test("stitchPaperPoints: equity_curve wins over stale history.json", () => {
   const stale = {
     series: {
-      "desyatka_earn_paper::desyatka_earn_paper": {
+      "cycle_6040_paper::cycle_6040_paper": {
         points: [
           { t: "2026-09-21T13:10:00Z", equity: 19500 },
           { t: "2026-09-22T13:10:33Z", equity: 18379.91 },
@@ -514,8 +538,8 @@ test("stitchPaperPoints: equity_curve wins over stale history.json", () => {
     },
   };
   const acc = {
-    bot_id: "desyatka_earn_paper",
-    account_id: "desyatka_earn_paper",
+    bot_id: "cycle_6040_paper",
+    account_id: "cycle_6040_paper",
     equity_curve: [
       { t: "2026-09-18T16:39:08Z", equity: "10000.0" },
       { t: "2026-09-21T13:10:00Z", equity: "10000.0" },
@@ -526,7 +550,7 @@ test("stitchPaperPoints: equity_curve wins over stale history.json", () => {
   assert.equal(pts.length, 3);
   assert.deepEqual(pts[0], { t: "2026-09-18T16:39:08Z", equity: 10000 });
   assert.ok(!pts.some((p) => p.equity === 19500));
-  const noCurve = stitchPaperPoints({ bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper" }, null, stale);
+  const noCurve = stitchPaperPoints({ bot_id: "cycle_6040_paper", account_id: "cycle_6040_paper" }, null, stale);
   assert.equal(noCurve[0].equity, 19500);
 });
 

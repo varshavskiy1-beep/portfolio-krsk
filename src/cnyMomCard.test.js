@@ -318,7 +318,7 @@ test("stale bundled 335539 CNY becomes нет данных; other accounts stay"
   const latest = {
     generated_at: "2026-10-24T06:13:05Z",
     accounts: [
-      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", seed: "10000", equity: "10100" },
+      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", seed: "10000", equity: "10100", updated_utc: "2026-12-02T07:16:06Z" },
       {
         bot_id: CNY_MOM_H360_BOT_ID,
         account_id: CNY_MOM_H360_ACCOUNT_ID,
@@ -334,7 +334,7 @@ test("stale bundled 335539 CNY becomes нет данных; other accounts stay"
   };
   const hist = {
     series: {
-      "desyatka_earn_paper::desyatka_earn_paper": { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", points: [{ t: "2026-10-15T17:27:12Z", equity: 10000 }] },
+      "desyatka_earn_paper::desyatka_earn_paper": { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", seed: 10000, points: [{ t: "2026-12-02T07:16:06Z", equity: 10000 }] },
       [CNY_MOM_H360_SERIES_KEY]: {
         bot_id: CNY_MOM_H360_BOT_ID,
         account_id: CNY_MOM_H360_ACCOUNT_ID,
@@ -381,7 +381,7 @@ test("publisher replace writes journal generation and leaves neighbor series unt
         seed: 300000,
         points: OLD_CNY_BOOK,
       },
-      "desyatka_earn_paper::desyatka_earn_paper": { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", points: [{ t: "2026-10-15T17:27:12Z", equity: 10000 }] },
+      "desyatka_earn_paper::desyatka_earn_paper": { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", seed: 10000, points: [{ t: "2026-12-02T07:16:06Z", equity: 10000 }] },
       "eth_okx_moex::eth_okx_moex": {
         bot_id: "eth_okx_moex",
         account_id: "eth_okx_moex",
@@ -394,7 +394,7 @@ test("publisher replace writes journal generation and leaves neighbor series unt
   mergeLatestIntoHistory(hist, {
     generated_at: "2026-11-12T04:30:00Z",
     accounts: [
-      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "10100", updated_utc: "2026-11-12T04:30:00Z" },
+      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "10100", updated_utc: "2026-12-02T08:00:00Z" },
       cnyJournalAccount(),
       { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", equity: "300000", updated_utc: "2026-10-13T00:00:00Z" },
     ],
@@ -477,7 +477,7 @@ test("host extract: replace writes exact 479 naive points; pct is from seed not 
           })),
         ],
       },
-      "desyatka_earn_paper::desyatka_earn_paper": { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", points: [{ t: "2026-10-15T17:27:12Z", equity: 10112.256057314 }] },
+      "desyatka_earn_paper::desyatka_earn_paper": { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", seed: 10000, points: [{ t: "2026-12-02T07:16:06Z", equity: 10112.256057314 }] },
       "eth_okx_moex::eth_okx_moex": {
         bot_id: "eth_okx_moex",
         account_id: "eth_okx_moex",
@@ -517,7 +517,7 @@ test("host extract: replace writes exact 479 naive points; pct is from seed not 
   mergeLatestIntoHistory(oldHist, {
     generated_at: extract.generated_at,
     accounts: [
-      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "10112.256057314", updated_utc: "2026-10-15T17:27:12Z" },
+      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "10112.256057314", updated_utc: "2026-12-02T07:16:06Z" },
       row,
       {
         bot_id: "eth_okx_moex",
@@ -585,7 +585,7 @@ test("publisher empty CNY replace does not wipe a valid journal series", () => {
         history_mode: "replace",
         points: CNY_JOURNAL_SYNTH.map((p) => ({ t: p.t, equity: Number(p.equity) })),
       },
-      "desyatka_earn_paper::desyatka_earn_paper": { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", points: [{ t: "2026-10-15T17:27:12Z", equity: 10000 }] },
+      "desyatka_earn_paper::desyatka_earn_paper": { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", seed: 10000, points: [{ t: "2026-12-02T07:16:06Z", equity: 10000 }] },
     },
   };
   const before = JSON.stringify(hist.series[CNY_MOM_H360_SERIES_KEY]);
@@ -594,7 +594,7 @@ test("publisher empty CNY replace does not wipe a valid journal series", () => {
     generated_at: "2026-11-12T05:10:00Z",
     accounts: [
       cnyJournalAccount({ history: [], equity_curve: [] }),
-      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "10000", updated_utc: "2026-10-15T17:27:12Z" },
+      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "10000", updated_utc: "2026-12-02T07:16:06Z" },
     ],
   });
   assert.equal(JSON.stringify(hist.series[CNY_MOM_H360_SERIES_KEY]), before);
@@ -670,7 +670,7 @@ test("reviewed prefix 198 + live journal tail: first 12 Oct 300000, no 335539, o
       { symbol: "CRZ6", side: "short", qty: "-63" },
     ],
   };
-  const v6 = { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", points: [{ t: "2026-10-15T17:27:12Z", equity: 10112 }] };
+  const v6 = { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", seed: 10000, points: [{ t: "2026-12-02T07:16:06Z", equity: 10112 }] };
   const eth = { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", points: [{ t: "2026-11-10T13:00:00", equity: 302889.84 }] };
   const hist = {
     series: {
@@ -752,7 +752,7 @@ test("unknown future CNY generation does not inherit v1 prefix", () => {
     history: journal,
     equity: "316776.40",
   });
-  const v6 = { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", points: [{ t: "2026-10-15T17:27:12Z", equity: 10112 }] };
+  const v6 = { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", seed: 10000, points: [{ t: "2026-12-02T07:16:06Z", equity: 10112 }] };
   const hist = {
     series: {
       [CNY_MOM_H360_SERIES_KEY]: {
@@ -793,7 +793,7 @@ test("empty replace does not wipe persisted prefix+journal", () => {
         prefix_generation: CNY_BOOK_PREFIX_GENERATION,
         points: [...reviewedCnyPrefixFixture(), ...journal],
       },
-      "desyatka_earn_paper::desyatka_earn_paper": { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", points: [{ t: "2026-10-15T17:27:12Z", equity: 10112 }] },
+      "desyatka_earn_paper::desyatka_earn_paper": { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", seed: 10000, points: [{ t: "2026-12-02T07:16:06Z", equity: 10112 }] },
     },
   };
   const before = JSON.stringify(hist.series[CNY_MOM_H360_SERIES_KEY]);

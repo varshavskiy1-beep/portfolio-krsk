@@ -72,9 +72,9 @@ test("applyHistoryResets removes old v6b1 trade and seeds 10000 if empty", () =>
         seed: 10000,
         points: V6B1_OLD,
       },
-      "desyatka_earn_paper::desyatka_earn_paper": {
-        bot_id: "desyatka_earn_paper",
-        account_id: "desyatka_earn_paper",
+      "cycle_6040_paper::cycle_6040_paper": {
+        bot_id: "cycle_6040_paper",
+        account_id: "cycle_6040_paper",
         points: [{ t: "2026-01-01", equity: 9000 }],
       },
     },
@@ -87,8 +87,8 @@ test("applyHistoryResets removes old v6b1 trade and seeds 10000 if empty", () =>
   assert.deepEqual(hist.series[V6B1_SERIES_KEY].points, [
     { t: V6B1_RESET_FROM, equity: 10000 },
   ]);
-  assert.equal(hist.series["desyatka_earn_paper::desyatka_earn_paper"].points.length, 1);
-  assert.equal(hist.series["desyatka_earn_paper::desyatka_earn_paper"].points[0].equity, 9000);
+  assert.equal(hist.series["cycle_6040_paper::cycle_6040_paper"].points.length, 1);
+  assert.equal(hist.series["cycle_6040_paper::cycle_6040_paper"].points[0].equity, 9000);
 
   const empty = { series: {} };
   applyHistoryResets(empty);
@@ -101,7 +101,8 @@ test("sync must not append points earlier than reset_from", () => {
   assert.equal(shouldAppendHistoryPoint(V6B1_SERIES_KEY, "2026-10-15T15:02:44Z"), false);
   assert.equal(shouldAppendHistoryPoint(V6B1_SERIES_KEY, V6B1_RESET_FROM), true);
   assert.equal(shouldAppendHistoryPoint(V6B1_SERIES_KEY, "2026-10-15T17:40:00Z"), true);
-  assert.equal(shouldAppendHistoryPoint("desyatka_earn_paper::desyatka_earn_paper", "2026-01-01T00:00:00Z"), true);
+  assert.equal(shouldAppendHistoryPoint("cycle_6040_paper::cycle_6040_paper", "2026-01-01T00:00:00Z"), true);
+  assert.equal(shouldAppendHistoryPoint("desyatka_earn_paper::desyatka_earn_paper", "2026-01-01T00:00:00Z"), false);
 });
 
 test("reset caption shows while the new book has one calendar day", () => {
@@ -114,15 +115,16 @@ test("reset caption shows while the new book has one calendar day", () => {
     ]),
     "",
   );
-  assert.equal(historyResetLine({ bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper" }, V6B1_OLD), "");
+  assert.equal(historyResetLine({ bot_id: "cycle_6040_paper", account_id: "cycle_6040_paper" }, V6B1_OLD), "");
 });
 
-test("HISTORY_RESETS lists v6b1, rate-cycle and who_pays ru/forts/perp fix1, not paper_block2 or forts_adr_adaptive", () => {
+test("HISTORY_RESETS lists v6b1, rate-cycle, who_pays ru/forts/perp fix1 and desyatka earn, not paper_block2 or forts_adr_adaptive", () => {
   assert.deepEqual(
     Object.keys(HISTORY_RESETS).sort(),
     [
       RATE_CYCLE_SERIES_KEY,
       V6B1_SERIES_KEY,
+      "desyatka_earn_paper::desyatka_earn_paper",
       "who_pays::paper_ru_eq",
       "who_pays::paper_forts",
       "who_pays::paper_crypto_perp",

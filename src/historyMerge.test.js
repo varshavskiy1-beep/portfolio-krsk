@@ -23,7 +23,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const latest = JSON.parse(readFileSync(join(root, "public/data/latest.json"), "utf8"));
 const history = JSON.parse(readFileSync(join(root, "public/data/history.json"), "utf8"));
 const ETH = "eth_okx_moex::eth_okx_moex";
-const OAC = "desyatka_earn_paper::desyatka_earn_paper";
+const CYCLE = "cycle_6040_paper::cycle_6040_paper";
 const clone = (x) => JSON.parse(JSON.stringify(x));
 
 test("equityCurvePoints: string equity becomes number, sorted, bad points dropped", () => {
@@ -49,10 +49,10 @@ test("merge: equity_curve replaces the stored series entirely (old 1 950 000 gon
     schema: "equity_history.v1",
     updated_at: null,
     series: {
-      [OAC]: {
-        bot_id: "desyatka_earn_paper",
-        account_id: "desyatka_earn_paper",
-        currency: "USD",
+      [CYCLE]: {
+        bot_id: "cycle_6040_paper",
+        account_id: "cycle_6040_paper",
+        currency: "RUB",
         seed: 10000,
         points: [
           { t: "2026-09-21T13:10:00Z", equity: 19500 },
@@ -62,9 +62,9 @@ test("merge: equity_curve replaces the stored series entirely (old 1 950 000 gon
     },
   };
   const acc = {
-    bot_id: "desyatka_earn_paper",
-    account_id: "desyatka_earn_paper",
-    currency: "USD",
+    bot_id: "cycle_6040_paper",
+    account_id: "cycle_6040_paper",
+    currency: "RUB",
     seed: "10000",
     equity: "9900",
     updated_utc: "2026-09-22T13:10:33Z",
@@ -75,30 +75,30 @@ test("merge: equity_curve replaces the stored series entirely (old 1 950 000 gon
     ],
   };
   mergeLatestIntoHistory(hist, { generated_at: "2026-10-20T10:17:45Z", accounts: [acc] });
-  assert.deepEqual(hist.series[OAC].points, [
+  assert.deepEqual(hist.series[CYCLE].points, [
     { t: "2026-09-18T16:39:08Z", equity: 10000 },
     { t: "2026-09-21T13:10:00Z", equity: 10000 },
     { t: "2026-09-22T13:10:33Z", equity: 9900 },
   ]);
-  assert.equal(hist.series[OAC].seed, 10000);
-  assert.equal(hist.series[OAC].currency, "USD");
+  assert.equal(hist.series[CYCLE].seed, 10000);
+  assert.equal(hist.series[CYCLE].currency, "RUB");
 });
 
 test("merge: accounts without equity_curve stay append-only", () => {
   const hist = {
     series: {
-      "desyatka_earn_paper::desyatka_earn_paper": {
-        bot_id: "desyatka_earn_paper",
-        account_id: "desyatka_earn_paper",
+      "cycle_6040_paper::cycle_6040_paper": {
+        bot_id: "cycle_6040_paper",
+        account_id: "cycle_6040_paper",
         points: [{ t: "2026-10-19T00:00:00Z", equity: 10000 }],
       },
     },
   };
   mergeLatestIntoHistory(hist, {
     generated_at: "2026-10-20T00:00:00Z",
-    accounts: [{ bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "9900", updated_utc: "2026-10-20T00:00:00Z", equity_curve: [] }],
+    accounts: [{ bot_id: "cycle_6040_paper", account_id: "cycle_6040_paper", equity: "9900", updated_utc: "2026-10-20T00:00:00Z", equity_curve: [] }],
   });
-  assert.deepEqual(hist.series["desyatka_earn_paper::desyatka_earn_paper"].points, [
+  assert.deepEqual(hist.series["cycle_6040_paper::cycle_6040_paper"].points, [
     { t: "2026-10-19T00:00:00Z", equity: 10000 },
     { t: "2026-10-20T00:00:00Z", equity: 9900 },
   ]);
@@ -143,14 +143,15 @@ test("merge drops retired paper_block2 even if leftover feed still has the accou
       "desyatka_earn_paper::desyatka_earn_paper": {
         bot_id: "desyatka_earn_paper",
         account_id: "desyatka_earn_paper",
-        points: [{ t: "2026-10-15T17:27:12Z", equity: 10000 }],
+        seed: 10000,
+        points: [{ t: "2026-12-02T07:16:06Z", equity: 10000 }],
       },
     },
   };
   mergeLatestIntoHistory(hist, {
-    generated_at: "2026-10-28T00:00:00Z",
+    generated_at: "2026-12-02T08:00:00Z",
     accounts: [
-      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "10100", updated_utc: "2026-10-28T00:00:00Z" },
+      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "10100", updated_utc: "2026-12-02T08:00:00Z" },
       {
         bot_id: "three_robots_okx_nasdaq_1h",
         account_id: "paper_block2",
@@ -177,7 +178,7 @@ test("orphan series is dropped when account_id left the feed; other books stay",
         account_id: "grail_b20_3x",
         points: [{ t: "2026-09-01T00:00:00Z", equity: 20000 }],
       },
-      "desyatka_earn_paper::desyatka_earn_paper": { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", points: [{ t: "2026-10-15T17:27:12Z", equity: 10000 }] },
+      "desyatka_earn_paper::desyatka_earn_paper": { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", seed: 10000, points: [{ t: "2026-12-02T07:16:06Z", equity: 10000 }] },
     },
   };
   const dropped = dropOrphanHistorySeries(hist, {
@@ -234,7 +235,8 @@ test("merge drops retired forts_adr_adaptive even if leftover feed still has the
       "desyatka_earn_paper::desyatka_earn_paper": {
         bot_id: "desyatka_earn_paper",
         account_id: "desyatka_earn_paper",
-        points: [{ t: "2026-10-15T17:27:12Z", equity: 10000 }],
+        seed: 10000,
+        points: [{ t: "2026-12-02T07:16:06Z", equity: 10000 }],
       },
       [ETH]: {
         bot_id: "eth_okx_moex",
@@ -244,9 +246,9 @@ test("merge drops retired forts_adr_adaptive even if leftover feed still has the
     },
   };
   mergeLatestIntoHistory(hist, {
-    generated_at: "2026-11-11T00:00:00Z",
+    generated_at: "2026-12-02T08:00:00Z",
     accounts: [
-      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "10100", updated_utc: "2026-11-11T00:00:00Z" },
+      { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity: "10100", updated_utc: "2026-12-02T08:00:00Z" },
       {
         bot_id: FORTS_ADR_ADAPTIVE_BOT_ID,
         account_id: FORTS_ADR_ADAPTIVE_ACCOUNT_ID,
@@ -293,7 +295,7 @@ test("sanitizeCabinetSnapshot strips adaptive from latest+history and keeps othe
         account_id: FORTS_ADR_ADAPTIVE_ACCOUNT_ID,
         points: [{ t: "2026-10-23T13:10:50Z", equity: 2249400 }],
       },
-      "desyatka_earn_paper::desyatka_earn_paper": { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", points: [{ t: "2026-10-15T17:27:12Z", equity: 10000 }] },
+      "desyatka_earn_paper::desyatka_earn_paper": { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", seed: 10000, points: [{ t: "2026-12-02T07:16:06Z", equity: 10000 }] },
       [ETH]: {
         bot_id: "eth_okx_moex",
         account_id: "eth_okx_moex",

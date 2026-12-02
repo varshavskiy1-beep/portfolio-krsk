@@ -245,10 +245,10 @@ test("flat range around seed is padded so Area has height", () => {
 });
 
 test("resolveEquityPoints prefers non-empty equity_curve, else history", () => {
-  const account = { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", equity_curve: [] };
+  const account = { bot_id: "cycle_6040_paper", account_id: "cycle_6040_paper", equity_curve: [] };
   const history = {
     series: {
-      "desyatka_earn_paper::desyatka_earn_paper": { points: staticPoints },
+      "cycle_6040_paper::cycle_6040_paper": { points: staticPoints },
     },
   };
   assert.equal(resolveEquityPoints(account, history).length, 6);
@@ -278,8 +278,8 @@ test("resolveEquityPoints uses equity field when it is a series", () => {
     { t: "2026-09-23T00:00:00Z", equity: 10000 },
   ];
   const account = {
-    bot_id: "desyatka_earn_paper",
-    account_id: "desyatka_earn_paper",
+    bot_id: "cycle_6040_paper",
+    account_id: "cycle_6040_paper",
     equity: series,
     seed: "10000",
     positions: [],
@@ -307,8 +307,8 @@ test("scalar equity at seed draws line at 10000, not zero", () => {
     account_id: "desyatka_earn_paper",
     equity: "10000.0",
     seed: "10000",
-    updated_utc: "2026-09-25T14:34:39Z",
-    as_of: "2026-09-24",
+    updated_utc: "2026-12-02T07:16:06Z",
+    as_of: "2026-12-02",
     positions: [],
   };
   const points = resolveEquityPoints(account, null);
@@ -342,8 +342,8 @@ test("desyatka: scalar equity uses main NAV, not shadow sit/qqq/spy", () => {
     qqq_x14: "14000",
     qqq: "480",
     spy: "670",
-    updated_utc: "2026-09-30T00:00:00Z",
-    as_of: "2026-09-29",
+    updated_utc: "2026-12-02T07:16:06Z",
+    as_of: "2026-12-02",
   };
   assert.equal(lastEquityValue(account), 10000);
   const points = resolveEquityPoints(account, null);
@@ -362,8 +362,8 @@ test("desyatka: empty positions with equity=cash=10000 is a live cash book", () 
     cash: "10000",
     seed: "10000",
     positions: [],
-    updated_utc: "2026-09-30T05:04:14Z",
-    next_rebalance: "2026-10-06",
+    updated_utc: "2026-12-02T07:16:06Z",
+    next_rebalance: "2026-12-08",
   };
   assert.equal(lastEquityValue(account), 10000);
   const points = resolveEquityPoints(account, null);
