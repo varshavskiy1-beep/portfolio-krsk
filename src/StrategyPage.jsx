@@ -21,6 +21,13 @@ import {
   hasEthOkxAccountLine,
 } from "./ethOkxCard.js";
 import {
+  hasFortsRadarAccountLine,
+  fortsRadarChartMoneyLabel,
+  fortsRadarDescription,
+  fortsRadarEquityLine,
+  fortsRadarFromStartPctLine,
+} from "./fortsRadar15Card.js";
+import {
   hasMoexMulti360AccountLine,
   moexMulti360ChartMoneyLabel,
   moexMulti360Description,
@@ -54,6 +61,7 @@ import {
   hasBoxxCash,
   isCnyMomH360,
   isEthOkxMoex,
+  isFortsRadar15,
   isHiddenPortalId,
   isHistoryOnlyRubPaper,
   isMoexMulti360,
@@ -127,7 +135,9 @@ function AccountBlock({ a, points, history, backtests, generatedAt }) {
           ? hasOfficeSignalsAccountLine(a)
           : isMoexMulti360(a)
             ? hasMoexMulti360AccountLine(a)
-            : hasData;
+            : isFortsRadar15(a)
+              ? hasFortsRadarAccountLine(a)
+              : hasData;
   const fromStart = isRfBondsRateCycle(a)
     ? fromStartPctLine(a)
     : isCnyMomH360(a)
@@ -138,7 +148,9 @@ function AccountBlock({ a, points, history, backtests, generatedAt }) {
           ? officeSignalsFromStartPctLine(a)
           : isMoexMulti360(a)
             ? moexMulti360FromStartPctLine(a)
-            : "";
+            : isFortsRadar15(a)
+              ? fortsRadarFromStartPctLine(a)
+              : "";
   const noteText = isRfBondsRateCycle(a)
     ? rateCycleDescription(a)
     : isCnyMomH360(a)
@@ -149,7 +161,9 @@ function AccountBlock({ a, points, history, backtests, generatedAt }) {
           ? officeSignalsDescription(a)
           : isMoexMulti360(a)
             ? moexMulti360Description(a)
-            : "";
+            : isFortsRadar15(a)
+              ? fortsRadarDescription(a)
+              : "";
   const equity = showLine ? lastEquityValue(a) : null;
   const seed = showLine ? num(a.seed) : null;
   const delta = equity != null && seed != null ? equity - seed : null;
@@ -197,7 +211,9 @@ function AccountBlock({ a, points, history, backtests, generatedAt }) {
                   ? officeSignalsEquityLine(a)
                   : isMoexMulti360(a)
                     ? moexMulti360EquityLine(a)
-                    : `${fmt(equity, "RUB")} ₽`
+                    : isFortsRadar15(a)
+                      ? fortsRadarEquityLine(a)
+                      : `${fmt(equity, "RUB")} ₽`
               : `${fmt(equity, currency)} ${currency}`}
       </div>
       {showLine && seed != null && historyCard && fromStart ? (
@@ -234,7 +250,11 @@ function AccountBlock({ a, points, history, backtests, generatedAt }) {
               persistChartMode("money");
             }}
           >
-            {isMoexMulti360(a) ? moexMulti360ChartMoneyLabel() : chartMoneyLabel(a)}
+            {isMoexMulti360(a)
+              ? moexMulti360ChartMoneyLabel()
+              : isFortsRadar15(a)
+                ? fortsRadarChartMoneyLabel()
+                : chartMoneyLabel(a)}
           </button>
           <button
             type="button"
@@ -264,7 +284,11 @@ function AccountBlock({ a, points, history, backtests, generatedAt }) {
           mode={mode}
           fill={fs}
           height={280}
-          priceDigits={isEthOkxMoex(a) || isOfficeSignalsComonCny(a) || isMoexMulti360(a) ? 2 : undefined}
+          priceDigits={
+            isEthOkxMoex(a) || isOfficeSignalsComonCny(a) || isMoexMulti360(a) || isFortsRadar15(a)
+              ? 2
+              : undefined
+          }
           baseCaption={mode === "pct" ? chartBase.caption : null}
         />
       </div>

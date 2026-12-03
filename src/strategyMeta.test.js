@@ -30,6 +30,10 @@ import {
   MOEX_TRIO_360_BOT_ID,
   MOEX_TRIO_360_CANON_ID,
   MOEX_TRIO_360_TITLE,
+  FORTS_RADAR_15_ACCOUNT_ID,
+  FORTS_RADAR_15_BOT_ID,
+  FORTS_RADAR_15_CANON_ID,
+  FORTS_RADAR_15_TITLE,
   DESYATKA_EARN_ACCOUNT_ID,
   DESYATKA_EARN_BOT_ID,
   DESYATKA_EARN_TITLE,
@@ -55,6 +59,7 @@ import {
   isDesyatkaEarn,
   isCnyMomH360,
   isEthOkxMoex,
+  isFortsRadar15,
   isMoexQuad360,
   isMoexTrio360,
   isOfficeSignalsComonCny,
@@ -88,6 +93,7 @@ test("portalExcluded drops outdated live OKX mark and retired robot 2", () => {
     { id: "paper_moex_quad_360_carry_v1", reason: "live cluster" },
     { id: "moex_trio_360_clean_v1", reason: "live cluster" },
     { id: "paper_moex_trio_360_clean_v1", reason: "live cluster" },
+    { id: "forts_radar_15", reason: "live cluster" },
     { id: "mayak_imoex_lowvol10", reason: "live cluster" },
     { id: "mayak_imoex_mom10", reason: "live cluster" },
     { id: "mayak_imoex_mom10_lev15", reason: "live cluster" },
@@ -932,4 +938,53 @@ test("published quatro/trio books replace the shells and keep seed from the feed
   assert.equal(quad[0].seed, "1000000");
   assert.equal(quad[0].equity, "999705.16");
   assert.equal(trio[0].equity, "999734.12");
+});
+
+test("displayTitle maps forts_radar_15 to Радар FORTS-15", () => {
+  assert.equal(
+    displayTitle({ bot_id: FORTS_RADAR_15_BOT_ID, account_id: FORTS_RADAR_15_ACCOUNT_ID }),
+    FORTS_RADAR_15_TITLE,
+  );
+  assert.equal(
+    cardTitle({ bot_id: FORTS_RADAR_15_BOT_ID, account_id: FORTS_RADAR_15_ACCOUNT_ID }),
+    FORTS_RADAR_15_TITLE,
+  );
+  assert.equal(chipLabel(FORTS_RADAR_15_BOT_ID), FORTS_RADAR_15_TITLE);
+  assert.doesNotMatch(FORTS_RADAR_15_TITLE, /Кватро-360|Трио-360|who_pays|paper_forts/);
+});
+
+test("mergePortalAccounts adds forts_radar_15 shell when absent — нет данных, seed not hardcoded", () => {
+  const merged = mergePortalAccounts([
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "USDT", equity: "10000" },
+  ]);
+  const row = merged.find((a) => a.bot_id === FORTS_RADAR_15_BOT_ID);
+  assert.ok(row);
+  assert.equal(row.account_id, FORTS_RADAR_15_ACCOUNT_ID);
+  assert.equal(row.no_data, true);
+  assert.equal(row.currency, "RUB");
+  assert.equal(row.seed, undefined);
+  assert.equal(hasAccountData(row), false);
+  assert.equal(isFortsRadar15(row), true);
+  assert.equal(isMoexQuad360(row), false);
+  assert.equal(accountIdBadge(row), FORTS_RADAR_15_CANON_ID);
+  assert.equal(underTitleLabel(row), null);
+  assert.equal(showsPaperBadge(row), true);
+  assert.equal(isFortsRadar15({ bot_id: "who_pays", account_id: "paper_forts" }), false);
+});
+
+test("published forts_radar_15 book replaces the shell and keeps seed from the feed", () => {
+  const published = {
+    bot_id: FORTS_RADAR_15_BOT_ID,
+    account_id: FORTS_RADAR_15_ACCOUNT_ID,
+    currency: "RUB",
+    equity: "2999730.03",
+    seed: "3000000",
+  };
+  const merged = mergePortalAccounts([published]);
+  const rows = merged.filter((a) => a.bot_id === FORTS_RADAR_15_BOT_ID);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].no_data, undefined);
+  assert.equal(hasAccountData(rows[0]), true);
+  assert.equal(rows[0].seed, "3000000");
+  assert.equal(rows[0].equity, "2999730.03");
 });

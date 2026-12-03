@@ -36,6 +36,7 @@ const DISPLAYED = [
   "office_signals_comon_cny",
   "moex_quad_360_carry_v1",
   "moex_trio_360_clean_v1",
+  "forts_radar_15",
 ];
 
 test("cycle_6040_paper stays on the dashboard; snapshot row is used when present", () => {
@@ -83,6 +84,15 @@ test("moex quatro/trio stay on the dashboard; absent snapshot → нет дан�
     if (!row) {
       assert.equal(hasAccountData({ bot_id: botId, no_data: true }), false);
     }
+  }
+});
+
+test("forts_radar_15 stays on the dashboard; absent snapshot → нет данных", () => {
+  const ids = displayedBotIds(latest.accounts);
+  assert.equal(ids.includes("forts_radar_15"), true);
+  const row = (latest.accounts || []).find((a) => a.bot_id === "forts_radar_15");
+  if (!row) {
+    assert.equal(hasAccountData({ bot_id: "forts_radar_15", no_data: true }), false);
   }
 });
 
@@ -495,6 +505,30 @@ test("known facts stay tied to snapshot or pack, not invented numbers", () => {
   assert.equal(liveTrio.parameters.find((r) => r.name === "Начальный капитал").known, true);
   assert.match(liveTrio.parameters.find((r) => r.name === "Начальный капитал").value, /1\s?000\s?000\s?₽/);
   assert.doesNotMatch(liveTrio.parameters.find((r) => r.name === "Начальный капитал").value, /\bseed\b/i);
+
+  const radar = getPassport("forts_radar_15");
+  assert.equal(radar.title, "Радар FORTS-15");
+  assert.equal(radar.accounts[0].currency, "RUB");
+  assert.equal(radar.parameters.find((r) => r.name === "Начальный капитал").known, false);
+  assert.equal(radar.parameters.find((r) => r.name === "Начальный капитал").value, NO_DATA);
+  assert.match(radar.parameters.find((r) => r.name === "Канон (документация)").value, /FORTS_TS1_ADAPTIVE_RADAR_15/);
+  assert.match(radar.essence.paragraphs.join("\n"), /Long\+Short/);
+  assert.match(radar.essence.paragraphs.join("\n"), /CAGR \+52,7%/);
+  assert.match(radar.essence.paragraphs.join("\n"), /не кривая кабинета/);
+  assert.doesNotMatch(radar.essence.paragraphs.join("\n"), /\bseed\b/i);
+  for (const s of passportUiStrings("forts_radar_15")) {
+    assert.doesNotMatch(s, /\bseed\b/i, s);
+    assert.doesNotMatch(s, /включить ордера/, s);
+  }
+  const liveRadar = getPassport("forts_radar_15", "", {
+    bot_id: "forts_radar_15",
+    account_id: "forts_radar_15",
+    seed: "3000000",
+    equity: "2999730.03",
+  });
+  assert.equal(liveRadar.parameters.find((r) => r.name === "Начальный капитал").known, true);
+  assert.match(liveRadar.parameters.find((r) => r.name === "Начальный капитал").value, /3\s?000\s?000\s?₽/);
+  assert.doesNotMatch(liveRadar.parameters.find((r) => r.name === "Начальный капитал").value, /\bseed\b/i);
 
   const rbc = getPassport("rf_bonds_rate_cycle");
   assert.equal(rbc.title, "Цикл ставки 80/20: дальние облигации и юань");
