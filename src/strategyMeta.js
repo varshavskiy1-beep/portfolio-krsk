@@ -118,6 +118,16 @@ export const MOEX_TRIO_360_CURRENCY = "RUB";
 export const MOEX_TRIO_360_LOGIC =
   "MOEX FORTS ЕДП, 3 фьючерса (CR, MXI, GLDRUBF) под 100% залог ближних ОФЗ ≤ 1 г., без внешних фидов, старт 1 000 000 ₽. На биржу ордера не идут.";
 
+/** Paper id: forts_radar_15. Бумажный рублёвый счёт. Канон: FORTS_TS1_ADAPTIVE_RADAR_15. Пока нет в accounts[] или equity пустой — «нет данных». */
+export const FORTS_RADAR_15_BOT_ID = "forts_radar_15";
+export const FORTS_RADAR_15_ACCOUNT_ID = "forts_radar_15";
+export const FORTS_RADAR_15_SERIES_KEY = `${FORTS_RADAR_15_BOT_ID}::${FORTS_RADAR_15_ACCOUNT_ID}`;
+export const FORTS_RADAR_15_TITLE = "Радар FORTS-15";
+export const FORTS_RADAR_15_CANON_ID = "FORTS_TS1_ADAPTIVE_RADAR_15";
+export const FORTS_RADAR_15_CURRENCY = "RUB";
+export const FORTS_RADAR_15_LOGIC =
+  "РФ, 15 фьючерсов MOEX FORTS по ежемесячному физическому радару, 4h Long+Short TS1 (3 транша + TP 5/10/20%), масштаб 1,5×, залог в LQDT, старт 3 000 000 ₽. На биржу ордера не идут.";
+
 /**
  * Семейство бумажных счетов «Маяк». Четыре отдельные карточки.
  * Стартовый капитал не зашит: только поле seed из accounts[] снимка.
@@ -236,6 +246,7 @@ export const BOT_TITLE = {
   [OFFICE_SIGNALS_COMON_CNY_BOT_ID]: OFFICE_SIGNALS_COMON_CNY_TITLE,
   [MOEX_QUAD_360_BOT_ID]: MOEX_QUAD_360_TITLE,
   [MOEX_TRIO_360_BOT_ID]: MOEX_TRIO_360_TITLE,
+  [FORTS_RADAR_15_BOT_ID]: FORTS_RADAR_15_TITLE,
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((s) => [s.bot_id, s.title])),
 };
 
@@ -251,6 +262,7 @@ export const ACCOUNT_TITLE = {
   [MOEX_QUAD_360_BOT_ID]: MOEX_QUAD_360_TITLE,
   [MOEX_TRIO_360_ACCOUNT_ID]: MOEX_TRIO_360_TITLE,
   [MOEX_TRIO_360_BOT_ID]: MOEX_TRIO_360_TITLE,
+  [FORTS_RADAR_15_ACCOUNT_ID]: FORTS_RADAR_15_TITLE,
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((s) => [s.account_id, s.title])),
 };
 
@@ -267,6 +279,7 @@ export const ACCOUNT_SUBTITLE = {
   [OFFICE_SIGNALS_COMON_CNY_BOT_ID]: OFFICE_SIGNALS_COMON_CNY_LOGIC,
   [MOEX_QUAD_360_BOT_ID]: MOEX_QUAD_360_LOGIC,
   [MOEX_TRIO_360_BOT_ID]: MOEX_TRIO_360_LOGIC,
+  [FORTS_RADAR_15_BOT_ID]: FORTS_RADAR_15_LOGIC,
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((s) => [s.bot_id, s.subtitle])),
 };
 
@@ -284,6 +297,8 @@ export const PAPER_NOT_LIVE_EXCLUDED = new Set([
   MOEX_QUAD_360_ACCOUNT_ID,
   MOEX_TRIO_360_BOT_ID,
   MOEX_TRIO_360_ACCOUNT_ID,
+  FORTS_RADAR_15_BOT_ID,
+  FORTS_RADAR_15_ACCOUNT_ID,
   ...MAYAK_BOT_IDS,
 ]);
 
@@ -342,6 +357,11 @@ export const PORTAL_SHELLS = [
     account_id: MOEX_TRIO_360_ACCOUNT_ID,
     currency: MOEX_TRIO_360_CURRENCY,
   },
+  {
+    bot_id: FORTS_RADAR_15_BOT_ID,
+    account_id: FORTS_RADAR_15_ACCOUNT_ID,
+    currency: FORTS_RADAR_15_CURRENCY,
+  },
 ];
 
 export function accountKey(a) {
@@ -382,6 +402,7 @@ export function displayTitle(account) {
   }
   if (isMoexQuad360(account)) return MOEX_QUAD_360_TITLE;
   if (isMoexTrio360(account)) return MOEX_TRIO_360_TITLE;
+  if (isFortsRadar15(account)) return FORTS_RADAR_15_TITLE;
   return (
     ACCOUNT_TITLE[account.account_id] ||
     BOT_TITLE[account.bot_id] ||
@@ -444,6 +465,11 @@ export function cardTitle(account) {
       ? MOEX_TRIO_360_TITLE
       : title;
   }
+  if (isFortsRadar15(account)) {
+    return title === FORTS_RADAR_15_ACCOUNT_ID || title === FORTS_RADAR_15_BOT_ID
+      ? FORTS_RADAR_15_TITLE
+      : title;
+  }
   return title;
 }
 
@@ -459,6 +485,7 @@ export function chipLabel(botId) {
   if (botId === OFFICE_SIGNALS_COMON_CNY_BOT_ID) return OFFICE_SIGNALS_COMON_CNY_TITLE;
   if (botId === MOEX_QUAD_360_BOT_ID) return MOEX_QUAD_360_TITLE;
   if (botId === MOEX_TRIO_360_BOT_ID) return MOEX_TRIO_360_TITLE;
+  if (botId === FORTS_RADAR_15_BOT_ID) return FORTS_RADAR_15_TITLE;
   return BOT_TITLE[botId] || botId;
 }
 
@@ -496,6 +523,7 @@ export function accountSubtitle(account) {
   }
   if (isMoexQuad360(account)) return ACCOUNT_SUBTITLE[MOEX_QUAD_360_BOT_ID];
   if (isMoexTrio360(account)) return ACCOUNT_SUBTITLE[MOEX_TRIO_360_BOT_ID];
+  if (isFortsRadar15(account)) return ACCOUNT_SUBTITLE[FORTS_RADAR_15_BOT_ID];
   return ACCOUNT_SUBTITLE[account.bot_id] || ACCOUNT_SUBTITLE[account.account_id] || "";
 }
 
@@ -531,6 +559,7 @@ export function cardSubtitle(account) {
   }
   if (isMoexQuad360(account)) return ACCOUNT_SUBTITLE[MOEX_QUAD_360_BOT_ID];
   if (isMoexTrio360(account)) return ACCOUNT_SUBTITLE[MOEX_TRIO_360_BOT_ID];
+  if (isFortsRadar15(account)) return ACCOUNT_SUBTITLE[FORTS_RADAR_15_BOT_ID];
   return "";
 }
 
@@ -574,6 +603,7 @@ export function accountIdBadge(account) {
   }
   if (isMoexQuad360(account)) return MOEX_QUAD_360_CANON_ID;
   if (isMoexTrio360(account)) return MOEX_TRIO_360_CANON_ID;
+  if (isFortsRadar15(account)) return FORTS_RADAR_15_CANON_ID;
   if (isKnownPortalBot(account.bot_id)) return account.account_id;
   return null;
 }
@@ -688,6 +718,18 @@ export function isMoexMulti360(accountOrId) {
   return isMoexQuad360(accountOrId) || isMoexTrio360(accountOrId);
 }
 
+/** Радар FORTS-15: bot_id = account_id = forts_radar_15. Не путать с who_pays/paper_forts и снятыми forts_adr_*. */
+export function isFortsRadar15(accountOrId) {
+  if (accountOrId == null || accountOrId === "") return false;
+  if (typeof accountOrId === "string") {
+    return accountOrId === FORTS_RADAR_15_BOT_ID || accountOrId === FORTS_RADAR_15_ACCOUNT_ID;
+  }
+  return (
+    accountOrId.bot_id === FORTS_RADAR_15_BOT_ID ||
+    accountOrId.account_id === FORTS_RADAR_15_ACCOUNT_ID
+  );
+}
+
 /** seed/cash/updated_utc из синонимов снимка; equity не подменяем. */
 export function withMoexMulti360Aliases(account) {
   if (!account || !isMoexMulti360(account)) return account;
@@ -715,7 +757,8 @@ export function isHistoryOnlyRubPaper(account) {
     isCnyMomH360(account) ||
     isEthOkxMoex(account) ||
     isOfficeSignalsComonCny(account) ||
-    isMoexMulti360(account)
+    isMoexMulti360(account) ||
+    isFortsRadar15(account)
   );
 }
 
