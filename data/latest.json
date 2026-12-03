@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-03T08:55:06Z",
+  "generated_at": "2026-12-03T09:18:11Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "979525.9063933302",
-      "updated_utc": "2026-12-03T08:55:03.262337Z",
+      "updated_utc": "2026-12-03T09:18:07.955578Z",
       "positions": [
         {
           "position_id": "p_08f128adce03",
@@ -46,7 +46,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "994119.4523749601",
-      "updated_utc": "2026-12-03T08:55:03.265350Z",
+      "updated_utc": "2026-12-03T09:18:07.958553Z",
       "positions": [
         {
           "position_id": "p_7c84abc67ef4",
@@ -65,7 +65,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-03T08:55:03.268786Z",
+      "updated_utc": "2026-12-03T09:18:07.961385Z",
       "positions": [],
       "seed": "10000"
     },
@@ -132,20 +132,20 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "347587.68353617203",
-      "cash": "0.19593617202781388",
-      "updated_utc": "2026-12-03T08:02:06Z",
+      "equity": "348019.22547601204",
+      "cash": "2.057876012027805",
+      "updated_utc": "2026-12-03T09:02:08Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
-          "qty": "130",
-          "avg_px": "1606.0"
+          "qty": "131",
+          "avg_px": "1602.0"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "161789",
+          "qty": "161989",
           "avg_px": "2.1484"
         }
       ],
@@ -2353,6 +2353,10 @@
         {
           "t": "2026-12-03T10:00:00",
           "equity": "347587.68"
+        },
+        {
+          "t": "2026-12-03T11:00:00",
+          "equity": "348019.23"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан, паёв LQDT ноль. На биржу ордера не идут.",
@@ -2361,7 +2365,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-03",
-      "pct_return": 15.862561178724
+      "pct_return": 16.00640849200401
     },
     {
       "bot_id": "cny_mom_h360",
@@ -7716,6 +7720,34 @@
       "note": "Бумага. «Крипто-Волна MOEX» (4 вечных крипто-фьючерса *USDF, Long-Only, 3 транша, 0,50× + VolTarget, залог в LQDT), старт 500 000 RUB. На биржу ордера не идут.",
       "as_of": "2026-12-03",
       "regime": "LQDT_PARK"
+    },
+    {
+      "bot_id": "forts_radar_15",
+      "account_id": "forts_radar_15",
+      "canonical_id": "FORTS_TS1_ADAPTIVE_RADAR_15",
+      "currency": "RUB",
+      "seed": "3000000",
+      "equity": "2999730.03",
+      "cash": "300001.17",
+      "updated_utc": "2026-12-03T09:04:26Z",
+      "positions": [
+        {
+          "symbol": "LQDT",
+          "side": "long",
+          "qty": "1256623",
+          "avg_px": "2.1484",
+          "mark": "2.1484"
+        }
+      ],
+      "history": [
+        {
+          "t": "2026-12-03",
+          "equity": 2999730.03
+        }
+      ],
+      "note": "Бумага. «Радар FORTS-15» (15 фьючерсов MOEX FORTS по ежемесячному физическому радару, 4h Long+Short TS1, 3 транша + TP 5/10/20%, масштаб 1,5×, залог в LQDT), старт 3 000 000 RUB. На биржу ордера не идут.",
+      "as_of": "2026-12-03",
+      "regime": "LQDT_PARK"
     }
   ],
   "manifest": [
@@ -7778,6 +7810,10 @@
     {
       "bot_id": "moex_crypto_wave",
       "logic": "РФ, бумага, старт 500 000 ₽. «Крипто-Волна MOEX» (MOEX_CRYPTO_PERP_TS1_LO_v1): 4 вечных крипто-фьючерса MOEX (BTCUSDF 35% / ETHUSDF 30% / SOLUSDF 20% / XRPUSDF 15%), Long-Only, сигнал 24/7 OKX 1Dutc (SMA60 + EMA10 + Wilder PSAR, 3 транша выхода, аварийный fallback MOEX-5D), масштаб 0,50× + VolTarget shift(1), Funding Guard >+15% к RUSFAR, 100% капитала и залога в LQDT@TQBR (дисконт 10%). На биржу ордера не идут."
+    },
+    {
+      "bot_id": "forts_radar_15",
+      "logic": "РФ, бумага, старт 3 000 000 ₽. «Радар FORTS-15» (FORTS_TS1_ADAPTIVE_RADAR_15): ежемесячный каузальный физический радар по всему MOEX FORTS RFUD (Топ-15, гистерезис 15/22, без прошлого PnL, дедупликация клонов), движок TS1 4h Long+Short (EMA10×SMA60 + Wilder PSAR), выход 3 равными траншами (PSAR/+5%, 5×EMA10/+10%, REV/+20%), масштаб 1,5× (10% слот), 90% капитала в залоге LQDT@TQBR (дисконт 10%) + 10% касса. На биржу ордера не идут."
     }
   ]
 }
