@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-04T11:58:26Z",
+  "generated_at": "2026-12-04T12:13:38Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "976337.9261335003",
-      "updated_utc": "2026-12-04T11:58:21.574556Z",
+      "updated_utc": "2026-12-04T12:13:34.957417Z",
       "positions": [
         {
           "position_id": "p_0a3ef5ab62e4",
@@ -46,7 +46,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "987431.9908688802",
-      "updated_utc": "2026-12-04T11:58:21.577176Z",
+      "updated_utc": "2026-12-04T12:13:34.961821Z",
       "positions": [
         {
           "position_id": "p_e322baec5bac",
@@ -65,7 +65,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-04T11:58:21.579612Z",
+      "updated_utc": "2026-12-04T12:13:34.965393Z",
       "positions": [],
       "seed": "10000"
     },
@@ -684,20 +684,20 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "347749.680940844",
-      "cash": "1.962140844029394",
-      "updated_utc": "2026-12-04T11:02:06Z",
+      "equity": "347411.031020844",
+      "cash": "0.9564208440349375",
+      "updated_utc": "2026-12-04T12:02:08Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
           "qty": "146",
-          "avg_px": "1604.0"
+          "avg_px": "1606.8"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "161698",
+          "qty": "161541",
           "avg_px": "2.1506"
         }
       ],
@@ -3013,6 +3013,10 @@
         {
           "t": "2026-12-04T13:00:00",
           "equity": "347749.68"
+        },
+        {
+          "t": "2026-12-04T14:00:00",
+          "equity": "347411.03"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан, паёв LQDT ноль. На биржу ордера не идут.",
@@ -3021,7 +3025,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-04",
-      "pct_return": 15.916560313614658
+      "pct_return": 15.803677006948003
     },
     {
       "bot_id": "cny_mom_h360",
