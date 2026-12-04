@@ -36,6 +36,7 @@ const DISPLAYED = [
   "office_signals_comon_cny",
   "moex_quad_360_carry_v1",
   "moex_trio_360_clean_v1",
+  "us_mma_cash_plus_v2",
 ];
 
 test("cycle_6040_paper stays on the dashboard; snapshot row is used when present", () => {
@@ -71,6 +72,15 @@ test("eth_okx_moex stays on the dashboard; snapshot row is used when present", (
     assert.equal(Number(row.seed), 300000);
   } else {
     assert.equal(hasAccountData({ bot_id: "eth_okx_moex", no_data: true }), false);
+  }
+});
+
+test("us_mma_cash_plus_v2 stays on the dashboard; absent snapshot → нет данных", () => {
+  const ids = displayedBotIds(latest.accounts);
+  assert.equal(ids.includes("us_mma_cash_plus_v2"), true);
+  const row = (latest.accounts || []).find((a) => a.bot_id === "us_mma_cash_plus_v2");
+  if (!row) {
+    assert.equal(hasAccountData({ bot_id: "us_mma_cash_plus_v2", no_data: true }), false);
   }
 });
 
@@ -472,6 +482,20 @@ test("known facts stay tied to snapshot or pack, not invented numbers", () => {
   assert.equal(liveQuad.parameters.find((r) => r.name === "Начальный капитал").known, true);
   assert.match(liveQuad.parameters.find((r) => r.name === "Начальный капитал").value, /1\s?000\s?000\s?₽/);
   assert.doesNotMatch(liveQuad.parameters.find((r) => r.name === "Начальный капитал").value, /\bseed\b/i);
+
+  const usMma = getPassport("us_mma_cash_plus_v2");
+  assert.equal(usMma.title, "Долларовый Щит ETF");
+  assert.equal(usMma.accounts[0].currency, "USD");
+  assert.match(usMma.parameters.find((r) => r.name === "Начальный капитал").value, /15 000 USD/);
+  assert.match(usMma.parameters.find((r) => r.name === "Канон (документация)").value, /US_MMA_CASH_PLUS_ETF_V2/);
+  assert.match(usMma.parameters.find((r) => r.name === "Инструменты").value, /BOXX@BATS/);
+  assert.match(usMma.essence.paragraphs.join("\n"), /ENABLE_EXCHANGE_ORDERS=0/);
+  assert.match(usMma.essence.paragraphs.join("\n"), /\+2\.87%/);
+  assert.doesNotMatch(usMma.essence.paragraphs.join("\n"), /\bseed\b/i);
+  for (const s of passportUiStrings("us_mma_cash_plus_v2")) {
+    assert.doesNotMatch(s, /\bseed\b/i, s);
+    assert.doesNotMatch(s, /включить ордера/, s);
+  }
 
   const trio = getPassport("moex_trio_360_clean_v1");
   assert.equal(trio.title, "Трио-360 · Всепогодный");

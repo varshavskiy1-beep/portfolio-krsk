@@ -33,6 +33,10 @@ import {
   DESYATKA_EARN_ACCOUNT_ID,
   DESYATKA_EARN_BOT_ID,
   DESYATKA_EARN_TITLE,
+  US_MMA_CASH_PLUS_V2_ACCOUNT_ID,
+  US_MMA_CASH_PLUS_V2_BOT_ID,
+  US_MMA_CASH_PLUS_V2_CANON_ID,
+  US_MMA_CASH_PLUS_V2_TITLE,
   OAC_PAPER_ACCOUNT_ID,
   OAC_PAPER_ALIASES,
   OAC_PAPER_BOT_ID,
@@ -53,6 +57,7 @@ import {
   hasBoxxCash,
   isCycle6040,
   isDesyatkaEarn,
+  isUsMmaCashPlusV2,
   isCnyMomH360,
   isEthOkxMoex,
   isMoexQuad360,
@@ -78,6 +83,7 @@ test("portalExcluded drops outdated live OKX mark and retired robot 2", () => {
     { id: ROBOT2_BOT_ID, reason: "live OKX" },
     { id: "three_robots_okx_spcx_btc_4h", reason: "live OKX" },
     { id: DESYATKA_EARN_BOT_ID, reason: "live cluster" },
+    { id: "us_mma_cash_plus_v2", reason: "live cluster" },
     { id: CYCLE_6040_BOT_ID, reason: "live cluster" },
     { id: RF_CONSERVATIVE_BOT_ID, reason: "live cluster" },
     { id: RF_BONDS_RATE_CYCLE_BOT_ID, reason: "live cluster" },
@@ -388,6 +394,9 @@ test("portal bots: id in badge, not under title", () => {
   const de = { bot_id: DESYATKA_EARN_BOT_ID, account_id: DESYATKA_EARN_ACCOUNT_ID };
   assert.equal(accountIdBadge(de), DESYATKA_EARN_ACCOUNT_ID);
   assert.equal(underTitleLabel(de), null);
+  const usMma = { bot_id: US_MMA_CASH_PLUS_V2_BOT_ID, account_id: US_MMA_CASH_PLUS_V2_ACCOUNT_ID };
+  assert.equal(accountIdBadge(usMma), US_MMA_CASH_PLUS_V2_CANON_ID);
+  assert.equal(underTitleLabel(usMma), null);
   const eth = { bot_id: ETH_OKX_MOEX_BOT_ID, account_id: ETH_OKX_MOEX_ACCOUNT_ID };
   assert.equal(accountIdBadge(eth), ETH_OKX_MOEX_CANON_ID);
   assert.equal(underTitleLabel(eth), null);
@@ -932,4 +941,76 @@ test("published quatro/trio books replace the shells and keep seed from the feed
   assert.equal(quad[0].seed, "1000000");
   assert.equal(quad[0].equity, "999705.16");
   assert.equal(trio[0].equity, "999734.12");
+});
+
+test("displayTitle maps us_mma_cash_plus_v2 ids to Долларовый Щит ETF", () => {
+  assert.equal(
+    displayTitle({ bot_id: US_MMA_CASH_PLUS_V2_BOT_ID, account_id: US_MMA_CASH_PLUS_V2_ACCOUNT_ID }),
+    US_MMA_CASH_PLUS_V2_TITLE,
+  );
+  assert.equal(
+    cardTitle({ bot_id: US_MMA_CASH_PLUS_V2_BOT_ID, account_id: US_MMA_CASH_PLUS_V2_ACCOUNT_ID }),
+    US_MMA_CASH_PLUS_V2_TITLE,
+  );
+  assert.equal(chipLabel(US_MMA_CASH_PLUS_V2_BOT_ID), US_MMA_CASH_PLUS_V2_TITLE);
+  assert.doesNotMatch(US_MMA_CASH_PLUS_V2_TITLE, /Десятка Earn|Цикл 60\/40|Live/);
+});
+
+test("mergePortalAccounts adds us_mma_cash_plus_v2 shell when absent — нет данных, not $0", () => {
+  const merged = mergePortalAccounts([
+    { bot_id: "eth_okx_moex", account_id: "eth_okx_moex", currency: "USDT", equity: "10000" },
+  ]);
+  const row = merged.find((a) => a.bot_id === US_MMA_CASH_PLUS_V2_BOT_ID);
+  assert.ok(row);
+  assert.equal(row.account_id, US_MMA_CASH_PLUS_V2_ACCOUNT_ID);
+  assert.equal(row.no_data, true);
+  assert.equal(row.currency, "USD");
+  assert.equal(row.seed, "15000");
+  assert.equal(hasAccountData(row), false);
+  assert.equal(isUsMmaCashPlusV2(row), true);
+  assert.equal(isDesyatkaEarn(row), false);
+  assert.equal(
+    cardSubtitle(row),
+    "USD ETF Long-Only под Финам ЕДП ММА: BOXX/JAAA/SRLN + IAU/UUP тренд + DBMF, кредитный гейт VIX/HYG, старт $15 000. На биржу ордера не идут.",
+  );
+  assert.doesNotMatch(cardSubtitle(row), /\bseed\b/i);
+  assert.equal(accountIdBadge(row), US_MMA_CASH_PLUS_V2_CANON_ID);
+  assert.equal(underTitleLabel(row), null);
+  assert.equal(showsPaperBadge(row), true);
+  assert.equal(showsFreeCash(row), false);
+  assert.notEqual(row.equity, "0");
+  assert.notEqual(row.equity, 0);
+  assert.equal(row.equity, undefined);
+});
+
+test("published us_mma_cash_plus_v2 book replaces the shell and stays USD", () => {
+  const published = {
+    bot_id: US_MMA_CASH_PLUS_V2_BOT_ID,
+    account_id: US_MMA_CASH_PLUS_V2_ACCOUNT_ID,
+    currency: "USD",
+    equity: "15025",
+    seed: "15000",
+    cash: "120.5",
+    positions: [{ symbol: "BOXX@BATS", side: "long", qty: "100", avg_px: "110.2", mark: "110.4" }],
+  };
+  const merged = mergePortalAccounts([published]);
+  const rows = merged.filter((a) => a.bot_id === US_MMA_CASH_PLUS_V2_BOT_ID);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].no_data, undefined);
+  assert.equal(hasAccountData(rows[0]), true);
+  assert.equal(rows[0].equity, "15025");
+  assert.equal(showsFreeCash(rows[0]), true);
+});
+
+test("us_mma_cash_plus_v2 error + empty equity is no data, never zero", () => {
+  assert.equal(
+    hasAccountData({
+      bot_id: US_MMA_CASH_PLUS_V2_BOT_ID,
+      account_id: US_MMA_CASH_PLUS_V2_ACCOUNT_ID,
+      error: "ledger_missing",
+      equity: [],
+      seed: "15000",
+    }),
+    false,
+  );
 });

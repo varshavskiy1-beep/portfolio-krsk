@@ -50,6 +50,15 @@ export const DESYATKA_EARN_BOT_ID = "desyatka_earn_paper";
 export const DESYATKA_EARN_ACCOUNT_ID = "desyatka_earn_paper";
 export const DESYATKA_EARN_TITLE = "Десятка Earn";
 
+/** Paper id: us_mma_cash_plus_v2. Только бумага, USD. Канон: US_MMA_CASH_PLUS_ETF_V2. Пока нет в accounts[] — «нет данных». */
+export const US_MMA_CASH_PLUS_V2_BOT_ID = "us_mma_cash_plus_v2";
+export const US_MMA_CASH_PLUS_V2_ACCOUNT_ID = "us_mma_cash_plus_v2";
+export const US_MMA_CASH_PLUS_V2_TITLE = "Долларовый Щит ETF";
+export const US_MMA_CASH_PLUS_V2_CANON_ID = "US_MMA_CASH_PLUS_ETF_V2";
+export const US_MMA_CASH_PLUS_V2_CURRENCY = "USD";
+export const US_MMA_CASH_PLUS_V2_LOGIC =
+  "USD ETF Long-Only под Финам ЕДП ММА: BOXX/JAAA/SRLN + IAU/UUP тренд + DBMF, кредитный гейт VIX/HYG, старт $15 000. На биржу ордера не идут.";
+
 /** Paper id: cycle_6040_paper. Только бумага, RUB. Пока нет в accounts[] — «нет данных». */
 export const CYCLE_6040_BOT_ID = "cycle_6040_paper";
 export const CYCLE_6040_ACCOUNT_ID = "cycle_6040_paper";
@@ -228,6 +237,7 @@ export function normalizePortalId(id) {
 
 export const BOT_TITLE = {
   [DESYATKA_EARN_BOT_ID]: DESYATKA_EARN_TITLE,
+  [US_MMA_CASH_PLUS_V2_BOT_ID]: US_MMA_CASH_PLUS_V2_TITLE,
   [CYCLE_6040_BOT_ID]: CYCLE_6040_TITLE,
   [RF_CONSERVATIVE_BOT_ID]: RF_CONSERVATIVE_TITLE,
   [RF_BONDS_RATE_CYCLE_BOT_ID]: RF_BONDS_RATE_CYCLE_TITLE,
@@ -241,6 +251,7 @@ export const BOT_TITLE = {
 
 export const ACCOUNT_TITLE = {
   [DESYATKA_EARN_ACCOUNT_ID]: DESYATKA_EARN_TITLE,
+  [US_MMA_CASH_PLUS_V2_ACCOUNT_ID]: US_MMA_CASH_PLUS_V2_TITLE,
   [CYCLE_6040_ACCOUNT_ID]: CYCLE_6040_TITLE,
   [RF_CONSERVATIVE_ACCOUNT_ID]: RF_CONSERVATIVE_TITLE,
   [RF_BONDS_RATE_CYCLE_ACCOUNT_ID]: RF_BONDS_RATE_CYCLE_TITLE,
@@ -258,6 +269,7 @@ export const ACCOUNT_TITLE = {
 export const ACCOUNT_SUBTITLE = {
   /** Формат как у эквити: «10 000 USD», без знака $ вплотную к цифрам. */
   [DESYATKA_EARN_BOT_ID]: "акции США, старт 10 000 USD. На биржу ордера не идут.",
+  [US_MMA_CASH_PLUS_V2_BOT_ID]: US_MMA_CASH_PLUS_V2_LOGIC,
   [CYCLE_6040_BOT_ID]: "РФ, DIVD/SBLB/LQDT, старт 1 000 000 ₽. На биржу ордера не идут.",
   [RF_CONSERVATIVE_BOT_ID]: "РФ, SBMX/SBRB/LQDT, старт 50 000 ₽. На биржу ордера не идут.",
   [RF_BONDS_RATE_CYCLE_BOT_ID]:
@@ -274,6 +286,7 @@ export const ACCOUNT_SUBTITLE = {
 export const PAPER_NOT_LIVE_EXCLUDED = new Set([
   ROBOT2_BOT_ID,
   DESYATKA_EARN_BOT_ID,
+  US_MMA_CASH_PLUS_V2_BOT_ID,
   CYCLE_6040_BOT_ID,
   RF_CONSERVATIVE_BOT_ID,
   RF_BONDS_RATE_CYCLE_BOT_ID,
@@ -342,6 +355,12 @@ export const PORTAL_SHELLS = [
     account_id: MOEX_TRIO_360_ACCOUNT_ID,
     currency: MOEX_TRIO_360_CURRENCY,
   },
+  {
+    bot_id: US_MMA_CASH_PLUS_V2_BOT_ID,
+    account_id: US_MMA_CASH_PLUS_V2_ACCOUNT_ID,
+    currency: US_MMA_CASH_PLUS_V2_CURRENCY,
+    seed: "15000",
+  },
 ];
 
 export function accountKey(a) {
@@ -359,6 +378,7 @@ export function displayTitle(account) {
   if (account.bot_id === DESYATKA_EARN_BOT_ID || account.account_id === DESYATKA_EARN_ACCOUNT_ID) {
     return DESYATKA_EARN_TITLE;
   }
+  if (isUsMmaCashPlusV2(account)) return US_MMA_CASH_PLUS_V2_TITLE;
   if (account.bot_id === CYCLE_6040_BOT_ID || account.account_id === CYCLE_6040_ACCOUNT_ID) {
     return CYCLE_6040_TITLE;
   }
@@ -399,6 +419,11 @@ export function cardTitle(account) {
   if (account?.bot_id === DESYATKA_EARN_BOT_ID || account?.account_id === DESYATKA_EARN_ACCOUNT_ID) {
     return title === DESYATKA_EARN_ACCOUNT_ID || title === DESYATKA_EARN_BOT_ID
       ? DESYATKA_EARN_TITLE
+      : title;
+  }
+  if (isUsMmaCashPlusV2(account)) {
+    return title === US_MMA_CASH_PLUS_V2_ACCOUNT_ID || title === US_MMA_CASH_PLUS_V2_BOT_ID
+      ? US_MMA_CASH_PLUS_V2_TITLE
       : title;
   }
   if (account?.bot_id === CYCLE_6040_BOT_ID || account?.account_id === CYCLE_6040_ACCOUNT_ID) {
@@ -451,6 +476,7 @@ export function chipLabel(botId) {
   const mayak = mayakSpec(botId);
   if (mayak) return mayak.title;
   if (botId === DESYATKA_EARN_BOT_ID) return DESYATKA_EARN_TITLE;
+  if (botId === US_MMA_CASH_PLUS_V2_BOT_ID) return US_MMA_CASH_PLUS_V2_TITLE;
   if (botId === CYCLE_6040_BOT_ID) return CYCLE_6040_TITLE;
   if (botId === RF_CONSERVATIVE_BOT_ID) return RF_CONSERVATIVE_TITLE;
   if (botId === RF_BONDS_RATE_CYCLE_BOT_ID) return RF_BONDS_RATE_CYCLE_TITLE;
@@ -473,6 +499,7 @@ export function accountSubtitle(account) {
   if (account.bot_id === DESYATKA_EARN_BOT_ID || account.account_id === DESYATKA_EARN_ACCOUNT_ID) {
     return ACCOUNT_SUBTITLE[DESYATKA_EARN_BOT_ID];
   }
+  if (isUsMmaCashPlusV2(account)) return ACCOUNT_SUBTITLE[US_MMA_CASH_PLUS_V2_BOT_ID];
   if (account.bot_id === CYCLE_6040_BOT_ID || account.account_id === CYCLE_6040_ACCOUNT_ID) {
     return ACCOUNT_SUBTITLE[CYCLE_6040_BOT_ID];
   }
@@ -508,6 +535,7 @@ export function cardSubtitle(account) {
   if (account?.bot_id === DESYATKA_EARN_BOT_ID || account?.account_id === DESYATKA_EARN_ACCOUNT_ID) {
     return ACCOUNT_SUBTITLE[DESYATKA_EARN_BOT_ID];
   }
+  if (isUsMmaCashPlusV2(account)) return ACCOUNT_SUBTITLE[US_MMA_CASH_PLUS_V2_BOT_ID];
   if (account?.bot_id === CYCLE_6040_BOT_ID || account?.account_id === CYCLE_6040_ACCOUNT_ID) {
     return ACCOUNT_SUBTITLE[CYCLE_6040_BOT_ID];
   }
@@ -551,6 +579,7 @@ export function accountIdBadge(account) {
   if (account.bot_id === DESYATKA_EARN_BOT_ID || account.account_id === DESYATKA_EARN_ACCOUNT_ID) {
     return DESYATKA_EARN_ACCOUNT_ID;
   }
+  if (isUsMmaCashPlusV2(account)) return US_MMA_CASH_PLUS_V2_CANON_ID;
   if (account.bot_id === CYCLE_6040_BOT_ID || account.account_id === CYCLE_6040_ACCOUNT_ID) {
     return CYCLE_6040_ACCOUNT_ID;
   }
@@ -615,6 +644,19 @@ export function isOacPaper(account) {
 export function isDesyatkaEarn(account) {
   return (
     account?.bot_id === DESYATKA_EARN_BOT_ID || account?.account_id === DESYATKA_EARN_ACCOUNT_ID
+  );
+}
+
+export function isUsMmaCashPlusV2(accountOrId) {
+  if (accountOrId == null || accountOrId === "") return false;
+  if (typeof accountOrId === "string") {
+    return (
+      accountOrId === US_MMA_CASH_PLUS_V2_BOT_ID || accountOrId === US_MMA_CASH_PLUS_V2_ACCOUNT_ID
+    );
+  }
+  return (
+    accountOrId.bot_id === US_MMA_CASH_PLUS_V2_BOT_ID ||
+    accountOrId.account_id === US_MMA_CASH_PLUS_V2_ACCOUNT_ID
   );
 }
 
@@ -726,7 +768,7 @@ export function showsBrakeBadge(account) {
 
 /** Свободный USD на книге earn; теневые sit / earn_boxx / qqq не сюда. */
 export function showsFreeCash(account) {
-  if (!isDesyatkaEarn(account)) return false;
+  if (!isDesyatkaEarn(account) && !isUsMmaCashPlusV2(account)) return false;
   return account?.cash != null && account.cash !== "";
 }
 

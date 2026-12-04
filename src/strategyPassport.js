@@ -32,6 +32,11 @@ import {
   OFFICE_SIGNALS_COMON_CNY_LOGIC,
   RF_BONDS_RATE_CYCLE_CANON_ID,
   RF_BONDS_RATE_CYCLE_LOGIC,
+  US_MMA_CASH_PLUS_V2_ACCOUNT_ID,
+  US_MMA_CASH_PLUS_V2_BOT_ID,
+  US_MMA_CASH_PLUS_V2_CANON_ID,
+  US_MMA_CASH_PLUS_V2_LOGIC,
+  US_MMA_CASH_PLUS_V2_TITLE,
   isHiddenPortalId,
   isMoexQuad360,
   isMoexTrio360,
@@ -458,6 +463,139 @@ const PASSPORTS = {
         "файл объёмов UW / OCC",
         "календарь сезонного ребаланса 1/10",
         "правило «свой отчёт» и список дат",
+      ],
+    }),
+  },
+
+  us_mma_cash_plus_v2: {
+    botId: US_MMA_CASH_PLUS_V2_BOT_ID,
+    title: US_MMA_CASH_PLUS_V2_TITLE,
+    accounts: [
+      {
+        botId: US_MMA_CASH_PLUS_V2_BOT_ID,
+        accountId: US_MMA_CASH_PLUS_V2_ACCOUNT_ID,
+        currency: "USD",
+      },
+    ],
+    essence: {
+      paragraphs: [
+        US_MMA_CASH_PLUS_V2_LOGIC,
+        "Бумажный долларовый счёт, только бумага (ENABLE_EXCHANGE_ORDERS=0). Long-Only, 0% маржи, 0% шортов. Sell-first → Buy, целые паи. Live и live-кластер не используются. Эквити, кэш и позиции — только из accounts[] снимка equity_ro.v1. Пока идентификатора в снимке нет, кабинет показывает «нет данных», без нуля и без подставленного капитала.",
+        "Веса: JAAA core 30% + gated 25%, SRLN gated 10%, IAU/UUP trend 10% (35/65), DBMF 10%, остаток BOXX 15–60%. Кредитный гейт (лаг 2д): вход VIX≤19 ∧ HYG≥SMA60; выход VIX≥27 ∨ HYG≤0.98×SMA60. IAU/UUP: monthly last trading day, SMA150, лаг 2д. Ребаланс DBMF/ядра: quarterly + deadband 1.5%; fee cushion 0.2%; аварийный sweep free USD > $8000 → BOXX. Paper fee: 12 б.п. на сторону (тариф «Инвестор»).",
+        "Исторические окна (не кривая кабинета и не торговля на бирже). ~15y 2012–2026 (12 б.п.): CAGR +2.87%, MaxDD −2.24%; Fed +1.70%, ex-Fed +1.17%, 14/15 лет ≥ Fed, corr SPY 0.17. ~6.1y 2020-11…2026-12: CAGR +4.79%, MaxDD −1.86%; Fed +3.26%, после Comon SF10qD ~+4.31%, ~23 ордера/год. 3.9y целые паи $15 000 2023–2026: CAGR +5.98%, MaxDD −1.92%; Fed +4.57%, ~22.2 ордера/год. 30d smoke 2026-10-23…12-04 $15 000: End ≈ $15 025, CAGR ~+2.5%, MaxDD −0.49%, ShadowDiff ≈ −0.002%.",
+      ],
+    },
+    decisionSteps: [
+      "Держать только лонг US ETF: BOXX@BATS, JAAA@ARCX, SRLN@ARCX, IAU@ARCX, UUP@ARCX, DBMF@ARCX. Запрещены @MISX, @RUSX и SGOV@ARCX.",
+      "Считать кредитный гейт с лагом 2 дня: вход при VIX≤19 и HYG≥SMA60; выход при VIX≥27 или HYG≤0.98×SMA60.",
+      "На gated-транш: JAAA +25% и SRLN 10%, пока гейт открыт; иначе эти доли не держать.",
+      "Раз в месяц в последний торговый день переключать тренд IAU/UUP 10% (35/65) по SMA150 с лагом 2 дня.",
+      "Ребалансировать DBMF и ядро quarterly с deadband 1.5% и fee cushion 0.2%. Свободный USD выше $8000 аварийно парковать в BOXX.",
+      "Исполнять Sell-first → Buy целыми паями. Комиссия 12 б.п. на сторону (тариф «Инвестор»).",
+      "Тик Пн–Пт 10:05 America/New_York, только US RTH и праздники NYSE. На биржу ордера не отправляются.",
+    ],
+    parameters: [
+      param("Режим", "бумага", "Ордера на живую биржу не отправляются. ENABLE_EXCHANGE_ORDERS=0. Live и live-кластер не используются."),
+      param("Рынок", "USD ETF, Финам ЕДП ММА", US_MMA_CASH_PLUS_V2_LOGIC),
+      param(
+        "Канон (документация)",
+        US_MMA_CASH_PLUS_V2_CANON_ID,
+        "Идентификатор канона на карточке мелким бейджем. Счёт кабинета — us_mma_cash_plus_v2.",
+      ),
+      param("Сторона", "только лонг", "Long-Only. Шортов нет, маржи нет."),
+      param("Плечо", "без плеча", "0% маржи, 0% шортов."),
+      param(
+        "Инструменты",
+        "BOXX@BATS, JAAA@ARCX, SRLN@ARCX, IAU@ARCX, UUP@ARCX, DBMF@ARCX",
+        "Торговые символы Finam ЕДП ММА. Запрещены @MISX, @RUSX и SGOV@ARCX. Резервы: SGOV@XNYS (кэш), GLD@ARCX (золото).",
+      ),
+      param(
+        "Веса",
+        "JAAA core 30% + gated 25%, SRLN gated 10%, IAU/UUP 10% (35/65), DBMF 10%, BOXX 15–60%",
+        "Остаток после ядра, гейта и тренда паркуется в BOXX.",
+      ),
+      param(
+        "Кредитный гейт",
+        "вход VIX≤19 ∧ HYG≥SMA60; выход VIX≥27 ∨ HYG≤0.98×SMA60",
+        "Лаг 2 торговых дня. Открывает gated-транши JAAA и SRLN.",
+      ),
+      param(
+        "Тренд IAU/UUP",
+        "monthly last trading day, SMA150, лаг 2д, 35/65",
+        "Доля тренда 10% капитала. Переключение в последний торговый день месяца.",
+      ),
+      param(
+        "Ребаланс",
+        "quarterly + deadband 1.5%; fee cushion 0.2%",
+        "Ребаланс DBMF и ядра. Аварийный sweep свободного USD > $8000 → BOXX.",
+      ),
+      param("Исполнение", "Sell-first → Buy, целые паи", "Дробных паёв нет."),
+      param("Комиссия", "12 б.п. на сторону", "Бумажная ставка тарифа «Инвестор» / Comon."),
+      param(
+        "Расписание",
+        "Пн–Пт 10:05 America/New_York",
+        "Авто-DST. Только US RTH и праздники NYSE.",
+      ),
+      param(
+        "Заявки на биржу",
+        "не используются",
+        "ENABLE_EXCHANGE_ORDERS=0. Кнопки Live нет. Ордера на живую биржу не уходят.",
+      ),
+      param(
+        "Начальный капитал",
+        "15 000 USD",
+        "Стартовая сумма бумажного счёта. Пока id нет в accounts[] — на карточке «нет данных», эту сумму не подставляем как эквити.",
+      ),
+      param("Валюта счёта", "USD", "Каноническая валюта кабинета для us_mma_cash_plus_v2, не RUB и не USDT."),
+      param(
+        "Эквити",
+        "NAV бумажной книги USD",
+        "Линия графика из equity / equity_curve снимка. Пока объекта нет — «нет данных», не ноль.",
+      ),
+      param("Кэш", "свободный USD", "Поле cash снимка — свободные доллары, не паи BOXX."),
+      param(
+        "~15y 2012–2026 (12 б.п.)",
+        "CAGR +2.87%, MaxDD −2.24%",
+        "Историческое окно, не кривая кабинета. Fed +1.70%, ex-Fed +1.17%, 14/15 лет ≥ Fed, corr SPY 0.17.",
+      ),
+      param(
+        "~6.1y 2020-11…2026-12",
+        "CAGR +4.79%, MaxDD −1.86%",
+        "Историческое окно, не кривая кабинета. Fed +3.26%, после Comon SF10qD ~+4.31%, ~23 ордера/год.",
+      ),
+      param(
+        "3.9y целые паи $15 000 2023–2026",
+        "CAGR +5.98%, MaxDD −1.92%",
+        "Историческое окно целыми паями, не кривая кабинета. Fed +4.57%, ~22.2 ордера/год.",
+      ),
+      param(
+        "30d smoke 2026-10-23…12-04 $15 000",
+        "End ≈ $15 025, CAGR ~+2.5%, MaxDD −0.49%",
+        "Дымовой прогон модели. ShadowDiff ≈ −0.002%. Не live-торговля и не ряд кабинета.",
+      ),
+      param(
+        "Источник данных кабинета",
+        "equity-ro → public/data/latest.json, schema equity_ro.v1",
+        "Идентификатор счёта us_mma_cash_plus_v2. Числа карточки — из accounts[] снимка. Пока объекта нет — «нет данных».",
+      ),
+    ],
+    risk: {
+      paragraphs: [
+        "Бумажный счёт, не торговая рекомендация. Кредитный гейт VIX/HYG и тренд IAU/UUP не гарантируют доходность.",
+        "Исторические CAGR и MaxDD — прогон модели, не форвардная бумага кабинета и не live.",
+      ],
+      items: [
+        "Режим: только бумага, без live-кластера.",
+        "Только лонг, 0% маржи, 0% шортов.",
+        "Пока id нет в снимке: «нет данных», не ноль.",
+        "Комиссия 12 б.п. на сторону (тариф «Инвестор»).",
+        "Запрещены @MISX, @RUSX и SGOV@ARCX.",
+      ],
+    },
+    testing: paperTesting({
+      extra: [
+        "журнал сделок форвардного бумажного счёта кабинета после появления объекта в снимке",
+        "кривая эквити кабинета отдельно от исторических окон модели",
       ],
     }),
   },
