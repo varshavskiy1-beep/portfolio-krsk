@@ -40,6 +40,7 @@ test("currency chips: Young Bounce under USDT, retired OAC mapping and Деся�
     { bot_id: "young_bounce_combo", account_id: "young_bounce_combo", currency: "USD", equity: "10000" },
     { bot_id: "oac_paper", account_id: "oac_paper", currency: "USD", equity: "10000" },
     { bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USDT", equity: "10000" },
+    { bot_id: "us_mma_cash_plus_v2", account_id: "us_mma_cash_plus_v2", currency: "USDT", equity: "15000" },
     { bot_id: "cycle_6040_paper", account_id: "cycle_6040_paper", currency: "USD", equity: "1000000" },
     { bot_id: "rf_conservative_comon", account_id: "rf_conservative_comon", currency: "USD", equity: "50000" },
     { bot_id: "rf_bonds_rate_cycle", account_id: "rf_bonds_rate_cycle", currency: "RUB", equity: "1" },
@@ -59,7 +60,7 @@ test("currency chips: Young Bounce under USDT, retired OAC mapping and Деся�
   const rub = accounts.filter((a) => canonicalCurrency(a) === "RUB");
   assert.deepEqual(
     usd.map((a) => a.account_id),
-    ["oac_paper", "desyatka_earn_paper", "paper_us_eq"],
+    ["oac_paper", "desyatka_earn_paper", "us_mma_cash_plus_v2", "paper_us_eq"],
   );
   assert.deepEqual(
     usdt.map((a) => a.account_id),
@@ -128,6 +129,30 @@ test("oac paper is always USD and never remapped to USDT/RUB", () => {
   );
   assert.equal(
     canonicalCurrency({ bot_id: "oac_paper", account_id: "x", currency: "USDT" }),
+    "USD",
+  );
+});
+
+test("us mma cash plus v2 is always USD and never remapped to USDT/RUB", () => {
+  assert.equal(
+    canonicalCurrency({
+      bot_id: "us_mma_cash_plus_v2",
+      account_id: "us_mma_cash_plus_v2",
+      currency: "USDT",
+    }),
+    "USD",
+  );
+  assert.equal(
+    canonicalCurrency({
+      bot_id: "us_mma_cash_plus_v2",
+      account_id: "us_mma_cash_plus_v2",
+      venue: "US_EQ",
+      currency: "RUB",
+    }),
+    "USD",
+  );
+  assert.equal(
+    canonicalCurrency({ bot_id: "us_mma_cash_plus_v2", account_id: "x", currency: "RUB" }),
     "USD",
   );
 });

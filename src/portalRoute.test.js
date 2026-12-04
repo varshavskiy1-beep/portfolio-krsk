@@ -85,6 +85,7 @@ test("hash #/s/oac_paper and aliases are blocked strategy routes", () => {
   assert.equal(isHiddenPortalId("oac"), true);
   assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/desyatka_earn_paper")), false);
   assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/eth_okx_moex")), false);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/us_mma_cash_plus_v2")), false);
 });
 
 test("blocked hash has no authored passport and no Grail title", () => {
