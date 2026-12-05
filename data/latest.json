@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-05T15:28:06Z",
+  "generated_at": "2026-12-05T15:39:16Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "970629.0889531004",
-      "updated_utc": "2026-12-05T15:28:05.163753Z",
+      "updated_utc": "2026-12-05T15:39:15.213897Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -37,7 +37,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "986582.2820663202",
-      "updated_utc": "2026-12-05T15:28:05.167948Z",
+      "updated_utc": "2026-12-05T15:39:15.216324Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -47,7 +47,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-05T15:28:05.170744Z",
+      "updated_utc": "2026-12-05T15:39:15.218649Z",
       "positions": [],
       "seed": "10000"
     },
@@ -9209,6 +9209,26 @@
       "note": "Бумага. «Радар FORTS-15» (15 фьючерсов MOEX FORTS по ежемесячному физическому радару, 4h Long+Short TS1, 3 транша + TP 5/10/20%, масштаб 1,5×, залог в LQDT), старт 3 000 000 RUB. На биржу ордера не идут.",
       "as_of": "2026-12-05",
       "regime": "LQDT_PARK"
+    },
+    {
+      "bot_id": "us_mma_cash_plus_v2",
+      "account_id": "us_mma_cash_plus_v2",
+      "canonical_id": "US_MMA_CASH_PLUS_ETF_V2",
+      "currency": "USD",
+      "seed": "15000",
+      "equity": "15000.00",
+      "cash": "15000.00",
+      "updated_utc": "2026-12-05T15:31:14Z",
+      "positions": [],
+      "equity_curve": [
+        {
+          "t": "2026-12-05T21:00:00Z",
+          "equity": 15000
+        }
+      ],
+      "note": "Бумага. «Долларовый Щит ETF», US ETF ЕДП ММА, старт 15000 USD. На биржу ордера не идут.",
+      "as_of": "2026-12-05",
+      "gate_state": "OFF"
     }
   ],
   "manifest": [
@@ -9275,6 +9295,10 @@
     {
       "bot_id": "forts_radar_15",
       "logic": "РФ, бумага, старт 3 000 000 ₽. «Радар FORTS-15» (FORTS_TS1_ADAPTIVE_RADAR_15): ежемесячный каузальный физический радар по всему MOEX FORTS RFUD (Топ-15, гистерезис 15/22, без прошлого PnL, дедупликация клонов), движок TS1 4h Long+Short (EMA10×SMA60 + Wilder PSAR), выход 3 равными траншами (PSAR/+5%, 5×EMA10/+10%, REV/+20%), масштаб 1,5× (10% слот), 90% капитала в залоге LQDT@TQBR (дисконт 10%) + 10% касса. На биржу ордера не идут."
+    },
+    {
+      "bot_id": "us_mma_cash_plus_v2",
+      "logic": "USD ETF Long-Only под Финам ЕДП ММА: BOXX/JAAA/SRLN + IAU/UUP тренд + DBMF, кредитный гейт VIX/HYG, старт $15 000. На биржу ордера не идут."
     }
   ]
 }
