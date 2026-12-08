@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-08T15:02:10Z",
+  "generated_at": "2026-12-08T15:18:20Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,8 +27,25 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "954395.3092785403",
-      "updated_utc": "2026-12-08T15:02:06.055914Z",
-      "positions": [],
+      "updated_utc": "2026-12-08T15:18:16.402978Z",
+      "positions": [
+        {
+          "position_id": "p_d8fee0c39e2d",
+          "symbol": "SBER",
+          "side": "short",
+          "qty": "857.0",
+          "avg_px": "278.18084",
+          "stop_px": "279.0007625"
+        },
+        {
+          "position_id": "p_4393a32d1a2c",
+          "symbol": "NVTK",
+          "side": "long",
+          "qty": "255.0",
+          "avg_px": "936.0678",
+          "stop_px": "933.261"
+        }
+      ],
       "seed": "1000000"
     },
     {
@@ -37,7 +54,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "982390.0587964002",
-      "updated_utc": "2026-12-08T15:02:06.059219Z",
+      "updated_utc": "2026-12-08T15:18:16.405547Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -47,7 +64,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-08T15:02:06.064280Z",
+      "updated_utc": "2026-12-08T15:18:16.408239Z",
       "positions": [],
       "seed": "10000"
     },
@@ -58,7 +75,7 @@
       "seed": "10000",
       "equity": "9306.51511999657",
       "cash": "0.0",
-      "updated_utc": "2026-12-08T15:00:01Z",
+      "updated_utc": "2026-12-08T15:10:01Z",
       "positions": [
         {
           "symbol": "AAPL",
@@ -10340,9 +10357,9 @@
       "canonical_id": "US_MMA_CASH_PLUS_ETF_V2",
       "currency": "USD",
       "seed": "15000",
-      "equity": "14982.13",
+      "equity": "14980.59",
       "cash": "90.62",
-      "updated_utc": "2026-12-07T15:05:09Z",
+      "updated_utc": "2026-12-08T15:05:14Z",
       "positions": [
         {
           "symbol": "BOXX@BATS",
@@ -10351,7 +10368,7 @@
           "avg_px": "119.33",
           "avg_price": "119.33",
           "entry_price": "119.33",
-          "mark": "119.33"
+          "mark": "119.34"
         },
         {
           "symbol": "JAAA@ARCX",
@@ -10360,7 +10377,7 @@
           "avg_px": "50.5227",
           "avg_price": "50.5227",
           "entry_price": "50.5227",
-          "mark": "50.5227"
+          "mark": "50.54"
         },
         {
           "symbol": "UUP@ARCX",
@@ -10369,7 +10386,7 @@
           "avg_px": "29.935",
           "avg_price": "29.935",
           "entry_price": "29.935",
-          "mark": "29.935"
+          "mark": "29.9875"
         },
         {
           "symbol": "DBMF@ARCX",
@@ -10378,17 +10395,21 @@
           "avg_px": "31.755",
           "avg_price": "31.755",
           "entry_price": "31.755",
-          "mark": "31.755"
+          "mark": "31.6399"
         }
       ],
       "equity_curve": [
         {
           "t": "2026-12-07T21:00:00Z",
           "equity": 14982.13
+        },
+        {
+          "t": "2026-12-08T21:00:00Z",
+          "equity": 14980.59
         }
       ],
       "note": "Бумага. «Долларовый Щит ETF», US ETF ЕДП ММА, старт 15000 USD. На биржу ордера не идут.",
-      "as_of": "2026-12-07",
+      "as_of": "2026-12-08",
       "gate_state": "OFF"
     }
   ],
