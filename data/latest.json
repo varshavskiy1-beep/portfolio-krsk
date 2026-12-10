@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-10T07:25:01Z",
+  "generated_at": "2026-12-10T07:41:10Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -26,18 +26,9 @@
       "account_id": "paper_ru_eq",
       "venue": "RU_EQ",
       "currency": "RUB",
-      "equity": "948308.3776075402",
-      "updated_utc": "2026-12-10T07:24:59.186540Z",
-      "positions": [
-        {
-          "position_id": "p_272901723b2c",
-          "symbol": "ROSN",
-          "side": "long",
-          "qty": "743.0",
-          "avg_px": "318.85935",
-          "stop_px": "317.9281875"
-        }
-      ],
+      "equity": "947240.9836589402",
+      "updated_utc": "2026-12-10T07:41:09.066542Z",
+      "positions": [],
       "seed": "1000000"
     },
     {
@@ -46,7 +37,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "981147.2860472802",
-      "updated_utc": "2026-12-10T07:24:59.190807Z",
+      "updated_utc": "2026-12-10T07:41:09.069532Z",
       "positions": [
         {
           "position_id": "p_8623040506ec",
@@ -65,7 +56,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-10T07:24:59.194227Z",
+      "updated_utc": "2026-12-10T07:41:09.072924Z",
       "positions": [],
       "seed": "10000"
     },
@@ -8503,9 +8494,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1029816.47",
+      "equity": "1027973.09",
       "cash": "2051.27",
-      "updated_utc": "2026-12-10T07:22:05Z",
+      "updated_utc": "2026-12-10T07:40:09Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -8514,10 +8505,10 @@
           "side": "long",
           "qty": "1078",
           "signed_qty": 1078,
-          "value_rub": 1027765.2,
+          "value_rub": 1025921.82,
           "status": "ok",
-          "avg_px": "953.4",
-          "mark": "953.4"
+          "avg_px": "951.69",
+          "mark": "951.69"
         },
         {
           "symbol": "CRZ6",
@@ -9168,6 +9159,10 @@
         {
           "t": "2026-12-10T07:00:00Z",
           "equity": 1029816.47
+        },
+        {
+          "t": "2026-12-10T07:40:09Z",
+          "equity": 1027973.09
         }
       ],
       "equity_curve": [
@@ -9766,6 +9761,10 @@
         {
           "t": "2026-12-10T07:00:00Z",
           "equity": "1029816.47"
+        },
+        {
+          "t": "2026-12-10T07:40:09Z",
+          "equity": "1027973.09"
         }
       ],
       "note": "Бумага. «Кватро-360 Ставка и Крипта» (CR, IMOEXF, GLDRUBF, EH под 100% залог ближних ОФЗ <= 1 г.), старт 1 000 000 RUB. На биржу ордера не идут.",
@@ -9773,12 +9772,12 @@
       "cash_rub": 2051.27,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1078,
-      "ofz_value_rub": 1027765.2,
-      "pct_return": 2.9816,
+      "ofz_value_rub": 1025921.82,
+      "pct_return": 2.7973,
       "as_of": "2026-12-10",
       "go_used_rub": 152221.74,
-      "go_pct": 14.78,
-      "collateral_coverage_x": 6.29
+      "go_pct": 14.81,
+      "collateral_coverage_x": 6.28
     },
     {
       "bot_id": "moex_trio_360_clean_v1",
@@ -11058,16 +11057,16 @@
       "canonical_id": "MOEX_CRYPTO_PERP_TS1_LO_v1",
       "currency": "RUB",
       "seed": "500000",
-      "equity": "501205.76",
+      "equity": "501388.27",
       "cash": "10001.84",
-      "updated_utc": "2026-12-09T17:30:03Z",
+      "updated_utc": "2026-12-10T07:25:07Z",
       "positions": [
         {
           "symbol": "LQDT",
           "side": "long",
           "qty": "228138",
-          "avg_px": "2.1531",
-          "mark": "2.1531"
+          "avg_px": "2.1539",
+          "mark": "2.1539"
         }
       ],
       "history": [
@@ -11094,10 +11093,14 @@
         {
           "t": "2026-12-09",
           "equity": 501205.76
+        },
+        {
+          "t": "2026-12-10",
+          "equity": 501388.27
         }
       ],
       "note": "Бумага. «Крипто-Волна MOEX» (4 вечных крипто-фьючерса *USDF, Long-Only, 3 транша, 0,50× + VolTarget, залог в LQDT), старт 500 000 RUB. На биржу ордера не идут.",
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "regime": "LQDT_PARK"
     },
     {
