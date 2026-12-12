@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-12T00:43:31Z",
+  "generated_at": "2026-12-12T01:02:46Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "945328.1184822401",
-      "updated_utc": "2026-12-12T00:43:28.162608Z",
+      "updated_utc": "2026-12-12T01:02:43.174885Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -37,7 +37,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "982936.7440242403",
-      "updated_utc": "2026-12-12T00:43:28.165197Z",
+      "updated_utc": "2026-12-12T01:02:43.177514Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -47,7 +47,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-12T00:43:28.167695Z",
+      "updated_utc": "2026-12-12T01:02:43.180233Z",
       "positions": [],
       "seed": "10000"
     },
@@ -58,7 +58,7 @@
       "seed": "10000",
       "equity": "9408.063811100767",
       "cash": "1.1368683772161603e-13",
-      "updated_utc": "2026-12-12T00:40:00Z",
+      "updated_utc": "2026-12-12T01:00:01Z",
       "positions": [
         {
           "symbol": "AAPL",
@@ -8604,27 +8604,27 @@
       "account_id": "rf_bonds_rate_cycle",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "304447.542",
+      "equity": "303584.326",
       "cash": null,
-      "updated_utc": "2026-12-05T01:00:43Z",
+      "updated_utc": "2026-12-12T01:00:10Z",
       "positions": [
         {
           "symbol": "OBLG",
           "side": "long",
-          "qty": "1128",
-          "avg_px": "215.74"
+          "qty": "1127",
+          "avg_px": "215.36"
         },
         {
           "symbol": "SBRB",
           "side": "long",
-          "qty": "3152",
-          "avg_px": "19.313"
+          "qty": "3154",
+          "avg_px": "19.25"
         },
         {
-          "symbol": "CRZ6",
+          "symbol": "CRH7",
           "side": "long",
           "qty": "4",
-          "avg_px": "12.457"
+          "avg_px": "12.622"
         }
       ],
       "history": [
@@ -8663,10 +8663,14 @@
         {
           "t": "2026-12-04",
           "equity": "304447.542"
+        },
+        {
+          "t": "2026-12-11",
+          "equity": "303584.326"
         }
       ],
       "note": "Бумага. «Цикл ставки 80/20», старт 300000 RUB. Паи OBLG и SBRB и фьючерс CR. На биржу ордера не идут.",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-11",
       "book": "OBLG_SBRB_CR"
     },
     {
