@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-12T09:14:30Z",
+  "generated_at": "2026-12-12T09:33:44Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "945328.1184822401",
-      "updated_utc": "2026-12-12T09:14:29.367617Z",
+      "updated_utc": "2026-12-12T09:33:40.106622Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -37,7 +37,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "982936.7440242403",
-      "updated_utc": "2026-12-12T09:14:29.371093Z",
+      "updated_utc": "2026-12-12T09:33:40.110168Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -47,7 +47,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-12T09:14:29.374833Z",
+      "updated_utc": "2026-12-12T09:33:40.113942Z",
       "positions": [],
       "seed": "10000"
     },
@@ -196,7 +196,7 @@
       "seed": "1000000",
       "equity": "1025367.4431350587",
       "cash": "1.3995350586483255",
-      "updated_utc": "2026-12-12T04:30:42Z",
+      "updated_utc": "2026-12-12T09:30:43Z",
       "positions": [
         {
           "symbol": "LQDT",
@@ -3846,15 +3846,15 @@
       "account_id": "cny_mom_h360",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "290256.66",
+      "equity": "290243.25",
       "cash": "954.568064770701",
-      "updated_utc": "2026-12-12T08:21:01Z",
+      "updated_utc": "2026-12-12T09:21:02Z",
       "positions": [
         {
           "symbol": "LQDT",
           "side": "long",
           "qty": "134110",
-          "avg_px": "2.1572"
+          "avg_px": "2.1571"
         }
       ],
       "history": [
@@ -8669,6 +8669,10 @@
         {
           "t": "2026-12-12T10:00:00",
           "equity": "290256.66"
+        },
+        {
+          "t": "2026-12-12T11:00:00",
+          "equity": "290243.25"
         }
       ],
       "note": "Бумага. «Юань 360», старт 300000 RUB. Паи LQDT и фьючерс юаня CR. Дисконт пая 0: пай в залог целиком. Фьючерс юаня по сигналу. На биржу ордера не идут.",
@@ -8677,7 +8681,7 @@
       "generation": "cny-journal-capital-v1",
       "start": "2026-10-23T08:00:00",
       "as_of": "2026-12-12",
-      "pct_return": -3.247780000000011
+      "pct_return": -3.252250000000001
     },
     {
       "bot_id": "rf_bonds_rate_cycle",
