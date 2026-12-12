@@ -127,6 +127,16 @@ export const MOEX_TRIO_360_CURRENCY = "RUB";
 export const MOEX_TRIO_360_LOGIC =
   "MOEX FORTS ЕДП, 3 фьючерса (CR, MXI, GLDRUBF) под 100% залог ближних ОФЗ ≤ 1 г., без внешних фидов, старт 1 000 000 ₽. На биржу ордера не идут.";
 
+/** Paper id: moex_quad_360_oil_v1 / paper_moex_quad_360_oil_v1. Бумага, RUB. Канон: MOEX_QUAD_360_OIL_v1. Пока нет в accounts[] — «нет данных». */
+export const MOEX_QUAD_360_OIL_BOT_ID = "moex_quad_360_oil_v1";
+export const MOEX_QUAD_360_OIL_ACCOUNT_ID = "paper_moex_quad_360_oil_v1";
+export const MOEX_QUAD_360_OIL_SERIES_KEY = `${MOEX_QUAD_360_OIL_BOT_ID}::${MOEX_QUAD_360_OIL_ACCOUNT_ID}`;
+export const MOEX_QUAD_360_OIL_TITLE = "Кватро + нефть";
+export const MOEX_QUAD_360_OIL_CANON_ID = "MOEX_QUAD_360_OIL_v1";
+export const MOEX_QUAD_360_OIL_CURRENCY = "RUB";
+export const MOEX_QUAD_360_OIL_LOGIC =
+  "MOEX FORTS ЕДП, 5 рукавов (CR, IMOEXF, GLDRUBF, EH + BR BFLY+VIX20) под 100% залог ближних ОФЗ ≤ 1 г., старт 1 000 000 ₽. На биржу ордера не идут.";
+
 /**
  * Семейство бумажных счетов «Маяк». Четыре отдельные карточки.
  * Стартовый капитал не зашит: только поле seed из accounts[] снимка.
@@ -246,6 +256,7 @@ export const BOT_TITLE = {
   [OFFICE_SIGNALS_COMON_CNY_BOT_ID]: OFFICE_SIGNALS_COMON_CNY_TITLE,
   [MOEX_QUAD_360_BOT_ID]: MOEX_QUAD_360_TITLE,
   [MOEX_TRIO_360_BOT_ID]: MOEX_TRIO_360_TITLE,
+  [MOEX_QUAD_360_OIL_BOT_ID]: MOEX_QUAD_360_OIL_TITLE,
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((s) => [s.bot_id, s.title])),
 };
 
@@ -262,6 +273,8 @@ export const ACCOUNT_TITLE = {
   [MOEX_QUAD_360_BOT_ID]: MOEX_QUAD_360_TITLE,
   [MOEX_TRIO_360_ACCOUNT_ID]: MOEX_TRIO_360_TITLE,
   [MOEX_TRIO_360_BOT_ID]: MOEX_TRIO_360_TITLE,
+  [MOEX_QUAD_360_OIL_ACCOUNT_ID]: MOEX_QUAD_360_OIL_TITLE,
+  [MOEX_QUAD_360_OIL_BOT_ID]: MOEX_QUAD_360_OIL_TITLE,
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((s) => [s.account_id, s.title])),
 };
 
@@ -279,6 +292,7 @@ export const ACCOUNT_SUBTITLE = {
   [OFFICE_SIGNALS_COMON_CNY_BOT_ID]: OFFICE_SIGNALS_COMON_CNY_LOGIC,
   [MOEX_QUAD_360_BOT_ID]: MOEX_QUAD_360_LOGIC,
   [MOEX_TRIO_360_BOT_ID]: MOEX_TRIO_360_LOGIC,
+  [MOEX_QUAD_360_OIL_BOT_ID]: MOEX_QUAD_360_OIL_LOGIC,
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((s) => [s.bot_id, s.subtitle])),
 };
 
@@ -297,6 +311,8 @@ export const PAPER_NOT_LIVE_EXCLUDED = new Set([
   MOEX_QUAD_360_ACCOUNT_ID,
   MOEX_TRIO_360_BOT_ID,
   MOEX_TRIO_360_ACCOUNT_ID,
+  MOEX_QUAD_360_OIL_BOT_ID,
+  MOEX_QUAD_360_OIL_ACCOUNT_ID,
   ...MAYAK_BOT_IDS,
 ]);
 
@@ -356,6 +372,11 @@ export const PORTAL_SHELLS = [
     currency: MOEX_TRIO_360_CURRENCY,
   },
   {
+    bot_id: MOEX_QUAD_360_OIL_BOT_ID,
+    account_id: MOEX_QUAD_360_OIL_ACCOUNT_ID,
+    currency: MOEX_QUAD_360_OIL_CURRENCY,
+  },
+  {
     bot_id: US_MMA_CASH_PLUS_V2_BOT_ID,
     account_id: US_MMA_CASH_PLUS_V2_ACCOUNT_ID,
     currency: US_MMA_CASH_PLUS_V2_CURRENCY,
@@ -402,6 +423,7 @@ export function displayTitle(account) {
   }
   if (isMoexQuad360(account)) return MOEX_QUAD_360_TITLE;
   if (isMoexTrio360(account)) return MOEX_TRIO_360_TITLE;
+  if (isMoexQuad360Oil(account)) return MOEX_QUAD_360_OIL_TITLE;
   return (
     ACCOUNT_TITLE[account.account_id] ||
     BOT_TITLE[account.bot_id] ||
@@ -469,6 +491,11 @@ export function cardTitle(account) {
       ? MOEX_TRIO_360_TITLE
       : title;
   }
+  if (isMoexQuad360Oil(account)) {
+    return title === MOEX_QUAD_360_OIL_ACCOUNT_ID || title === MOEX_QUAD_360_OIL_BOT_ID
+      ? MOEX_QUAD_360_OIL_TITLE
+      : title;
+  }
   return title;
 }
 
@@ -485,6 +512,7 @@ export function chipLabel(botId) {
   if (botId === OFFICE_SIGNALS_COMON_CNY_BOT_ID) return OFFICE_SIGNALS_COMON_CNY_TITLE;
   if (botId === MOEX_QUAD_360_BOT_ID) return MOEX_QUAD_360_TITLE;
   if (botId === MOEX_TRIO_360_BOT_ID) return MOEX_TRIO_360_TITLE;
+  if (botId === MOEX_QUAD_360_OIL_BOT_ID) return MOEX_QUAD_360_OIL_TITLE;
   return BOT_TITLE[botId] || botId;
 }
 
@@ -523,6 +551,7 @@ export function accountSubtitle(account) {
   }
   if (isMoexQuad360(account)) return ACCOUNT_SUBTITLE[MOEX_QUAD_360_BOT_ID];
   if (isMoexTrio360(account)) return ACCOUNT_SUBTITLE[MOEX_TRIO_360_BOT_ID];
+  if (isMoexQuad360Oil(account)) return ACCOUNT_SUBTITLE[MOEX_QUAD_360_OIL_BOT_ID];
   return ACCOUNT_SUBTITLE[account.bot_id] || ACCOUNT_SUBTITLE[account.account_id] || "";
 }
 
@@ -559,6 +588,7 @@ export function cardSubtitle(account) {
   }
   if (isMoexQuad360(account)) return ACCOUNT_SUBTITLE[MOEX_QUAD_360_BOT_ID];
   if (isMoexTrio360(account)) return ACCOUNT_SUBTITLE[MOEX_TRIO_360_BOT_ID];
+  if (isMoexQuad360Oil(account)) return ACCOUNT_SUBTITLE[MOEX_QUAD_360_OIL_BOT_ID];
   return "";
 }
 
@@ -603,6 +633,7 @@ export function accountIdBadge(account) {
   }
   if (isMoexQuad360(account)) return MOEX_QUAD_360_CANON_ID;
   if (isMoexTrio360(account)) return MOEX_TRIO_360_CANON_ID;
+  if (isMoexQuad360Oil(account)) return MOEX_QUAD_360_OIL_CANON_ID;
   if (isKnownPortalBot(account.bot_id)) return account.account_id;
   return null;
 }
@@ -726,8 +757,22 @@ export function isMoexTrio360(accountOrId) {
   );
 }
 
+/** Кватро + нефть: bot_id или account_id (нативный paper_… и упрощённый exporter). */
+export function isMoexQuad360Oil(accountOrId) {
+  const bot = typeof accountOrId === "string" ? "" : accountOrId?.bot_id;
+  const acc = typeof accountOrId === "string" ? accountOrId : accountOrId?.account_id;
+  const id = moexId(accountOrId);
+  return (
+    bot === MOEX_QUAD_360_OIL_BOT_ID ||
+    acc === MOEX_QUAD_360_OIL_ACCOUNT_ID ||
+    acc === MOEX_QUAD_360_OIL_BOT_ID ||
+    id === MOEX_QUAD_360_OIL_BOT_ID ||
+    id === MOEX_QUAD_360_OIL_ACCOUNT_ID
+  );
+}
+
 export function isMoexMulti360(accountOrId) {
-  return isMoexQuad360(accountOrId) || isMoexTrio360(accountOrId);
+  return isMoexQuad360(accountOrId) || isMoexTrio360(accountOrId) || isMoexQuad360Oil(accountOrId);
 }
 
 /** seed/cash/updated_utc из синонимов снимка; equity не подменяем. */
@@ -809,6 +854,7 @@ export function mergePortalAccounts(accounts = []) {
     if (present.has(key)) continue;
     if (isMoexQuad360(shell) && visible.some(isMoexQuad360)) continue;
     if (isMoexTrio360(shell) && visible.some(isMoexTrio360)) continue;
+    if (isMoexQuad360Oil(shell) && visible.some(isMoexQuad360Oil)) continue;
     const row = {
       bot_id: shell.bot_id,
       account_id: shell.account_id,

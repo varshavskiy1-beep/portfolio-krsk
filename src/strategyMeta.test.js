@@ -30,6 +30,10 @@ import {
   MOEX_TRIO_360_BOT_ID,
   MOEX_TRIO_360_CANON_ID,
   MOEX_TRIO_360_TITLE,
+  MOEX_QUAD_360_OIL_ACCOUNT_ID,
+  MOEX_QUAD_360_OIL_BOT_ID,
+  MOEX_QUAD_360_OIL_CANON_ID,
+  MOEX_QUAD_360_OIL_TITLE,
   DESYATKA_EARN_ACCOUNT_ID,
   DESYATKA_EARN_BOT_ID,
   DESYATKA_EARN_TITLE,
@@ -61,6 +65,7 @@ import {
   isCnyMomH360,
   isEthOkxMoex,
   isMoexQuad360,
+  isMoexQuad360Oil,
   isMoexTrio360,
   isOfficeSignalsComonCny,
   isRfBondsRateCycle,
@@ -94,6 +99,8 @@ test("portalExcluded drops outdated live OKX mark and retired robot 2", () => {
     { id: "paper_moex_quad_360_carry_v1", reason: "live cluster" },
     { id: "moex_trio_360_clean_v1", reason: "live cluster" },
     { id: "paper_moex_trio_360_clean_v1", reason: "live cluster" },
+    { id: "moex_quad_360_oil_v1", reason: "live cluster" },
+    { id: "paper_moex_quad_360_oil_v1", reason: "live cluster" },
     { id: "mayak_imoex_lowvol10", reason: "live cluster" },
     { id: "mayak_imoex_mom10", reason: "live cluster" },
     { id: "mayak_imoex_mom10_lev15", reason: "live cluster" },
@@ -887,6 +894,14 @@ test("displayTitle maps quatro/trio ids to card titles", () => {
   assert.equal(chipLabel(MOEX_TRIO_360_BOT_ID), MOEX_TRIO_360_TITLE);
   assert.doesNotMatch(MOEX_QUAD_360_TITLE, /Трио-360|Юань 360|Сигналы Офиса/);
   assert.doesNotMatch(MOEX_TRIO_360_TITLE, /Кватро-360|Юань 360|Сигналы Офиса/);
+  assert.equal(
+    displayTitle({ bot_id: MOEX_QUAD_360_OIL_BOT_ID, account_id: MOEX_QUAD_360_OIL_ACCOUNT_ID }),
+    MOEX_QUAD_360_OIL_TITLE,
+  );
+  assert.equal(chipLabel(MOEX_QUAD_360_OIL_BOT_ID), MOEX_QUAD_360_OIL_TITLE);
+  assert.equal(MOEX_QUAD_360_OIL_TITLE, "Кватро + нефть");
+  assert.equal(cardSubtitle({ bot_id: MOEX_QUAD_360_OIL_BOT_ID, account_id: MOEX_QUAD_360_OIL_ACCOUNT_ID }).includes("5 рукавов"), true);
+  assert.doesNotMatch(MOEX_QUAD_360_OIL_TITLE, /Трио-360|Ставка и Крипта|Кватро-360|BFLY\+VIX20|Нефть/);
 });
 
 test("mergePortalAccounts adds quatro/trio shells when absent — нет данных, seed not hardcoded", () => {
@@ -895,11 +910,14 @@ test("mergePortalAccounts adds quatro/trio shells when absent — нет дан�
   ]);
   const quad = merged.find((a) => a.bot_id === MOEX_QUAD_360_BOT_ID);
   const trio = merged.find((a) => a.bot_id === MOEX_TRIO_360_BOT_ID);
+  const oil = merged.find((a) => a.bot_id === MOEX_QUAD_360_OIL_BOT_ID);
   assert.ok(quad);
   assert.ok(trio);
+  assert.ok(oil);
   assert.equal(quad.account_id, MOEX_QUAD_360_ACCOUNT_ID);
   assert.equal(trio.account_id, MOEX_TRIO_360_ACCOUNT_ID);
-  for (const row of [quad, trio]) {
+  assert.equal(oil.account_id, MOEX_QUAD_360_OIL_ACCOUNT_ID);
+  for (const row of [quad, trio, oil]) {
     assert.equal(row.no_data, true);
     assert.equal(row.currency, "RUB");
     assert.equal(row.seed, undefined);
@@ -909,9 +927,14 @@ test("mergePortalAccounts adds quatro/trio shells when absent — нет дан�
   }
   assert.equal(isMoexQuad360(quad), true);
   assert.equal(isMoexTrio360(trio), true);
+  assert.equal(isMoexQuad360Oil(oil), true);
+  assert.equal(isMoexQuad360(oil), false);
+  assert.equal(isMoexTrio360(oil), false);
+  assert.equal(isMoexQuad360Oil(quad), false);
   assert.equal(isMoexQuad360(trio), false);
   assert.equal(accountIdBadge(quad), MOEX_QUAD_360_CANON_ID);
   assert.equal(accountIdBadge(trio), MOEX_TRIO_360_CANON_ID);
+  assert.equal(accountIdBadge(oil), MOEX_QUAD_360_OIL_CANON_ID);
 });
 
 test("published quatro/trio books replace the shells and keep seed from the feed", () => {
@@ -931,11 +954,25 @@ test("published quatro/trio books replace the shells and keep seed from the feed
       seed: "1000000",
     },
   ];
-  const merged = mergePortalAccounts(published);
+  const merged = mergePortalAccounts([
+    ...published,
+    {
+      bot_id: MOEX_QUAD_360_OIL_BOT_ID,
+      account_id: MOEX_QUAD_360_OIL_ACCOUNT_ID,
+      currency: "RUB",
+      equity: "1000000.00",
+      seed: "1000000",
+    },
+  ]);
   const quad = merged.filter((a) => a.bot_id === MOEX_QUAD_360_BOT_ID);
   const trio = merged.filter((a) => a.bot_id === MOEX_TRIO_360_BOT_ID);
+  const oil = merged.filter((a) => a.bot_id === MOEX_QUAD_360_OIL_BOT_ID);
   assert.equal(quad.length, 1);
   assert.equal(trio.length, 1);
+  assert.equal(oil.length, 1);
+  assert.equal(oil[0].no_data, undefined);
+  assert.equal(oil[0].equity, "1000000.00");
+  assert.equal(hasAccountData(oil[0]), true);
   assert.equal(quad[0].no_data, undefined);
   assert.equal(hasAccountData(quad[0]), true);
   assert.equal(quad[0].seed, "1000000");

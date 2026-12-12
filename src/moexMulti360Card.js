@@ -1,7 +1,7 @@
 /**
- * Карточки «Кватро-360 Ставка и Крипта» и «Трио-360 · Всепогодный»:
- * бумажные рублёвые счета ЕДП. Эквити = ofz_value_rub + cash_rub;
- * номинал фьючерсов к капиталу не прибавляем.
+ * Карточки «Кватро-360 Ставка и Крипта», «Трио-360 · Всепогодный»
+ * и «Кватро + нефть»: бумажные рублёвые счета ЕДП.
+ * Эквити = ofz_value_rub + cash_rub; номинал фьючерсов к капиталу не прибавляем.
  */
 
 import { equityCurvePoints, hasEquityCurve } from "./equityCurve.js";
@@ -11,18 +11,24 @@ import {
   isEmptyEquityField,
   isMoexMulti360,
   isMoexQuad360,
+  isMoexQuad360Oil,
   isMoexTrio360,
   MOEX_QUAD_360_LOGIC,
+  MOEX_QUAD_360_OIL_LOGIC,
+  MOEX_QUAD_360_OIL_TITLE,
   MOEX_TRIO_360_LOGIC,
   withMoexMulti360Aliases,
 } from "./strategyMeta.js";
-import { displayNote, formatMoneyRu, positionHasField } from "./uiCopy.js";
+import { displayNote, formatMoneyRu, positionHasField, rewriteMoexQuad360OilVisibleName } from "./uiCopy.js";
+
+export { rewriteMoexQuad360OilVisibleName };
 
 export const MOEX_MULTI_360_OPENED_LINE = RATE_CYCLE_OPENED_LINE;
 export const MOEX_MULTI_360_GO_CAP_PCT = 45;
 
 const CR_FUTURES = /^CR[FGHJKMNQUVXZ]\d{1,2}$/;
 const EH_FUTURES = /^EH[FGHJKMNQUVXZ]\d{1,2}$/;
+const BR_FUTURES = /^BR[FGHJKMNQUVXZ]\d{1,2}$/;
 const MM_FUTURES = /^MM[FGHJKMNQUVXZ]\d{1,2}$/;
 const OFZ_SECID = /^SU\d+/;
 const HIDDEN_SYMBOLS = /^(MIX|RGBITR|BTC|BTCUSDT)/;
@@ -56,6 +62,7 @@ export function isMoexMulti360FuturesSymbol(symbol) {
   if (s === "IMOEXF") return true;
   if (s === "GLDRUBF") return true;
   if (s === "EH" || EH_FUTURES.test(s)) return true;
+  if (s === "BR" || BR_FUTURES.test(s)) return true;
   if (s === "MM" || s === "MXI" || MM_FUTURES.test(s)) return true;
   return false;
 }
@@ -187,8 +194,11 @@ export function moexMulti360EquityLine(account) {
 
 export function moexMulti360FallbackNote(account) {
   const acc = aliased(account);
-  const seed = parseFeedNumber(acc?.seed);
-  const start = seed != null ? formatMoneyRu(seed, "RUB") : "1 000 000";
+  const startCapital = parseFeedNumber(acc?.seed);
+  const start = startCapital != null ? formatMoneyRu(startCapital, "RUB") : "1 000 000";
+  if (isMoexQuad360Oil(acc)) {
+    return `Бумага. «${MOEX_QUAD_360_OIL_TITLE}», старт ${start} ₽. ${MOEX_QUAD_360_OIL_LOGIC}`;
+  }
   const logic = isMoexTrio360(acc) ? MOEX_TRIO_360_LOGIC : MOEX_QUAD_360_LOGIC;
   if (isMoexTrio360(acc)) {
     return `Бумага. «Трио-360 · Всепогодный», старт ${start} ₽. ${logic}`;
@@ -198,7 +208,10 @@ export function moexMulti360FallbackNote(account) {
 
 export function moexMulti360Description(account) {
   const note = String(account?.note || "").trim();
-  if (note) return displayNote(note, account);
+  if (note) {
+    const shown = displayNote(note, account);
+    return isMoexQuad360Oil(account) ? rewriteMoexQuad360OilVisibleName(shown) : shown;
+  }
   return moexMulti360FallbackNote(account);
 }
 
@@ -238,6 +251,10 @@ export function moexMulti360StoredPoints(account, history) {
   if (isMoexTrio360(acc)) {
     keys.push("moex_trio_360_clean_v1::paper_moex_trio_360_clean_v1");
     keys.push("moex_trio_360_clean_v1::moex_trio_360_clean_v1");
+  }
+  if (isMoexQuad360Oil(acc)) {
+    keys.push("moex_quad_360_oil_v1::paper_moex_quad_360_oil_v1");
+    keys.push("moex_quad_360_oil_v1::moex_quad_360_oil_v1");
   }
   for (const key of keys) {
     const pts = history?.series?.[key]?.points;

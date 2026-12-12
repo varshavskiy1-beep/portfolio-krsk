@@ -36,6 +36,7 @@ const DISPLAYED = [
   "office_signals_comon_cny",
   "moex_quad_360_carry_v1",
   "moex_trio_360_clean_v1",
+  "moex_quad_360_oil_v1",
   "us_mma_cash_plus_v2",
 ];
 
@@ -84,11 +85,12 @@ test("us_mma_cash_plus_v2 stays on the dashboard; absent snapshot → нет д�
   }
 });
 
-test("moex quatro/trio stay on the dashboard; absent snapshot → нет данных", () => {
+test("moex quatro/trio/oil stay on the dashboard; absent snapshot → нет данных", () => {
   const ids = displayedBotIds(latest.accounts);
   assert.equal(ids.includes("moex_quad_360_carry_v1"), true);
   assert.equal(ids.includes("moex_trio_360_clean_v1"), true);
-  for (const botId of ["moex_quad_360_carry_v1", "moex_trio_360_clean_v1"]) {
+  assert.equal(ids.includes("moex_quad_360_oil_v1"), true);
+  for (const botId of ["moex_quad_360_carry_v1", "moex_trio_360_clean_v1", "moex_quad_360_oil_v1"]) {
     const row = (latest.accounts || []).find((a) => a.bot_id === botId);
     if (!row) {
       assert.equal(hasAccountData({ bot_id: botId, no_data: true }), false);
@@ -519,6 +521,36 @@ test("known facts stay tied to snapshot or pack, not invented numbers", () => {
   assert.equal(liveTrio.parameters.find((r) => r.name === "Начальный капитал").known, true);
   assert.match(liveTrio.parameters.find((r) => r.name === "Начальный капитал").value, /1\s?000\s?000\s?₽/);
   assert.doesNotMatch(liveTrio.parameters.find((r) => r.name === "Начальный капитал").value, /\bseed\b/i);
+
+  const oil = getPassport("moex_quad_360_oil_v1");
+  assert.equal(oil.title, "Кватро + нефть");
+  assert.equal(oil.accounts[0].currency, "RUB");
+  assert.equal(oil.parameters.find((r) => r.name === "Начальный капитал").known, false);
+  assert.equal(oil.parameters.find((r) => r.name === "Начальный капитал").value, NO_DATA);
+  assert.match(oil.parameters.find((r) => r.name === "Канон (документация)").value, /MOEX_QUAD_360_OIL_v1/);
+  assert.match(oil.essence.paragraphs.join("\n"), /BR_CURVE_BFLY_VIX20/);
+  assert.match(oil.essence.paragraphs.join("\n"), /10:00 МСК/);
+  assert.match(oil.parameters.find((r) => r.name.startsWith("Проверенный replay")).value, /\+74,30%/);
+  assert.match(oil.parameters.find((r) => r.name.startsWith("Проверенный replay")).value, /−7,62%/);
+  assert.match(oil.parameters.find((r) => r.name.startsWith("Проверенный replay")).value, /3,85/);
+  assert.match(oil.parameters.find((r) => r.name.startsWith("Replay после НДФЛ")).value, /\+70,33%/);
+  assert.match(oil.parameters.find((r) => r.name.startsWith("Replay после НДФЛ")).value, /−7,76%/);
+  assert.doesNotMatch(oil.essence.paragraphs.join("\n"), /\bseed\b/i);
+  assert.doesNotMatch(oil.essence.paragraphs.join("\n"), /\+71,89%|\+46,01%/);
+  for (const s of passportUiStrings("moex_quad_360_oil_v1")) {
+    assert.doesNotMatch(s, /\bseed\b/i, s);
+    assert.doesNotMatch(s, /включить ордера/, s);
+  }
+  assert.deepEqual(validatePassport(oil), []);
+  const liveOil = getPassport("moex_quad_360_oil_v1", "", {
+    bot_id: "moex_quad_360_oil_v1",
+    account_id: "paper_moex_quad_360_oil_v1",
+    seed: "1000000",
+    equity: "1000000.00",
+  });
+  assert.equal(liveOil.parameters.find((r) => r.name === "Начальный капитал").known, true);
+  assert.match(liveOil.parameters.find((r) => r.name === "Начальный капитал").value, /1\s?000\s?000\s?₽/);
+  assert.doesNotMatch(liveOil.parameters.find((r) => r.name === "Начальный капитал").value, /\bseed\b/i);
 
   const rbc = getPassport("rf_bonds_rate_cycle");
   assert.equal(rbc.title, "Цикл ставки 80/20: дальние облигации и юань");

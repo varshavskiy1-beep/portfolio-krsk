@@ -33,7 +33,7 @@ import { formatMoneyRu, patternLabel, positionHasField, sideLabel } from "./uiCo
  * Юань 360: LQDT и CR с qty ≠ 0; индексы отфильтрованы.
  * ETH по сигналу OKX: qty ≠ 0; цена — текущая отметка, не вход; LQDT не выдумываем.
  * Сигналы Офиса: акции TQBR, MM*, CR*, FMMM/LQDT с qty ≠ 0; IMOEXF скрыт; номинал фьючерса не суммируется.
- * Кватро/Трио-360: залог ОФЗ + фьючерсы CR/IMOEXF/GLDRUBF/EH/MM с qty ≠ 0; шорт штатный.
+ * Кватро/Трио/Кватро+Нефть: залог ОФЗ + фьючерсы CR/IMOEXF/GLDRUBF/EH/BR/MM с qty ≠ 0; шорт штатный.
  */
 export default function PositionsTable({ positions, compact = false, botId, account }) {
   const acc = account || { bot_id: botId };
