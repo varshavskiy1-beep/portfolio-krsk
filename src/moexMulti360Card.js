@@ -1,6 +1,6 @@
 /**
  * Карточки «Кватро-360 Ставка и Крипта», «Трио-360 · Всепогодный»
- * и «Кватро-360 + Нефть (BFLY+VIX20)»: бумажные рублёвые счета ЕДП.
+ * и «Кватро + нефть»: бумажные рублёвые счета ЕДП.
  * Эквити = ofz_value_rub + cash_rub; номинал фьючерсов к капиталу не прибавляем.
  */
 
@@ -204,9 +204,26 @@ export function moexMulti360FallbackNote(account) {
   return `Бумага. «Кватро-360 Ставка и Крипта», старт ${start} ₽. ${logic}`;
 }
 
+const OIL_FEED_NAME_LEGACY = [
+  "Кватро-360 + Нефть (BFLY+VIX20)",
+  "Кватро-360 + Нефть",
+];
+
+/** Имя из ленты на витрине. Опубликованный JSON не меняем. */
+export function rewriteMoexQuad360OilVisibleName(text) {
+  let out = String(text ?? "");
+  for (const legacy of OIL_FEED_NAME_LEGACY) {
+    out = out.split(legacy).join(MOEX_QUAD_360_OIL_TITLE);
+  }
+  return out;
+}
+
 export function moexMulti360Description(account) {
   const note = String(account?.note || "").trim();
-  if (note) return displayNote(note, account);
+  if (note) {
+    const shown = displayNote(note, account);
+    return isMoexQuad360Oil(account) ? rewriteMoexQuad360OilVisibleName(shown) : shown;
+  }
   return moexMulti360FallbackNote(account);
 }
 

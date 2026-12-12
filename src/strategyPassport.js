@@ -28,6 +28,7 @@ import {
   MOEX_QUAD_360_OIL_BOT_ID,
   MOEX_QUAD_360_OIL_CANON_ID,
   MOEX_QUAD_360_OIL_LOGIC,
+  MOEX_QUAD_360_OIL_TITLE,
   MOEX_TRIO_360_ACCOUNT_ID,
   MOEX_TRIO_360_BOT_ID,
   MOEX_TRIO_360_CANON_ID,
@@ -1342,7 +1343,7 @@ const PASSPORTS = {
 
   moex_quad_360_oil_v1: {
     botId: MOEX_QUAD_360_OIL_BOT_ID,
-    title: "Кватро-360 + Нефть (BFLY+VIX20)",
+    title: MOEX_QUAD_360_OIL_TITLE,
     accounts: [{ botId: MOEX_QUAD_360_OIL_BOT_ID, accountId: MOEX_QUAD_360_OIL_ACCOUNT_ID, currency: "RUB" }],
     essence: {
       paragraphs: [

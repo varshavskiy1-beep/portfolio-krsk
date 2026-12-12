@@ -131,7 +131,7 @@ export const MOEX_TRIO_360_LOGIC =
 export const MOEX_QUAD_360_OIL_BOT_ID = "moex_quad_360_oil_v1";
 export const MOEX_QUAD_360_OIL_ACCOUNT_ID = "paper_moex_quad_360_oil_v1";
 export const MOEX_QUAD_360_OIL_SERIES_KEY = `${MOEX_QUAD_360_OIL_BOT_ID}::${MOEX_QUAD_360_OIL_ACCOUNT_ID}`;
-export const MOEX_QUAD_360_OIL_TITLE = "Кватро-360 + Нефть (BFLY+VIX20)";
+export const MOEX_QUAD_360_OIL_TITLE = "Кватро + нефть";
 export const MOEX_QUAD_360_OIL_CANON_ID = "MOEX_QUAD_360_OIL_v1";
 export const MOEX_QUAD_360_OIL_CURRENCY = "RUB";
 export const MOEX_QUAD_360_OIL_LOGIC =
@@ -757,7 +757,7 @@ export function isMoexTrio360(accountOrId) {
   );
 }
 
-/** Кватро-360 + Нефть: bot_id или account_id (нативный paper_… и упрощённый exporter). */
+/** Кватро + нефть: bot_id или account_id (нативный paper_… и упрощённый exporter). */
 export function isMoexQuad360Oil(accountOrId) {
   const bot = typeof accountOrId === "string" ? "" : accountOrId?.bot_id;
   const acc = typeof accountOrId === "string" ? accountOrId : accountOrId?.account_id;

@@ -899,8 +899,9 @@ test("displayTitle maps quatro/trio ids to card titles", () => {
     MOEX_QUAD_360_OIL_TITLE,
   );
   assert.equal(chipLabel(MOEX_QUAD_360_OIL_BOT_ID), MOEX_QUAD_360_OIL_TITLE);
+  assert.equal(MOEX_QUAD_360_OIL_TITLE, "Кватро + нефть");
   assert.equal(cardSubtitle({ bot_id: MOEX_QUAD_360_OIL_BOT_ID, account_id: MOEX_QUAD_360_OIL_ACCOUNT_ID }).includes("5 рукавов"), true);
-  assert.doesNotMatch(MOEX_QUAD_360_OIL_TITLE, /Трио-360|Ставка и Крипта/);
+  assert.doesNotMatch(MOEX_QUAD_360_OIL_TITLE, /Трио-360|Ставка и Крипта|Кватро-360|BFLY\+VIX20|Нефть/);
 });
 
 test("mergePortalAccounts adds quatro/trio shells when absent — нет данных, seed not hardcoded", () => {

@@ -19,6 +19,7 @@ import {
   moexMulti360HistoryPoints,
   moexMulti360OpenedLine,
   moexMulti360PositionSide,
+  rewriteMoexQuad360OilVisibleName,
   visibleMoexMulti360Positions,
 } from "./moexMulti360Card.js";
 import { parsePortalHash, isBlockedStrategyRoute } from "./portalRoute.js";
@@ -650,7 +651,8 @@ const OIL_WITH_BR = {
 test("oil card is a fifth sleeve on the same paper RUB pipeline and does not replace quatro or trio", () => {
   assert.equal(MOEX_QUAD_360_OIL_SERIES_KEY, "moex_quad_360_oil_v1::paper_moex_quad_360_oil_v1");
   assert.equal(MOEX_QUAD_360_OIL_CURRENCY, "RUB");
-  assert.equal(MOEX_QUAD_360_OIL_TITLE, "Кватро-360 + Нефть (BFLY+VIX20)");
+  assert.equal(MOEX_QUAD_360_OIL_TITLE, "Кватро + нефть");
+  assert.doesNotMatch(MOEX_QUAD_360_OIL_TITLE, /Кватро-360|BFLY\+VIX20/);
   assert.equal(canonicalCurrency(OIL_FLAT), "RUB");
   assert.equal(isMoexQuad360Oil(OIL_FLAT), true);
   assert.equal(isMoexMulti360(OIL_FLAT), true);
@@ -760,7 +762,20 @@ test("oil route, passport and history key stay separate from quatro and trio", (
   assert.equal(p.testing.backtest, null);
 
   const noNote = { ...OIL_FLAT, note: "" };
-  assert.match(moexMulti360FallbackNote(noNote), /Кватро-360 \+ Нефть \(BFLY\+VIX20\)/);
+  assert.match(moexMulti360FallbackNote(noNote), /«Кватро \+ нефть»/);
+  assert.doesNotMatch(moexMulti360FallbackNote(noNote), /Кватро-360 \+ Нефть|\(BFLY\+VIX20\)/);
+  const feedNote =
+    "Бумага. «Кватро-360 + Нефть» (CR, IMOEXF, GLDRUBF, EH + BR BFLY+VIX20 под 100% залог ближних ОФЗ <= 1 г.), старт 1 000 000 RUB. На биржу ордера не идут.";
+  const withFeedNote = { ...noNote, note: feedNote };
+  const shown = moexMulti360Description(withFeedNote);
+  assert.match(shown, /«Кватро \+ нефть»/);
+  assert.doesNotMatch(shown, /Кватро-360 \+ Нефть/);
+  assert.equal(withFeedNote.note, feedNote);
+  assert.equal(
+    rewriteMoexQuad360OilVisibleName("Кватро-360 + Нефть (BFLY+VIX20)"),
+    "Кватро + нефть",
+  );
+  assert.equal(moexMulti360Description(QUAD_BOOK).includes("Кватро + нефть"), false);
   assert.match(moexMulti360Description(noNote), /старт 1\s?000\s?000 ₽/);
   assert.doesNotMatch(moexMulti360Description(noNote), /\bseed\b|NaN/i);
   assert.doesNotMatch(moexMulti360Description(QUAD_BOOK), /Нефть/);

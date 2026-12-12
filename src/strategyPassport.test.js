@@ -523,7 +523,7 @@ test("known facts stay tied to snapshot or pack, not invented numbers", () => {
   assert.doesNotMatch(liveTrio.parameters.find((r) => r.name === "Начальный капитал").value, /\bseed\b/i);
 
   const oil = getPassport("moex_quad_360_oil_v1");
-  assert.equal(oil.title, "Кватро-360 + Нефть (BFLY+VIX20)");
+  assert.equal(oil.title, "Кватро + нефть");
   assert.equal(oil.accounts[0].currency, "RUB");
   assert.equal(oil.parameters.find((r) => r.name === "Начальный капитал").known, false);
   assert.equal(oil.parameters.find((r) => r.name === "Начальный капитал").value, NO_DATA);
