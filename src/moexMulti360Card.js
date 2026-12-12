@@ -19,7 +19,9 @@ import {
   MOEX_TRIO_360_LOGIC,
   withMoexMulti360Aliases,
 } from "./strategyMeta.js";
-import { displayNote, formatMoneyRu, positionHasField } from "./uiCopy.js";
+import { displayNote, formatMoneyRu, positionHasField, rewriteMoexQuad360OilVisibleName } from "./uiCopy.js";
+
+export { rewriteMoexQuad360OilVisibleName };
 
 export const MOEX_MULTI_360_OPENED_LINE = RATE_CYCLE_OPENED_LINE;
 export const MOEX_MULTI_360_GO_CAP_PCT = 45;
@@ -202,20 +204,6 @@ export function moexMulti360FallbackNote(account) {
     return `Бумага. «Трио-360 · Всепогодный», старт ${start} ₽. ${logic}`;
   }
   return `Бумага. «Кватро-360 Ставка и Крипта», старт ${start} ₽. ${logic}`;
-}
-
-const OIL_FEED_NAME_LEGACY = [
-  "Кватро-360 + Нефть (BFLY+VIX20)",
-  "Кватро-360 + Нефть",
-];
-
-/** Имя из ленты на витрине. Опубликованный JSON не меняем. */
-export function rewriteMoexQuad360OilVisibleName(text) {
-  let out = String(text ?? "");
-  for (const legacy of OIL_FEED_NAME_LEGACY) {
-    out = out.split(legacy).join(MOEX_QUAD_360_OIL_TITLE);
-  }
-  return out;
 }
 
 export function moexMulti360Description(account) {

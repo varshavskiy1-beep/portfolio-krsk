@@ -775,6 +775,16 @@ test("oil route, passport and history key stay separate from quatro and trio", (
     rewriteMoexQuad360OilVisibleName("Кватро-360 + Нефть (BFLY+VIX20)"),
     "Кватро + нефть",
   );
+  const snapshotLogic =
+    "РФ, бумага, старт 1 000 000 ₽. «Кватро-360 + Нефть»: 100% залог в ближних ОФЗ-ПД <= 1 г., 5 рукавов — CR, IMOEXF, GLDRUBF, EH (как у Кватро-360) + BR (BR_CURVE_BFLY_VIX20). На биржу ордера не идут.";
+  const snapshotShown = rewriteMoexQuad360OilVisibleName(snapshotLogic);
+  assert.match(snapshotShown, /«Кватро \+ нефть»/);
+  assert.doesNotMatch(snapshotShown, /Кватро-360 \+ Нефть/);
+  assert.match(snapshotShown, /как у Кватро-360/);
+  assert.equal(
+    rewriteMoexQuad360OilVisibleName("«Кватро-360 Ставка и Крипта»"),
+    "«Кватро-360 Ставка и Крипта»",
+  );
   assert.equal(moexMulti360Description(QUAD_BOOK).includes("Кватро + нефть"), false);
   assert.match(moexMulti360Description(noNote), /старт 1\s?000\s?000 ₽/);
   assert.doesNotMatch(moexMulti360Description(noNote), /\bseed\b|NaN/i);

@@ -3,6 +3,8 @@
  * это стартовый / начальный капитал счёта. Поле JSON `seed` не трогаем.
  */
 
+import { MOEX_QUAD_360_OIL_TITLE } from "./strategyMeta.js";
+
 export function formatMoneyRu(n, currency) {
   if (n == null || Number.isNaN(n)) return "—";
   try {
@@ -49,6 +51,20 @@ export function rewriteAccountCurrencyCopy(text, account) {
   return raw.replace(/\$\s?(?=\d)/g, "").replace(/\bUSD\b/g, "USDT");
 }
 
+const OIL_FEED_NAME_LEGACY = [
+  "Кватро-360 + Нефть (BFLY+VIX20)",
+  "Кватро-360 + Нефть",
+];
+
+/** Старое имя нефти из ленты → «Кватро + нефть». Опубликованный JSON не меняем. «как у Кватро-360» не трогаем. */
+export function rewriteMoexQuad360OilVisibleName(text) {
+  let out = String(text ?? "");
+  for (const legacy of OIL_FEED_NAME_LEGACY) {
+    out = out.split(legacy).join(MOEX_QUAD_360_OIL_TITLE);
+  }
+  return out;
+}
+
 /** Технические note из снимка: seed → «начальный капитал», без сырых id; валюта — по инструменту. */
 export function displayNote(note, account) {
   if (note == null || note === "") return "";
@@ -57,7 +73,7 @@ export function displayNote(note, account) {
     .replace(/\bmir_caps\b/gi, "")
     .replace(/\s{2,}/g, " ")
     .trim();
-  return rewriteAccountCurrencyCopy(cleaned, account);
+  return rewriteMoexQuad360OilVisibleName(rewriteAccountCurrencyCopy(cleaned, account));
 }
 
 /** Паттерны позиций: короткие русские подписи, значение не врём. */
