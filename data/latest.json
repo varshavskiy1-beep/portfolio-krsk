@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-12T12:10:30Z",
+  "generated_at": "2026-12-12T12:28:45Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "945328.1184822401",
-      "updated_utc": "2026-12-12T12:10:29.204614Z",
+      "updated_utc": "2026-12-12T12:28:43.152407Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -37,7 +37,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "982936.7440242403",
-      "updated_utc": "2026-12-12T12:10:29.207643Z",
+      "updated_utc": "2026-12-12T12:28:43.155592Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -47,7 +47,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-12T12:10:29.211568Z",
+      "updated_utc": "2026-12-12T12:28:43.158364Z",
       "positions": [],
       "seed": "10000"
     },
@@ -3860,7 +3860,7 @@
       "seed": "300000",
       "equity": "290256.66",
       "cash": "954.568064770701",
-      "updated_utc": "2026-12-12T11:21:02Z",
+      "updated_utc": "2026-12-12T12:21:01Z",
       "positions": [
         {
           "symbol": "LQDT",
@@ -8693,6 +8693,10 @@
         {
           "t": "2026-12-12T13:00:00",
           "equity": "290256.66"
+        },
+        {
+          "t": "2026-12-12T14:00:00",
+          "equity": "290256.66"
         }
       ],
       "note": "Бумага. «Юань 360», старт 300000 RUB. Паи LQDT и фьючерс юаня CR. Дисконт пая 0: пай в залог целиком. Фьючерс юаня по сигналу. На биржу ордера не идут.",
@@ -11995,6 +11999,42 @@
       "collateral_coverage_x": 10.5
     },
     {
+      "bot_id": "moex_quad_360_oil_v1",
+      "account_id": "paper_moex_quad_360_oil_v1",
+      "canonical_id": "MOEX_QUAD_360_OIL_v1",
+      "display_name": "Кватро-360 + Нефть (BFLY+VIX20)",
+      "mode": "paper",
+      "currency": "RUB",
+      "seed": "1000000",
+      "equity": "1000000.00",
+      "cash": "1000000.00",
+      "updated_utc": "2026-12-12T12:21:50Z",
+      "positions": [],
+      "history": [
+        {
+          "t": "2026-12-12T12:21:50Z",
+          "equity": 1000000
+        }
+      ],
+      "equity_curve": [
+        {
+          "t": "2026-12-12T12:21:50Z",
+          "equity": "1000000.00"
+        }
+      ],
+      "note": "Бумага. «Кватро-360 + Нефть» (CR, IMOEXF, GLDRUBF, EH + BR BFLY+VIX20 под 100% залог ближних ОФЗ <= 1 г.), старт 1 000 000 RUB. На биржу ордера не идут.",
+      "seed_capital": 1000000,
+      "cash_rub": 1000000,
+      "ofz_secid": "SU26232RMFS7",
+      "ofz_qty": 0,
+      "ofz_value_rub": 0,
+      "pct_return": 0,
+      "as_of": "2026-12-12",
+      "go_used_rub": 0,
+      "go_pct": 0,
+      "collateral_coverage_x": 99
+    },
+    {
       "bot_id": "moex_crypto_wave",
       "account_id": "moex_crypto_wave",
       "canonical_id": "MOEX_CRYPTO_PERP_TS1_LO_v1",
@@ -12257,6 +12297,10 @@
     {
       "bot_id": "moex_trio_360_clean_v1",
       "logic": "РФ, бумага, старт 1 000 000 ₽. «Трио-360 · Всепогодный»: только MOEX без внешних фидов, 100% залог в ближних ОФЗ-ПД <= 1 г. (auto-cover, дисконт 7%), 3 фьючерсных рукава — CR (F2/F1 10%/8%), мини-MXI и GLDRUBF (360ч, ±0,50%, вых 0, VT Профиль B), суточный Inverse-Vol + портфельный VT 13%, потолок ГО <= 45%. На биржу ордера не идут."
+    },
+    {
+      "bot_id": "moex_quad_360_oil_v1",
+      "logic": "РФ, бумага, старт 1 000 000 ₽. «Кватро-360 + Нефть»: 100% залог в ближних ОФЗ-ПД <= 1 г., 5 рукавов — CR, IMOEXF, GLDRUBF, EH (как у Кватро-360) + BR (BR_CURVE_BFLY_VIX20, обновление 1×/день с 10:00 МСК, Yahoo/CBOE VIX), суточный Inverse-Vol + портфельный VT 15%, потолок ГО <= 45%. На биржу ордера не идут."
     },
     {
       "bot_id": "moex_crypto_wave",
