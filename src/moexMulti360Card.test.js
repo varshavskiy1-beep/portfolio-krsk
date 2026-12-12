@@ -39,6 +39,12 @@ import {
   MOEX_TRIO_360_CANON_ID,
   MOEX_TRIO_360_CURRENCY,
   MOEX_TRIO_360_TITLE,
+  MOEX_QUAD_360_OIL_ACCOUNT_ID,
+  MOEX_QUAD_360_OIL_BOT_ID,
+  MOEX_QUAD_360_OIL_CANON_ID,
+  MOEX_QUAD_360_OIL_CURRENCY,
+  MOEX_QUAD_360_OIL_SERIES_KEY,
+  MOEX_QUAD_360_OIL_TITLE,
   OFFICE_SIGNALS_COMON_CNY_BOT_ID,
   PUMP_RADAR_BOT_ID,
   RF_BONDS_RATE_CYCLE_BOT_ID,
@@ -55,6 +61,7 @@ import {
   isHistoryOnlyRubPaper,
   isMoexMulti360,
   isMoexQuad360,
+  isMoexQuad360Oil,
   isMoexTrio360,
   isOfficeSignalsComonCny,
   isRfBondsRateCycle,
@@ -592,4 +599,170 @@ test("passport Начальный капитал fills from snapshot seed only w
   const crossed = getPassport(MOEX_QUAD_360_BOT_ID, "", TRIO_BOOK);
   assert.equal(seedRow(crossed).known, false);
   assert.equal(seedRow(crossed).value, "нет данных");
+});
+
+const OIL_FLAT = {
+  bot_id: MOEX_QUAD_360_OIL_BOT_ID,
+  account_id: MOEX_QUAD_360_OIL_ACCOUNT_ID,
+  canonical_id: MOEX_QUAD_360_OIL_CANON_ID,
+  display_name: MOEX_QUAD_360_OIL_TITLE,
+  mode: "paper",
+  currency: "RUB",
+  seed: 1000000,
+  seed_capital: 1000000,
+  equity: "1000000.00",
+  cash: "1000000.00",
+  cash_rub: 1000000,
+  as_of: "2026-12-12",
+  updated_utc: "2026-12-12T12:21:50Z",
+  ofz_secid: "SU26232RMFS7",
+  ofz_qty: 0,
+  ofz_value_rub: 0,
+  go_used_rub: 0,
+  go_pct: 0,
+  collateral_coverage_x: 99,
+  positions: [],
+  equity_curve: [{ t: "2026-12-12T12:21:50Z", equity: "1000000.00" }],
+  history: [{ t: "2026-12-12T12:21:50Z", equity: 1000000 }],
+};
+
+const OIL_WITH_BR = {
+  ...OIL_FLAT,
+  equity: "1000000.00",
+  ofz_qty: 12,
+  ofz_px: "98.1",
+  go_used_rub: 15163,
+  go_pct: 1.52,
+  collateral_coverage_x: 2.09,
+  positions: [
+    { symbol: "CRZ6", side: "long", qty: "4", mark: "12.1", notional_rub: 400000 },
+    { symbol: "IMOEXF", side: "short", qty: "-2", mark: "2700", notional_rub: 540000 },
+    { symbol: "GLDRUBF", side: "long", qty: "1", mark: "8000", notional_rub: 8000 },
+    { symbol: "EHZ6", side: "short", qty: "-3", mark: "250000", notional_rub: 750000 },
+    { symbol: "BRF7", side: "short", qty: "-1", mark: "85.25", notional_rub: 700000 },
+    { symbol: "BRH7", side: "long", qty: "0", mark: "82.74", notional_rub: 1 },
+    { symbol: "BMH7", side: "long", qty: "5", mark: "80", notional_rub: 1 },
+    { symbol: "RGBITR", side: "long", qty: "10", mark: "100", notional_rub: 1 },
+    { symbol: "BTCUSDT", side: "long", qty: "1", mark: "1", notional_rub: 1 },
+  ],
+};
+
+test("oil card is a fifth sleeve on the same paper RUB pipeline and does not replace quatro or trio", () => {
+  assert.equal(MOEX_QUAD_360_OIL_SERIES_KEY, "moex_quad_360_oil_v1::paper_moex_quad_360_oil_v1");
+  assert.equal(MOEX_QUAD_360_OIL_CURRENCY, "RUB");
+  assert.equal(MOEX_QUAD_360_OIL_TITLE, "Кватро-360 + Нефть (BFLY+VIX20)");
+  assert.equal(canonicalCurrency(OIL_FLAT), "RUB");
+  assert.equal(isMoexQuad360Oil(OIL_FLAT), true);
+  assert.equal(isMoexMulti360(OIL_FLAT), true);
+  assert.equal(isMoexQuad360(OIL_FLAT), false);
+  assert.equal(isMoexTrio360(OIL_FLAT), false);
+  assert.equal(isMoexQuad360Oil({ bot_id: MOEX_QUAD_360_OIL_BOT_ID, account_id: MOEX_QUAD_360_OIL_BOT_ID }), true);
+  assert.equal(cardTitle(OIL_FLAT), MOEX_QUAD_360_OIL_TITLE);
+  assert.equal(chipLabel(MOEX_QUAD_360_OIL_BOT_ID), MOEX_QUAD_360_OIL_TITLE);
+  assert.equal(accountIdBadge(OIL_FLAT), MOEX_QUAD_360_OIL_CANON_ID);
+  assert.match(cardSubtitle(OIL_FLAT), /5 рукавов/);
+  assert.match(cardSubtitle(OIL_FLAT), /BR BFLY\+VIX20/);
+  assert.doesNotMatch(cardSubtitle(OIL_FLAT), /\bseed\b|Live|Finam|BTC/i);
+
+  const merged = mergePortalAccounts([]);
+  const oil = merged.find((a) => a.bot_id === MOEX_QUAD_360_OIL_BOT_ID);
+  const quad = merged.find((a) => a.bot_id === MOEX_QUAD_360_BOT_ID);
+  const trio = merged.find((a) => a.bot_id === MOEX_TRIO_360_BOT_ID);
+  assert.equal(oil.no_data, true);
+  assert.equal(oil.seed, undefined);
+  assert.equal(hasAccountData(oil), false);
+  assert.equal(moexMulti360EquityLine(oil), "");
+  assert.equal(moexMulti360FromStartPctLine(oil), "");
+  assert.equal(quad.account_id, MOEX_QUAD_360_ACCOUNT_ID);
+  assert.equal(trio.account_id, MOEX_TRIO_360_ACCOUNT_ID);
+  assert.equal(cardTitle(quad), MOEX_QUAD_360_TITLE);
+  assert.equal(cardTitle(trio), MOEX_TRIO_360_TITLE);
+});
+
+test("flat oil book shows live equity, hides zero qty and does not add futures notional", () => {
+  assert.equal(hasMoexMulti360AccountLine(OIL_FLAT), true);
+  assert.equal(moexMulti360BookEquity(OIL_FLAT), 1000000);
+  assert.match(moexMulti360EquityLine(OIL_FLAT), /1\s?000\s?000,00 ₽/);
+  assert.equal(moexMulti360FromStartPctLine(OIL_FLAT), "+0,00% от старта");
+  assert.doesNotMatch(moexMulti360EquityLine(OIL_FLAT), /NaN|seed/i);
+  assert.equal(moexMulti360CollateralLine(OIL_FLAT), "ГО 0,0% · фьючерсы вне позиции");
+  assert.equal(visibleMoexMulti360Positions(OIL_FLAT).length, 0);
+  const points = moexMulti360HistoryPoints(OIL_FLAT);
+  assert.equal(points.length, 1);
+  assert.equal(points[0].equity, 1000000);
+  assert.equal(moexMulti360OpenedLine(OIL_FLAT, points), "Счёт только открыт, история копится.");
+  assert.equal(moexMulti360ChartMoneyLabel(), "₽");
+
+  const emptyEquity = { ...OIL_FLAT, equity: "", equity_curve: [], history: [] };
+  assert.equal(hasMoexMulti360AccountLine(emptyEquity), false);
+  assert.equal(moexMulti360EquityLine(emptyEquity), "");
+  assert.equal(moexMulti360BookEquity(emptyEquity), null);
+});
+
+test("oil positions show OFZ when qty > 0 and the BR sleeve, shorts included", () => {
+  const visible = visibleMoexMulti360Positions(OIL_WITH_BR);
+  assert.deepEqual(
+    visible.map((p) => `${p.symbol}:${p.side}:${p.qty}`),
+    ["SU26232RMFS7:long:12", "CRZ6:long:4", "IMOEXF:short:2", "GLDRUBF:long:1", "EHZ6:short:3", "BRF7:short:1"],
+  );
+  assert.equal(moexMulti360PositionSide(visible.find((p) => p.symbol === "BRF7")), "short");
+  assert.equal(moexMulti360BookEquity(OIL_WITH_BR), 1000000);
+  assert.notEqual(moexMulti360BookEquity(OIL_WITH_BR), 1000000 + 400000 + 540000 + 700000);
+  assert.match(moexMulti360CollateralLine(OIL_WITH_BR), /ОФЗ SU26232RMFS7/);
+  assert.match(moexMulti360CollateralLine(OIL_WITH_BR), /ГО 1,52% \(лимит 45%\)/);
+  assert.match(moexMulti360CollateralLine(OIL_WITH_BR), /покрытие 2,09×/);
+  assert.doesNotMatch(visible.map((p) => p.symbol).join(" "), /BMH7|RGBITR|BTC/);
+});
+
+test("oil route, passport and history key stay separate from quatro and trio", () => {
+  const route = parsePortalHash("#/s/moex_quad_360_oil_v1");
+  assert.equal(route.name, "strategy");
+  assert.equal(route.botId, MOEX_QUAD_360_OIL_BOT_ID);
+  assert.equal(isBlockedStrategyRoute(route), false);
+  assert.equal(isHiddenPortalId(MOEX_QUAD_360_OIL_BOT_ID), false);
+
+  const noCurve = { ...OIL_FLAT, equity_curve: [], history: [] };
+  const stored = {
+    series: {
+      "moex_quad_360_oil_v1::paper_moex_quad_360_oil_v1": {
+        points: [
+          { t: "2026-12-12T09:26:00Z", equity: 1000000 },
+          { t: "2026-12-12T10:26:00Z", equity: 1000100 },
+        ],
+      },
+    },
+  };
+  const fromStore = moexMulti360HistoryPoints(noCurve, stored);
+  assert.equal(fromStore.length, 2);
+  assert.equal(fromStore[1].equity, 1000100);
+  assert.equal(moexMulti360OpenedLine(OIL_FLAT, fromStore), "");
+
+  const p = getPassport(MOEX_QUAD_360_OIL_BOT_ID);
+  assert.equal(hasAuthoredPassport(MOEX_QUAD_360_OIL_BOT_ID), true);
+  assert.deepEqual(validatePassport(p), []);
+  const text = passportUiStrings(MOEX_QUAD_360_OIL_BOT_ID).join("\n");
+  assert.match(text, /BR_CURVE_BFLY_VIX20/);
+  assert.match(text, /10:00 МСК/);
+  assert.match(text, /15%/);
+  assert.match(text, /≤ 45%/);
+  assert.match(text, /\+74,30%/);
+  assert.match(text, /−7,62%/);
+  assert.match(text, /Sharpe 3,85/);
+  assert.match(text, /2,09×/);
+  assert.match(text, /\+70,33%/);
+  assert.match(text, /−7,76%/);
+  assert.match(text, /9b8d593/);
+  assert.match(text, /5 рукав/);
+  assert.doesNotMatch(text, /\bseed\b/i);
+  assert.doesNotMatch(text, /\+71,89%|\+46,01%/);
+  assert.doesNotMatch(text, /RGBITR как рукав|live trading|BTC как рукав/i);
+  assert.equal(p.testing.status, "needs_data");
+  assert.equal(p.testing.backtest, null);
+
+  const noNote = { ...OIL_FLAT, note: "" };
+  assert.match(moexMulti360FallbackNote(noNote), /Кватро-360 \+ Нефть \(BFLY\+VIX20\)/);
+  assert.match(moexMulti360Description(noNote), /старт 1\s?000\s?000 ₽/);
+  assert.doesNotMatch(moexMulti360Description(noNote), /\bseed\b|NaN/i);
+  assert.doesNotMatch(moexMulti360Description(QUAD_BOOK), /Нефть/);
+  assert.doesNotMatch(moexMulti360Description(TRIO_BOOK), /Нефть|BFLY/);
 });
