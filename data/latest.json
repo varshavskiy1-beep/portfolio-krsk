@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-14T16:05:46Z",
+  "generated_at": "2026-12-14T16:18:51Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "940149.03798094",
-      "updated_utc": "2026-12-14T16:05:42.228247Z",
+      "updated_utc": "2026-12-14T16:18:48.154726Z",
       "positions": [
         {
           "position_id": "p_1ecd165ca289",
@@ -46,7 +46,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "985319.7740790402",
-      "updated_utc": "2026-12-14T16:05:42.231070Z",
+      "updated_utc": "2026-12-14T16:18:48.159163Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -56,7 +56,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-14T16:05:42.233787Z",
+      "updated_utc": "2026-12-14T16:18:48.163676Z",
       "positions": [],
       "seed": "10000"
     },
@@ -67,7 +67,7 @@
       "seed": "10000",
       "equity": "9408.063811100767",
       "cash": "1.1368683772161603e-13",
-      "updated_utc": "2026-12-14T16:00:01Z",
+      "updated_utc": "2026-12-14T16:10:01Z",
       "positions": [
         {
           "symbol": "AAPL",
@@ -12660,13 +12660,13 @@
       "bot_id": "moex_quad_360_oil_v1",
       "account_id": "paper_moex_quad_360_oil_v1",
       "canonical_id": "MOEX_QUAD_360_OIL_v1",
-      "display_name": "Кватро-360 + Нефть (BFLY+VIX20)",
+      "display_name": "Кватро-360 + Нефть + Золото BFLY",
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1000635.68",
+      "equity": "1001232.47",
       "cash": "2059.43",
-      "updated_utc": "2026-12-14T15:44:08Z",
+      "updated_utc": "2026-12-14T16:09:44Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -12675,10 +12675,10 @@
           "side": "long",
           "qty": "1047",
           "signed_qty": 1047,
-          "value_rub": 998576.25,
+          "value_rub": 999173.04,
           "status": "ok",
-          "avg_px": "953.75",
-          "mark": "953.75"
+          "avg_px": "954.32",
+          "mark": "954.32"
         },
         {
           "symbol": "CRZ6",
@@ -12800,8 +12800,8 @@
           "equity": 1000604.27
         },
         {
-          "t": "2026-12-14T15:44:08Z",
-          "equity": 1000635.68
+          "t": "2026-12-14T16:09:44Z",
+          "equity": 1001232.47
         }
       ],
       "equity_curve": [
@@ -12858,20 +12858,20 @@
           "equity": "1000604.27"
         },
         {
-          "t": "2026-12-14T15:44:08Z",
-          "equity": "1000635.68"
+          "t": "2026-12-14T16:09:44Z",
+          "equity": "1001232.47"
         }
       ],
-      "note": "Бумага. «Кватро-360 + Нефть» (CR, IMOEXF, GLDRUBF, EH + BR BFLY+VIX20 под 100% залог ближних ОФЗ <= 1 г.), старт 1 000 000 RUB. На биржу ордера не идут.",
+      "note": "Бумага. «Кватро-360 + Нефть + Золото BFLY» (CR, IMOEXF, GLDRUBF, EH + BR BFLY+VIX20 + GOLDM BFLY под 100% залог ближних ОФЗ <= 1 г.), старт 1 000 000 RUB. На биржу ордера не идут.",
       "seed_capital": 1000000,
       "cash_rub": 2059.43,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1047,
-      "ofz_value_rub": 998576.25,
-      "pct_return": 0.0636,
+      "ofz_value_rub": 999173.04,
+      "pct_return": 0.1232,
       "as_of": "2026-12-14",
       "go_used_rub": 193127.1,
-      "go_pct": 19.3,
+      "go_pct": 19.29,
       "collateral_coverage_x": 4.82
     },
     {
@@ -13148,7 +13148,7 @@
     },
     {
       "bot_id": "moex_quad_360_oil_v1",
-      "logic": "РФ, бумага, старт 1 000 000 ₽. «Кватро-360 + Нефть»: 100% залог в ближних ОФЗ-ПД <= 1 г., 5 рукавов — CR, IMOEXF, GLDRUBF, EH (как у Кватро-360) + BR (BR_CURVE_BFLY_VIX20, обновление 1×/день с 10:00 МСК, Yahoo/CBOE VIX), суточный Inverse-Vol + портфельный VT 15%, потолок ГО <= 45%. На биржу ордера не идут."
+      "logic": "РФ, бумага, старт 1 000 000 ₽. «Кватро-360 + Нефть + Золото BFLY»: 100% залог в ближних ОФЗ-ПД <= 1 г., 6 рукавов — CR, IMOEXF, GLDRUBF, EH (как у Кватро-360) + BR (BR_CURVE_BFLY_VIX20, обновление 1×/день с 10:00 МСК, Yahoo/CBOE VIX) + GOLDM (CURVE_BUTTERFLY_F1F2F3 по кривой GD* F1-2F2+F3, 0 параметров, с 10:00 МСК), суточный Inverse-Vol + портфельный VT 15%, потолок ГО <= 45%. На биржу ордера не идут."
     },
     {
       "bot_id": "moex_crypto_wave",
