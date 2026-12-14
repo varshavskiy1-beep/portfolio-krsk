@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-14T15:06:17Z",
+  "generated_at": "2026-12-14T15:21:28Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "941195.26988472",
-      "updated_utc": "2026-12-14T15:06:15.013416Z",
+      "updated_utc": "2026-12-14T15:21:24.148038Z",
       "positions": [
         {
           "position_id": "p_c1d96c3770e5",
@@ -45,18 +45,9 @@
       "account_id": "paper_forts",
       "venue": "FORTS",
       "currency": "RUB",
-      "equity": "982833.5030564802",
-      "updated_utc": "2026-12-14T15:06:15.018355Z",
-      "positions": [
-        {
-          "position_id": "p_ceb3fabe6972",
-          "symbol": "GZZ6",
-          "side": "long",
-          "qty": "26.0",
-          "avg_px": "9428.77",
-          "stop_px": "9401.93625"
-        }
-      ],
+      "equity": "985319.7740790402",
+      "updated_utc": "2026-12-14T15:21:24.156371Z",
+      "positions": [],
       "seed": "1000000"
     },
     {
@@ -65,7 +56,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-14T15:06:15.022125Z",
+      "updated_utc": "2026-12-14T15:21:24.159813Z",
       "positions": [],
       "seed": "10000"
     },
@@ -76,7 +67,7 @@
       "seed": "10000",
       "equity": "9408.063811100767",
       "cash": "1.1368683772161603e-13",
-      "updated_utc": "2026-12-14T15:00:01Z",
+      "updated_utc": "2026-12-14T15:20:01Z",
       "positions": [
         {
           "symbol": "AAPL",
@@ -4092,9 +4083,9 @@
       "account_id": "cny_mom_h360",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "286370.24",
-      "cash": "1.944744570808325",
-      "updated_utc": "2026-12-14T14:21:02Z",
+      "equity": "287008.24",
+      "cash": "639.9447445707638",
+      "updated_utc": "2026-12-14T15:21:02Z",
       "positions": [
         {
           "symbol": "LQDT",
@@ -9136,6 +9127,10 @@
         {
           "t": "2026-12-14T16:00:00",
           "equity": "286370.24"
+        },
+        {
+          "t": "2026-12-14T17:00:00",
+          "equity": "287008.24"
         }
       ],
       "note": "Бумага. «Юань 360», старт 300000 RUB. Паи LQDT и фьючерс юаня CR. Дисконт пая 0: пай в залог целиком. Фьючерс юаня по сигналу. На биржу ордера не идут.",
@@ -9144,7 +9139,7 @@
       "generation": "cny-journal-capital-v1",
       "start": "2026-10-23T08:00:00",
       "as_of": "2026-12-14",
-      "pct_return": -4.543253333333341
+      "pct_return": -4.330586666666669
     },
     {
       "bot_id": "rf_bonds_rate_cycle",
@@ -12913,9 +12908,9 @@
       "canonical_id": "FORTS_TS1_ADAPTIVE_RADAR_15",
       "currency": "RUB",
       "seed": "3000000",
-      "equity": "3028650.89",
-      "cash": "300637.75",
-      "updated_utc": "2026-12-14T11:20:08Z",
+      "equity": "3032236.27",
+      "cash": "310955.13",
+      "updated_utc": "2026-12-14T15:20:10Z",
       "positions": [
         {
           "symbol": "LQDT",
@@ -12941,7 +12936,7 @@
         {
           "symbol": "VKZ6",
           "side": "long",
-          "qty": "90",
+          "qty": "45",
           "avg_px": "2196",
           "mark": "2186"
         }
@@ -12977,7 +12972,7 @@
         },
         {
           "t": "2026-12-14",
-          "equity": 3028650.89
+          "equity": 3032236.27
         }
       ],
       "note": "Бумага. «Радар FORTS-15» (15 фьючерсов MOEX FORTS по ежемесячному физическому радару, 4h Long+Short TS1, 3 транша + TP 5/10/20%, масштаб 1,5×, залог в LQDT), старт 3 000 000 RUB. На биржу ордера не идут.",
