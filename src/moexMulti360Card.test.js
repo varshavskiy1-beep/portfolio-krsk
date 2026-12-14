@@ -641,6 +641,8 @@ const OIL_WITH_BR = {
     { symbol: "GLDRUBF", side: "long", qty: "1", mark: "8000", notional_rub: 8000 },
     { symbol: "EHZ6", side: "short", qty: "-3", mark: "250000", notional_rub: 750000 },
     { symbol: "BRF7", side: "short", qty: "-1", mark: "85.25", notional_rub: 700000 },
+    { symbol: "GNZ6", side: "short", qty: "-7", mark: "8200", notional_rub: 180000 },
+    { symbol: "GDZ6", side: "long", qty: "3", mark: "8000", notional_rub: 1 },
     { symbol: "BRH7", side: "long", qty: "0", mark: "82.74", notional_rub: 1 },
     { symbol: "BMH7", side: "long", qty: "5", mark: "80", notional_rub: 1 },
     { symbol: "RGBITR", side: "long", qty: "10", mark: "100", notional_rub: 1 },
@@ -651,8 +653,7 @@ const OIL_WITH_BR = {
 test("oil card is a fifth sleeve on the same paper RUB pipeline and does not replace quatro or trio", () => {
   assert.equal(MOEX_QUAD_360_OIL_SERIES_KEY, "moex_quad_360_oil_v1::paper_moex_quad_360_oil_v1");
   assert.equal(MOEX_QUAD_360_OIL_CURRENCY, "RUB");
-  assert.equal(MOEX_QUAD_360_OIL_TITLE, "Кватро + нефть");
-  assert.doesNotMatch(MOEX_QUAD_360_OIL_TITLE, /Кватро-360|BFLY\+VIX20/);
+  assert.equal(MOEX_QUAD_360_OIL_TITLE, "Кватро-360 + Нефть + Золото BFLY");
   assert.equal(canonicalCurrency(OIL_FLAT), "RUB");
   assert.equal(isMoexQuad360Oil(OIL_FLAT), true);
   assert.equal(isMoexMulti360(OIL_FLAT), true);
@@ -662,7 +663,8 @@ test("oil card is a fifth sleeve on the same paper RUB pipeline and does not rep
   assert.equal(cardTitle(OIL_FLAT), MOEX_QUAD_360_OIL_TITLE);
   assert.equal(chipLabel(MOEX_QUAD_360_OIL_BOT_ID), MOEX_QUAD_360_OIL_TITLE);
   assert.equal(accountIdBadge(OIL_FLAT), MOEX_QUAD_360_OIL_CANON_ID);
-  assert.match(cardSubtitle(OIL_FLAT), /5 рукавов/);
+  assert.match(cardSubtitle(OIL_FLAT), /6 рукавов/);
+  assert.match(cardSubtitle(OIL_FLAT), /GOLDM BFLY/);
   assert.match(cardSubtitle(OIL_FLAT), /BR BFLY\+VIX20/);
   assert.doesNotMatch(cardSubtitle(OIL_FLAT), /\bseed\b|Live|Finam|BTC/i);
 
@@ -705,7 +707,7 @@ test("oil positions show OFZ when qty > 0 and the BR sleeve, shorts included", (
   const visible = visibleMoexMulti360Positions(OIL_WITH_BR);
   assert.deepEqual(
     visible.map((p) => `${p.symbol}:${p.side}:${p.qty}`),
-    ["SU26232RMFS7:long:12", "CRZ6:long:4", "IMOEXF:short:2", "GLDRUBF:long:1", "EHZ6:short:3", "BRF7:short:1"],
+    ["SU26232RMFS7:long:12", "CRZ6:long:4", "IMOEXF:short:2", "GLDRUBF:long:1", "EHZ6:short:3", "BRF7:short:1", "GNZ6:short:7"],
   );
   assert.equal(moexMulti360PositionSide(visible.find((p) => p.symbol === "BRF7")), "short");
   assert.equal(moexMulti360BookEquity(OIL_WITH_BR), 1000000);
@@ -713,7 +715,7 @@ test("oil positions show OFZ when qty > 0 and the BR sleeve, shorts included", (
   assert.match(moexMulti360CollateralLine(OIL_WITH_BR), /ОФЗ SU26232RMFS7/);
   assert.match(moexMulti360CollateralLine(OIL_WITH_BR), /ГО 1,52% \(лимит 45%\)/);
   assert.match(moexMulti360CollateralLine(OIL_WITH_BR), /покрытие 2,09×/);
-  assert.doesNotMatch(visible.map((p) => p.symbol).join(" "), /BMH7|RGBITR|BTC/);
+  assert.doesNotMatch(visible.map((p) => p.symbol).join(" "), /BMH7|RGBITR|BTC|GDZ6/);
 });
 
 test("oil route, passport and history key stay separate from quatro and trio", () => {
@@ -747,14 +749,17 @@ test("oil route, passport and history key stay separate from quatro and trio", (
   assert.match(text, /10:00 МСК/);
   assert.match(text, /15%/);
   assert.match(text, /≤ 45%/);
-  assert.match(text, /\+74,30%/);
-  assert.match(text, /−7,62%/);
-  assert.match(text, /Sharpe 3,85/);
-  assert.match(text, /2,09×/);
-  assert.match(text, /\+70,33%/);
-  assert.match(text, /−7,76%/);
-  assert.match(text, /9b8d593/);
-  assert.match(text, /5 рукав/);
+  assert.match(text, /\+84,38%/);
+  assert.match(text, /−7,17%/);
+  assert.match(text, /Sharpe 4,24/);
+  assert.match(text, /2,07×/);
+  assert.match(text, /\+83,79%/);
+  assert.match(text, /\+73,38%/);
+  assert.match(text, /\+76,11%/);
+  assert.match(text, /\+60,59%/);
+  assert.match(text, /378d908/);
+  assert.match(text, /6 рукав/);
+  assert.match(text, /GOLD_BFLY1/);
   assert.doesNotMatch(text, /\bseed\b/i);
   assert.doesNotMatch(text, /\+71,89%|\+46,01%/);
   assert.doesNotMatch(text, /RGBITR как рукав|live trading|BTC как рукав/i);
@@ -762,30 +767,37 @@ test("oil route, passport and history key stay separate from quatro and trio", (
   assert.equal(p.testing.backtest, null);
 
   const noNote = { ...OIL_FLAT, note: "" };
-  assert.match(moexMulti360FallbackNote(noNote), /«Кватро \+ нефть»/);
-  assert.doesNotMatch(moexMulti360FallbackNote(noNote), /Кватро-360 \+ Нефть|\(BFLY\+VIX20\)/);
+  assert.match(moexMulti360FallbackNote(noNote), /«Кватро-360 \+ Нефть \+ Золото BFLY»/);
   const feedNote =
     "Бумага. «Кватро-360 + Нефть» (CR, IMOEXF, GLDRUBF, EH + BR BFLY+VIX20 под 100% залог ближних ОФЗ <= 1 г.), старт 1 000 000 RUB. На биржу ордера не идут.";
   const withFeedNote = { ...noNote, note: feedNote };
   const shown = moexMulti360Description(withFeedNote);
-  assert.match(shown, /«Кватро \+ нефть»/);
-  assert.doesNotMatch(shown, /Кватро-360 \+ Нефть/);
+  assert.match(shown, /«Кватро-360 \+ Нефть \+ Золото BFLY»/);
+  assert.doesNotMatch(shown, /«Кватро-360 \+ Нефть»(?! \+ Золото)/);
   assert.equal(withFeedNote.note, feedNote);
   assert.equal(
     rewriteMoexQuad360OilVisibleName("Кватро-360 + Нефть (BFLY+VIX20)"),
-    "Кватро + нефть",
+    "Кватро-360 + Нефть + Золото BFLY",
+  );
+  assert.equal(
+    rewriteMoexQuad360OilVisibleName("Кватро + нефть"),
+    "Кватро-360 + Нефть + Золото BFLY",
+  );
+  assert.equal(
+    rewriteMoexQuad360OilVisibleName("Кватро-360 + Нефть + Золото BFLY"),
+    "Кватро-360 + Нефть + Золото BFLY",
   );
   const snapshotLogic =
     "РФ, бумага, старт 1 000 000 ₽. «Кватро-360 + Нефть»: 100% залог в ближних ОФЗ-ПД <= 1 г., 5 рукавов — CR, IMOEXF, GLDRUBF, EH (как у Кватро-360) + BR (BR_CURVE_BFLY_VIX20). На биржу ордера не идут.";
   const snapshotShown = rewriteMoexQuad360OilVisibleName(snapshotLogic);
-  assert.match(snapshotShown, /«Кватро \+ нефть»/);
-  assert.doesNotMatch(snapshotShown, /Кватро-360 \+ Нефть/);
+  assert.match(snapshotShown, /«Кватро-360 \+ Нефть \+ Золото BFLY»/);
+  assert.doesNotMatch(snapshotShown, /«Кватро-360 \+ Нефть»:/);
   assert.match(snapshotShown, /как у Кватро-360/);
   assert.equal(
     rewriteMoexQuad360OilVisibleName("«Кватро-360 Ставка и Крипта»"),
     "«Кватро-360 Ставка и Крипта»",
   );
-  assert.equal(moexMulti360Description(QUAD_BOOK).includes("Кватро + нефть"), false);
+  assert.equal(moexMulti360Description(QUAD_BOOK).includes("Золото BFLY"), false);
   assert.match(moexMulti360Description(noNote), /старт 1\s?000\s?000 ₽/);
   assert.doesNotMatch(moexMulti360Description(noNote), /\bseed\b|NaN/i);
   assert.doesNotMatch(moexMulti360Description(QUAD_BOOK), /Нефть/);

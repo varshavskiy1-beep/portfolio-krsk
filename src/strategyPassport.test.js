@@ -523,18 +523,22 @@ test("known facts stay tied to snapshot or pack, not invented numbers", () => {
   assert.doesNotMatch(liveTrio.parameters.find((r) => r.name === "Начальный капитал").value, /\bseed\b/i);
 
   const oil = getPassport("moex_quad_360_oil_v1");
-  assert.equal(oil.title, "Кватро + нефть");
+  assert.equal(oil.title, "Кватро-360 + Нефть + Золото BFLY");
   assert.equal(oil.accounts[0].currency, "RUB");
   assert.equal(oil.parameters.find((r) => r.name === "Начальный капитал").known, false);
   assert.equal(oil.parameters.find((r) => r.name === "Начальный капитал").value, NO_DATA);
   assert.match(oil.parameters.find((r) => r.name === "Канон (документация)").value, /MOEX_QUAD_360_OIL_v1/);
   assert.match(oil.essence.paragraphs.join("\n"), /BR_CURVE_BFLY_VIX20/);
   assert.match(oil.essence.paragraphs.join("\n"), /10:00 МСК/);
-  assert.match(oil.parameters.find((r) => r.name.startsWith("Проверенный replay")).value, /\+74,30%/);
-  assert.match(oil.parameters.find((r) => r.name.startsWith("Проверенный replay")).value, /−7,62%/);
-  assert.match(oil.parameters.find((r) => r.name.startsWith("Проверенный replay")).value, /3,85/);
-  assert.match(oil.parameters.find((r) => r.name.startsWith("Replay после НДФЛ")).value, /\+70,33%/);
-  assert.match(oil.parameters.find((r) => r.name.startsWith("Replay после НДФЛ")).value, /−7,76%/);
+  assert.match(oil.parameters.find((r) => r.name.startsWith("Проверенный replay")).value, /\+84,38%/);
+  assert.match(oil.parameters.find((r) => r.name.startsWith("Проверенный replay")).value, /−7,17%/);
+  assert.match(oil.parameters.find((r) => r.name.startsWith("Проверенный replay")).value, /4,24/);
+  assert.match(oil.parameters.find((r) => r.name.startsWith("Проверенный replay")).meaning, /\+83,79%/);
+  assert.match(oil.parameters.find((r) => r.name.startsWith("Replay после НДФЛ")).value, /\+73,38%/);
+  assert.match(oil.parameters.find((r) => r.name.startsWith("Replay после НДФЛ")).meaning, /\+76,11%/);
+  assert.match(oil.parameters.find((r) => r.name.startsWith("Replay после НДФЛ")).meaning, /\+60,59%/);
+  assert.match(oil.parameters.find((r) => r.name === "Инструменты (6 рукавов)").value, /GOLD_BFLY1/);
+  assert.match(oil.parameters.find((r) => r.name === "Канон (документация)").meaning, /378d908/);
   assert.doesNotMatch(oil.essence.paragraphs.join("\n"), /\bseed\b/i);
   assert.doesNotMatch(oil.essence.paragraphs.join("\n"), /\+71,89%|\+46,01%/);
   for (const s of passportUiStrings("moex_quad_360_oil_v1")) {

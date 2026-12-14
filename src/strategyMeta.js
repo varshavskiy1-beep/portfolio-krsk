@@ -131,11 +131,11 @@ export const MOEX_TRIO_360_LOGIC =
 export const MOEX_QUAD_360_OIL_BOT_ID = "moex_quad_360_oil_v1";
 export const MOEX_QUAD_360_OIL_ACCOUNT_ID = "paper_moex_quad_360_oil_v1";
 export const MOEX_QUAD_360_OIL_SERIES_KEY = `${MOEX_QUAD_360_OIL_BOT_ID}::${MOEX_QUAD_360_OIL_ACCOUNT_ID}`;
-export const MOEX_QUAD_360_OIL_TITLE = "Кватро + нефть";
+export const MOEX_QUAD_360_OIL_TITLE = "Кватро-360 + Нефть + Золото BFLY";
 export const MOEX_QUAD_360_OIL_CANON_ID = "MOEX_QUAD_360_OIL_v1";
 export const MOEX_QUAD_360_OIL_CURRENCY = "RUB";
 export const MOEX_QUAD_360_OIL_LOGIC =
-  "MOEX FORTS ЕДП, 5 рукавов (CR, IMOEXF, GLDRUBF, EH + BR BFLY+VIX20) под 100% залог ближних ОФЗ ≤ 1 г., старт 1 000 000 ₽. На биржу ордера не идут.";
+  "MOEX FORTS ЕДП, 6 рукавов (CR, IMOEXF, GLDRUBF, EH, BR BFLY+VIX20, GOLDM BFLY) под 100% залог ближних ОФЗ ≤ 1 г., старт 1 000 000 ₽. На биржу ордера не идут.";
 
 /**
  * Семейство бумажных счетов «Маяк». Четыре отдельные карточки.
@@ -757,7 +757,7 @@ export function isMoexTrio360(accountOrId) {
   );
 }
 
-/** Кватро + нефть: bot_id или account_id (нативный paper_… и упрощённый exporter). */
+/** Кватро-360 + Нефть + Золото BFLY: bot_id или account_id (нативный paper_… и упрощённый exporter). */
 export function isMoexQuad360Oil(accountOrId) {
   const bot = typeof accountOrId === "string" ? "" : accountOrId?.bot_id;
   const acc = typeof accountOrId === "string" ? accountOrId : accountOrId?.account_id;

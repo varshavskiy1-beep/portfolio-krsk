@@ -51,18 +51,21 @@ export function rewriteAccountCurrencyCopy(text, account) {
   return raw.replace(/\$\s?(?=\d)/g, "").replace(/\bUSD\b/g, "USDT");
 }
 
+const OIL_TITLE_PLACEHOLDER = "\u0000OIL_TITLE\u0000";
 const OIL_FEED_NAME_LEGACY = [
   "Кватро-360 + Нефть (BFLY+VIX20)",
+  "Кватро + нефть",
   "Кватро-360 + Нефть",
 ];
 
-/** Старое имя нефти из ленты → «Кватро + нефть». Опубликованный JSON не меняем. «как у Кватро-360» не трогаем. */
+/** Старые имена нефти из ленты → текущий заголовок. Уже верное имя и «как у Кватро-360» не трогаем. JSON не меняем. */
 export function rewriteMoexQuad360OilVisibleName(text) {
   let out = String(text ?? "");
+  out = out.split(MOEX_QUAD_360_OIL_TITLE).join(OIL_TITLE_PLACEHOLDER);
   for (const legacy of OIL_FEED_NAME_LEGACY) {
-    out = out.split(legacy).join(MOEX_QUAD_360_OIL_TITLE);
+    out = out.split(legacy).join(OIL_TITLE_PLACEHOLDER);
   }
-  return out;
+  return out.split(OIL_TITLE_PLACEHOLDER).join(MOEX_QUAD_360_OIL_TITLE);
 }
 
 /** Технические note из снимка: seed → «начальный капитал», без сырых id; валюта — по инструменту. */
