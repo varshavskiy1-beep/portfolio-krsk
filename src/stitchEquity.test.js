@@ -63,11 +63,15 @@ const SERIES_KEYS = [
   "mayak_imoex_mom10_lev2::mayak_imoex_mom10_lev2",
   "moex_quad_360_carry_v1::paper_moex_quad_360_carry_v1",
   "moex_trio_360_clean_v1::paper_moex_trio_360_clean_v1",
+  "moex_quad_360_oil_v1::paper_moex_quad_360_oil_v1",
 ];
 const MOEX_MULTI_360_KEYS = [
   "moex_quad_360_carry_v1::paper_moex_quad_360_carry_v1",
   "moex_trio_360_clean_v1::paper_moex_trio_360_clean_v1",
 ];
+const OIL_KEY = "moex_quad_360_oil_v1::paper_moex_quad_360_oil_v1";
+/** Live oil paper starts 2026-12-12; bundled history.json has no oil points. */
+const OIL_PAPER_START = [{ t: "2026-12-12", equity: 1000000 }];
 /** Bundled history.json is the Oct 24 fallback; live paper of these books starts 2026-11-27. */
 const MOEX_MULTI_360_PAPER_START = [{ t: "2026-11-27", equity: 1000000 }];
 /** Archived backtest curve still present in stitchEquity.js; portal card retired. */
@@ -414,7 +418,9 @@ test("all remaining tester series stitch with history.json within GAP_DAYS", () 
   for (const a of accounts) {
     const key = seriesKey(a);
     let paper = stitchPaperPoints(a, null, history);
-    if (!paper.length && MOEX_MULTI_360_KEYS.includes(key)) {
+    if (!paper.length && key === OIL_KEY) {
+      paper = OIL_PAPER_START;
+    } else if (!paper.length && MOEX_MULTI_360_KEYS.includes(key)) {
       paper = MOEX_MULTI_360_PAPER_START;
     }
     const st = stitchEquity(backtestPointsFor(backtests, a), paper);
@@ -524,6 +530,35 @@ test("moex quad/trio official CSVs: sha256, window, stitch on 2026-11-27", () =>
     assert.equal(cardLineHasTesterJargon(costsHonestyLine(row, acc)), false, spec.key);
     assert.equal(kindHonestyLine(row.kind), IN_SAMPLE_ONLY, spec.key);
   }
+});
+
+test("moex oil v1.1 integer-lot CSV stitches as a prefix before live paper", () => {
+  const file = "moex_quad_360_oil_v1__paper_moex_quad_360_oil_v1.csv";
+  const acc = { bot_id: "moex_quad_360_oil_v1", account_id: "paper_moex_quad_360_oil_v1" };
+  const csvSha = createHash("sha256")
+    .update(readFileSync(join(root, "docs/backtests", file)))
+    .digest("hex");
+  const row = backtestRowFor(backtests, acc);
+  assert.equal(row.file_sha256, csvSha);
+  assert.equal(row.kind, "backtest_in_sample_replay");
+  assert.equal(row.currency, "RUB");
+  assert.equal(row.initial_equity, 1000000);
+  const pts = backtestPointsFor(backtests, acc);
+  assert.equal(pts.length, 756);
+  assert.equal(pts[0].t, "2023-12-18");
+  assert.equal(pts[0].equity, 997416.97);
+  assert.equal(pts.at(-1).t, "2026-12-11");
+  assert.equal(pts.at(-1).equity, 6146780.46);
+  const st = stitchEquity(pts, OIL_PAPER_START);
+  assert.equal(st.ok, true);
+  assert.equal(st.joinDay, "2026-12-11");
+  assert.equal(st.paperStart, "2026-12-12");
+  const src = backtestSourceDisplay(row, acc);
+  assert.equal(src, SOURCE_RU_BY_KEY[OIL_KEY]);
+  assert.match(src, /378d908/);
+  assert.equal(cardLineHasTesterJargon(src), false, src);
+  assert.equal(cardLineHasTesterJargon(costsHonestyLine(row, acc)), false);
+  assert.doesNotMatch(src, /\bseed\b/i);
 });
 
 test("stitchPaperPoints: equity_curve wins over stale history.json", () => {

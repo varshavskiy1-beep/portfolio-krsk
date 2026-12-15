@@ -1,6 +1,6 @@
 /**
  * Карточки «Кватро-360 Ставка и Крипта», «Трио-360 · Всепогодный»
- * и «Кватро + нефть»: бумажные рублёвые счета ЕДП.
+ * и «Кватро-360 + Нефть + Золото BFLY»: бумажные рублёвые счета ЕДП.
  * Эквити = ofz_value_rub + cash_rub; номинал фьючерсов к капиталу не прибавляем.
  */
 
@@ -29,6 +29,7 @@ export const MOEX_MULTI_360_GO_CAP_PCT = 45;
 const CR_FUTURES = /^CR[FGHJKMNQUVXZ]\d{1,2}$/;
 const EH_FUTURES = /^EH[FGHJKMNQUVXZ]\d{1,2}$/;
 const BR_FUTURES = /^BR[FGHJKMNQUVXZ]\d{1,2}$/;
+const GN_FUTURES = /^GN[FGHJKMNQUVXZ]\d{1,2}$/;
 const MM_FUTURES = /^MM[FGHJKMNQUVXZ]\d{1,2}$/;
 const OFZ_SECID = /^SU\d+/;
 const HIDDEN_SYMBOLS = /^(MIX|RGBITR|BTC|BTCUSDT)/;
@@ -63,6 +64,7 @@ export function isMoexMulti360FuturesSymbol(symbol) {
   if (s === "GLDRUBF") return true;
   if (s === "EH" || EH_FUTURES.test(s)) return true;
   if (s === "BR" || BR_FUTURES.test(s)) return true;
+  if (s === "GN" || s === "GOLD" || s === "GOLDM" || GN_FUTURES.test(s)) return true;
   if (s === "MM" || s === "MXI" || MM_FUTURES.test(s)) return true;
   return false;
 }

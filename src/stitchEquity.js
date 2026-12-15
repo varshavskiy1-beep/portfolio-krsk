@@ -285,6 +285,8 @@ export const SOURCE_RU_BY_KEY = {
     "Источник ряда: исторический replay замороженного канона (9e3ddff), не форвард и не живая бумага.",
   "moex_trio_360_clean_v1::paper_moex_trio_360_clean_v1":
     "Источник ряда: исторический replay замороженного канона (9e3ddff), не форвард и не живая бумага.",
+  "moex_quad_360_oil_v1::paper_moex_quad_360_oil_v1":
+    "Источник ряда: исторический replay целых лотов v1.1 (378d908), не форвард и не живая бумага.",
   ...Object.fromEntries(MAYAK_KEYS.map((key) => [key, MAYAK_SOURCE_LINE])),
 };
 
@@ -309,6 +311,8 @@ export const COSTS_RU_BY_KEY = {
     "Фьючерсы CR / IMOEXF / GLDRUBF — 2,31 б.п. на сторону, EH — 2,00 б.п. на сторону, ребаланс ОФЗ — 5 б.п. на сторону, порог докупки ОФЗ 1,5%, овердрафт 1 дн. 23% годовых.",
   "moex_trio_360_clean_v1::paper_moex_trio_360_clean_v1":
     "Фьючерсы 2,31 б.п. на сторону, ребаланс ОФЗ 8 б.п. на сторону, порог докупки ОФЗ 2,0%.",
+  "moex_quad_360_oil_v1::paper_moex_quad_360_oil_v1":
+    "Фьючерсы CR / IMOEXF / GLDRUBF / BR — 2,31 б.п. на сторону, EH — 2,00 б.п. на сторону, ребаланс ОФЗ — 5 б.п. на сторону, порог докупки ОФЗ 1,5%.",
 };
 
 const CARD_JARGON_RE =
