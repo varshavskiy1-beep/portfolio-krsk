@@ -218,7 +218,7 @@ export function moexMulti360FallbackNote(account) {
   const startCapital = parseFeedNumber(acc?.seed);
   const start = startCapital != null ? formatMoneyRu(startCapital, "RUB") : "1 000 000";
   if (isMoexCurvesCarrySat(acc)) {
-    return `Бумага. «${MOEX_CURVES_CARRY_TITLE}», старт ${start} ₽. ${MOEX_CURVES_CARRY_LOGIC}`;
+    return `Бумага. ${MOEX_CURVES_CARRY_TITLE}, старт ${start} ₽. ${MOEX_CURVES_CARRY_LOGIC}`;
   }
   if (isMoexQuad360Oil(acc)) {
     return `Бумага. «${MOEX_QUAD_360_OIL_TITLE}», старт ${start} ₽. ${MOEX_QUAD_360_OIL_LOGIC}`;

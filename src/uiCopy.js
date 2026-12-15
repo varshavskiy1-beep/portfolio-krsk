@@ -3,7 +3,7 @@
  * это стартовый / начальный капитал счёта. Поле JSON `seed` не трогаем.
  */
 
-import { MOEX_QUAD_360_OIL_TITLE } from "./strategyMeta.js";
+import { MOEX_CURVES_CARRY_TITLE, MOEX_QUAD_360_OIL_TITLE } from "./strategyMeta.js";
 
 export function formatMoneyRu(n, currency) {
   if (n == null || Number.isNaN(n)) return "—";
@@ -68,6 +68,24 @@ export function rewriteMoexQuad360OilVisibleName(text) {
   return out.split(OIL_TITLE_PLACEHOLDER).join(MOEX_QUAD_360_OIL_TITLE);
 }
 
+const CURVES_TITLE_PLACEHOLDER = "\u0000CURVES_TITLE\u0000";
+const CURVES_FEED_NAME_LEGACY = [
+  "«MOEX Кривые и Кэрри» (SAT-A)",
+  "MOEX Кривые и Кэрри (SAT-A)",
+  "«MOEX Кривые и Кэрри»",
+  "MOEX Кривые и Кэрри",
+];
+
+/** Старое имя спутника из ленты → «Спутник «MOEX Кривые и Кэрри»». JSON не меняем. */
+export function rewriteCurvesCarryVisibleName(text) {
+  let out = String(text ?? "");
+  out = out.split(MOEX_CURVES_CARRY_TITLE).join(CURVES_TITLE_PLACEHOLDER);
+  for (const legacy of CURVES_FEED_NAME_LEGACY) {
+    out = out.split(legacy).join(CURVES_TITLE_PLACEHOLDER);
+  }
+  return out.split(CURVES_TITLE_PLACEHOLDER).join(MOEX_CURVES_CARRY_TITLE);
+}
+
 /** Технические note из снимка: seed → «начальный капитал», без сырых id; валюта — по инструменту. */
 export function displayNote(note, account) {
   if (note == null || note === "") return "";
@@ -76,7 +94,9 @@ export function displayNote(note, account) {
     .replace(/\bmir_caps\b/gi, "")
     .replace(/\s{2,}/g, " ")
     .trim();
-  return rewriteMoexQuad360OilVisibleName(rewriteAccountCurrencyCopy(cleaned, account));
+  return rewriteCurvesCarryVisibleName(
+    rewriteMoexQuad360OilVisibleName(rewriteAccountCurrencyCopy(cleaned, account)),
+  );
 }
 
 /** Паттерны позиций: короткие русские подписи, значение не врём. */

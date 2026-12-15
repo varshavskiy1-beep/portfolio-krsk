@@ -56,6 +56,7 @@ import {
   isEthOkxMoex,
   isHiddenPortalId,
   isHistoryOnlyRubPaper,
+  isMoexCurvesCarrySat,
   isMoexMulti360,
   isOfficeSignalsComonCny,
   isKnownPortalBot,
@@ -335,7 +336,9 @@ export default function StrategyPage({
       </button>
       <header>
         <h1>{pageTitle}</h1>
-        {pageTitle !== botId ? <p className="strategy-title">{botId}</p> : null}
+        {pageTitle !== botId && !isMoexCurvesCarrySat(botId) ? (
+          <p className="strategy-title">{botId}</p>
+        ) : null}
         {pageTitle === botId && passport.title !== botId ? (
           <p className="strategy-title">{passport.title}</p>
         ) : null}

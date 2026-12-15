@@ -829,8 +829,9 @@ test("SAT-A card shows stock legs and NGM/GN, hides curve-only contracts", () =>
       { symbol: "RGBITR", side: "long", qty: "10", mark: "100", notional_rub: 1 },
     ],
   };
-  assert.equal(cardTitle(row), "MOEX Кривые и Кэрри");
-  assert.match(cardSubtitle(row), /SAT-A/);
+  assert.equal(cardTitle(row), "Спутник «MOEX Кривые и Кэрри»");
+  assert.doesNotMatch(cardSubtitle(row), /SAT-A|paper_moex_curves_carry_sat_v1|moex_curves_carry_sat_v1/);
+  assert.match(cardSubtitle(row), /4 рукава/);
   assert.equal(moexMulti360BookEquity(row), 1000000);
   const visible = visibleMoexMulti360Positions(row);
   assert.deepEqual(
@@ -847,5 +848,13 @@ test("SAT-A card shows stock legs and NGM/GN, hides curve-only contracts", () =>
   assert.match(text, /4c6648b/);
   assert.match(text, /RF_CS_DIV/);
   assert.doesNotMatch(text, /\bseed\b/i);
+  assert.match(text, /Спутник «MOEX Кривые и Кэрри»/);
+  assert.doesNotMatch(text, /SAT-A|paper_moex_curves_carry_sat_v1/);
   assert.equal(parsePortalHash("#/s/moex_curves_carry_sat_v1").botId, "moex_curves_carry_sat_v1");
+  const feedNote =
+    "РФ, бумага, старт 1 000 000 RUB. «MOEX Кривые и Кэрри» (SAT-A): NGM, GOLDM, RF_CS_DIV, UCNY. На биржу ордера не идут.";
+  const shown = moexMulti360Description({ ...row, note: feedNote });
+  assert.match(shown, /Спутник «MOEX Кривые и Кэрри»/);
+  assert.doesNotMatch(shown, /SAT-A|paper_moex_curves_carry_sat_v1/);
+  assert.equal(row.note, undefined);
 });

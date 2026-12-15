@@ -141,11 +141,11 @@ export const MOEX_QUAD_360_OIL_LOGIC =
 export const MOEX_CURVES_CARRY_BOT_ID = "moex_curves_carry_sat_v1";
 export const MOEX_CURVES_CARRY_ACCOUNT_ID = "paper_moex_curves_carry_sat_v1";
 export const MOEX_CURVES_CARRY_SERIES_KEY = `${MOEX_CURVES_CARRY_BOT_ID}::${MOEX_CURVES_CARRY_ACCOUNT_ID}`;
-export const MOEX_CURVES_CARRY_TITLE = "MOEX Кривые и Кэрри";
+export const MOEX_CURVES_CARRY_TITLE = "Спутник «MOEX Кривые и Кэрри»";
 export const MOEX_CURVES_CARRY_CANON_ID = "MOEX_CURVES_CARRY_SAT_v1";
 export const MOEX_CURVES_CARRY_CURRENCY = "RUB";
 export const MOEX_CURVES_CARRY_LOGIC =
-  "MOEX FORTS ЕДП, SAT-A: 4 рукава (NGM carry, GOLDM BFLY, RF_CS_DIV 3L/3S, UCNY carry×DXY60) под 100% залог ближних ОФЗ ≤ 1 г., старт 1 000 000 ₽. На биржу ордера не идут.";
+  "MOEX FORTS ЕДП, 4 рукава (NGM carry, GOLDM BFLY, RF_CS_DIV 3L/3S, UCNY carry×DXY60) под 100% залог ближних ОФЗ ≤ 1 г., старт 1 000 000 ₽. На биржу ордера не идут.";
 
 /**
  * Семейство бумажных счетов «Маяк». Четыре отдельные карточки.
