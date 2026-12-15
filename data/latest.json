@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-15T15:00:37Z",
+  "generated_at": "2026-12-15T15:19:43Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "940113.4568786799",
-      "updated_utc": "2026-12-15T15:00:35.943330Z",
+      "updated_utc": "2026-12-15T15:19:40.769800Z",
       "positions": [
         {
           "position_id": "p_8d7f83bc67cf",
@@ -36,6 +36,14 @@
           "qty": "43.0",
           "avg_px": "5387.305",
           "stop_px": "5403.224375"
+        },
+        {
+          "position_id": "p_596c33122150",
+          "symbol": "GMKN",
+          "side": "long",
+          "qty": "2248.0",
+          "avg_px": "104.55225",
+          "stop_px": "104.248725"
         }
       ],
       "seed": "1000000"
@@ -46,7 +54,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "984757.6355116001",
-      "updated_utc": "2026-12-15T15:00:35.946678Z",
+      "updated_utc": "2026-12-15T15:19:40.773940Z",
       "positions": [
         {
           "position_id": "p_21fcb517a956",
@@ -73,7 +81,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-15T15:00:35.949888Z",
+      "updated_utc": "2026-12-15T15:19:40.777236Z",
       "positions": [],
       "seed": "10000"
     },
@@ -84,7 +92,7 @@
       "seed": "10000",
       "equity": "9289.090005009744",
       "cash": "1.1368683772161603e-13",
-      "updated_utc": "2026-12-15T15:00:02Z",
+      "updated_utc": "2026-12-15T15:10:01Z",
       "positions": [
         {
           "symbol": "AAPL",
@@ -792,20 +800,20 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "365638.131170918",
-      "cash": "1.7171709180351513",
-      "updated_utc": "2026-12-15T14:02:05Z",
+      "equity": "366603.25533847",
+      "cash": "0.057338470030799726",
+      "updated_utc": "2026-12-15T15:02:09Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
-          "qty": "118",
-          "avg_px": "1438.6"
+          "qty": "119",
+          "avg_px": "1428.8"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "169433",
+          "qty": "169881",
           "avg_px": "2.158"
         }
       ],
@@ -4189,6 +4197,10 @@
         {
           "t": "2026-12-15T16:00:00",
           "equity": "365638.13"
+        },
+        {
+          "t": "2026-12-15T17:00:00",
+          "equity": "366603.26"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан, паёв LQDT ноль. На биржу ордера не идут.",
@@ -4197,7 +4209,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-15",
-      "pct_return": 21.87937705697267
+      "pct_return": 22.20108511282333
     },
     {
       "bot_id": "cny_mom_h360",
@@ -13820,9 +13832,9 @@
       "canonical_id": "US_MMA_CASH_PLUS_ETF_V2",
       "currency": "USD",
       "seed": "15000",
-      "equity": "15001.27",
+      "equity": "14996.13",
       "cash": "90.62",
-      "updated_utc": "2026-12-14T15:05:19Z",
+      "updated_utc": "2026-12-15T15:05:08Z",
       "positions": [
         {
           "symbol": "BOXX@BATS",
@@ -13831,7 +13843,7 @@
           "avg_px": "119.33",
           "avg_price": "119.33",
           "entry_price": "119.33",
-          "mark": "119.43"
+          "mark": "119.445"
         },
         {
           "symbol": "JAAA@ARCX",
@@ -13840,7 +13852,7 @@
           "avg_px": "50.5227",
           "avg_price": "50.5227",
           "entry_price": "50.5227",
-          "mark": "50.5901"
+          "mark": "50.595"
         },
         {
           "symbol": "UUP@ARCX",
@@ -13849,7 +13861,7 @@
           "avg_px": "29.935",
           "avg_price": "29.935",
           "entry_price": "29.935",
-          "mark": "30.2886"
+          "mark": "30.3"
         },
         {
           "symbol": "DBMF@ARCX",
@@ -13858,7 +13870,7 @@
           "avg_px": "31.755",
           "avg_price": "31.755",
           "entry_price": "31.755",
-          "mark": "31.6528"
+          "mark": "31.505"
         }
       ],
       "equity_curve": [
@@ -13885,10 +13897,14 @@
         {
           "t": "2026-12-14T21:00:00Z",
           "equity": 15001.27
+        },
+        {
+          "t": "2026-12-15T21:00:00Z",
+          "equity": 14996.13
         }
       ],
       "note": "Бумага. «Долларовый Щит ETF», US ETF ЕДП ММА, старт 15000 USD. На биржу ордера не идут.",
-      "as_of": "2026-12-14",
+      "as_of": "2026-12-15",
       "gate_state": "OFF"
     }
   ],
