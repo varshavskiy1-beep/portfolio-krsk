@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-15T05:12:40Z",
+  "generated_at": "2026-12-15T05:30:47Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "940256.38568527",
-      "updated_utc": "2026-12-15T05:12:39.984533Z",
+      "updated_utc": "2026-12-15T05:30:43.150196Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -37,7 +37,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "984962.2986834401",
-      "updated_utc": "2026-12-15T05:12:39.987082Z",
+      "updated_utc": "2026-12-15T05:30:43.153821Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -47,7 +47,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-15T05:12:39.989573Z",
+      "updated_utc": "2026-12-15T05:30:43.157310Z",
       "positions": [],
       "seed": "10000"
     },
@@ -4142,15 +4142,15 @@
       "account_id": "cny_mom_h360",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "287159.17",
-      "cash": "697.9447445707317",
-      "updated_utc": "2026-12-15T04:21:01Z",
+      "equity": "287636.44",
+      "cash": "1161.9447445707838",
+      "updated_utc": "2026-12-15T05:21:01Z",
       "positions": [
         {
           "symbol": "LQDT",
           "side": "long",
           "qty": "132750",
-          "avg_px": "2.1579"
+          "avg_px": "2.158"
         },
         {
           "symbol": "CRZ6",
@@ -9242,6 +9242,10 @@
         {
           "t": "2026-12-15T06:00:00",
           "equity": "287159.17"
+        },
+        {
+          "t": "2026-12-15T07:00:00",
+          "equity": "287636.44"
         }
       ],
       "note": "Бумага. «Юань 360», старт 300000 RUB. Паи LQDT и фьючерс юаня CR. Дисконт пая 0: пай в залог целиком. Фьючерс юаня по сигналу. На биржу ордера не идут.",
@@ -9250,7 +9254,7 @@
       "generation": "cny-journal-capital-v1",
       "start": "2026-10-23T08:00:00",
       "as_of": "2026-12-15",
-      "pct_return": -4.280276666666671
+      "pct_return": -4.121186666666665
     },
     {
       "bot_id": "rf_bonds_rate_cycle",
