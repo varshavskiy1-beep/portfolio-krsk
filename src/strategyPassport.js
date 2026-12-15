@@ -29,6 +29,11 @@ import {
   MOEX_QUAD_360_OIL_CANON_ID,
   MOEX_QUAD_360_OIL_LOGIC,
   MOEX_QUAD_360_OIL_TITLE,
+  MOEX_CURVES_CARRY_ACCOUNT_ID,
+  MOEX_CURVES_CARRY_BOT_ID,
+  MOEX_CURVES_CARRY_CANON_ID,
+  MOEX_CURVES_CARRY_LOGIC,
+  MOEX_CURVES_CARRY_TITLE,
   MOEX_TRIO_360_ACCOUNT_ID,
   MOEX_TRIO_360_BOT_ID,
   MOEX_TRIO_360_CANON_ID,
@@ -43,6 +48,7 @@ import {
   US_MMA_CASH_PLUS_V2_LOGIC,
   US_MMA_CASH_PLUS_V2_TITLE,
   isHiddenPortalId,
+  isMoexCurvesCarrySat,
   isMoexQuad360,
   isMoexQuad360Oil,
   isMoexTrio360,
@@ -1448,6 +1454,99 @@ const PASSPORTS = {
     }),
   },
 
+  moex_curves_carry_sat_v1: {
+    botId: MOEX_CURVES_CARRY_BOT_ID,
+    title: MOEX_CURVES_CARRY_TITLE,
+    accounts: [{ botId: MOEX_CURVES_CARRY_BOT_ID, accountId: MOEX_CURVES_CARRY_ACCOUNT_ID, currency: "RUB" }],
+    essence: {
+      paragraphs: [
+        "Бумажный рублёвый счёт единой денежной позиции (ЕДП) Мосбиржи со стартовым капиталом 1 000 000 ₽ (ENABLE_EXCHANGE_ORDERS=0): Спутник «MOEX Кривые и Кэрри». Все 100% средств размещаются в ближних ОФЗ-ПД со сроком до погашения не более 1 года (TQOB, эталон RUGBITR1Y, стартовый выпуск SU26232RMFS7). Длинные ОФЗ RGBITR запрещены.",
+        "Четыре рукава. NGM: кэрри по кривой природного газа NG, исполнение на мини-контракте NGM. GOLDM: бабочка GOLD_BFLY по квартальной кривой GD*, исполнение на GN*. RF_CS_DIV: дивидендный кэрри-спред, три лонга и три шорта из 16 акций. UCNY: кэрри, умноженный на сигнал DXY за 60 дней (Yahoo, запасной источник Frankfurter).",
+        "Раз в сутки портфельный риск-слой выравнивает вклад рукавов через обратную волатильность (Inverse-Vol) и таргетирует годовую волатильность 15%. Суммарное ГО не выше 45% капитала.",
+        "Это бумажный рублёвый счёт кабинета. Стартовый капитал и NAV берём только из снимка. Пока идентификатора нет или поле equity пустое, кабинет показывает «нет данных». Главный график — живая кривая из equity_curve / history снимка. Номинал фьючерсов к эквити повторно не прибавляем. Ноги акций и фьючерсы с нулевым количеством скрыты; шорт штатен. Live, Finam и BTC не используются. На биржу ордера не идут.",
+      ],
+    },
+    decisionSteps: [
+      "В будни с 09:00 до 23:00 МСК, на минутах :28 (повтор :46), прочитать кривые NG и GD*, котировки NGM и GN*, корзину 16 акций RF_CS_DIV, сигнал DXY60 и снимок ближних ОФЗ-ПД. В выходные новые сделки не открываются.",
+      "На первом баре нового торгового дня пересчитать веса Inverse-Vol и портфельный множитель к целевой годовой волатильности 15%.",
+      "Выставить бумажные целевые позиции: NGM, GN*, три лонга и три шорта акций, UCNY. Потолок суммарного ГО ≤ 45% капитала.",
+      "В часы торгов облигаций держать 100% залог в ближних ОФЗ-ПД ≤ 1 года.",
+      "На биржу ордера не отправляются. Live, Finam и Автоследование не используются.",
+    ],
+    parameters: [
+      param("Режим", "бумага", "Ордера на живую биржу не отправляются. ENABLE_EXCHANGE_ORDERS=0, live заблокирован на уровне кода. Live и live-кластер не используются."),
+      param("Рынок", "ЕДП Мосбиржи: ближние ОФЗ-ПД, фьючерсы и акции", MOEX_CURVES_CARRY_LOGIC),
+      param(
+        "Канон (документация)",
+        MOEX_CURVES_CARRY_CANON_ID,
+        "Идентификатор канона на карточке мелким бейджем (frozen_moex_curves_carry_sat_v1.json), код 4c6648b. Ссылок на аудит на карточке нет.",
+      ),
+      param(
+        "Инструменты (4 рукава)",
+        "NGM carry, GN* (GOLDM BFLY), RF_CS_DIV 3L/3S, UCNY×DXY60",
+        "NGM: кривая NG, исполнение NGM. GOLDM: кривая GD*, исполнение GN*. RF_CS_DIV: 3 лонга и 3 шорта из 16 акций. UCNY: carry × DXY60, Yahoo и запасной Frankfurter. Длинные ОФЗ RGBITR, Finam и BTC запрещены.",
+      ),
+      param(
+        "Залоговое ядро",
+        "100% ближние ОФЗ-ПД ≤ 1 года",
+        "TQOB, эталон RUGBITR1Y, стартовый выпуск SU26232RMFS7. Длинные ОФЗ RGBITR запрещены.",
+      ),
+      param(
+        "Целевая волатильность и лимит ГО",
+        "15% годовых, суммарное ГО ≤ 45% капитала",
+        "Inverse-Vol и портфельный VT 15%.",
+      ),
+      param(
+        "Расписание тиков",
+        "будни 09..23, основной :28 и страховочный :46 (Europe/Moscow)",
+        "Начальный капитал бумажной книги 1 000 000 ₽, валюта RUB.",
+      ),
+      param(
+        "Проверенный replay @ 4c6648b (не живая доходность)",
+        "2023-03-01 .. 2026-12-11: CAGR +36,04%, MaxDD −10,01%, Sharpe 2,27",
+        "100% ОФЗ, брутто, непрерывный ряд, строгий Comon, код 4c6648b. Нарушений ГО 0. Sharpe в отчёте 2,269. Целые лоты на 1 000 000 ₽: CAGR +35,61%, MaxDD −9,90%, Sharpe 2,29 (в отчёте 2,286), нарушений ГО 0. Ex-2026: CAGR +38,80%, MaxDD −10,01%, Sharpe 2,40. Эталон research OFZ 100%: CAGR +36,35%, MaxDD −9,87%, Sharpe 2,263, мин. покрытие 2,07×. Корреляция к счёту Кватро+Нефть ≈ −0,006. Это исторический replay движка, не форвардная бумага кабинета и не live.",
+      ),
+      param(
+        "Заявки на биржу",
+        "не используются",
+        "Кнопки Live нет. Ордера на живую биржу не уходят.",
+      ),
+      gap(
+        "Начальный капитал",
+        "Приходит в снимке. Ожидается 1 000 000 ₽. Пока id нет или equity пустой — на карточке «нет данных», сумму не подставляем.",
+      ),
+      param("Валюта счёта", "RUB", "Каноническая валюта кабинета для этого счёта, не USD и не USDT. Суммы в ₽."),
+      param(
+        "Эквити",
+        "NAV бумажной книги",
+        "Линия карточки из equity_curve / history снимка. Исторический дневной ряд целых лотов — префикс склейки до шва с бумагой, не подмена живого NAV. Номинал фьючерсов к equity не прибавляется.",
+      ),
+      param(
+        "Источник данных кабинета",
+        "снимок кабинета, схема equity_ro.v1",
+        "Цифры — из снимка кабинета. Пока объекта нет или equity пустой — «нет данных».",
+      ),
+    ],
+    risk: {
+      paragraphs: [
+        "Бумажный счёт, не торговая рекомендация. Четыре рукава и залог ближних ОФЗ не гарантируют доходность.",
+        "Цифры replay @ 4c6648b — исторический прогон замороженного кода, не live и не кривая кабинета. Пока объекта нет или equity пустой — «нет данных». До первого тика в сессии количество может быть нулевым.",
+        "Корреляция исторического ряда к счёту Кватро+Нефть около нуля (−0,006). Это не обещание, что счета и дальше будут независимы.",
+      ],
+      items: [
+        "Режим: только бумага, без live-кластера.",
+        "Пока id нет в снимке или equity пустой: «нет данных», не ноль.",
+        "Длинные ОФЗ RGBITR, Finam и BTC запрещены.",
+        "Номинал фьючерсов к эквити не прибавляется.",
+        "Шорт фьючерсов и ног акций штатен; нулевое количество в таблице не показываем.",
+        "Исторический replay отдельно от форвардной бумаги кабинета.",
+      ],
+    },
+    testing: paperTesting({
+      extra: ["журнал сделок форвардного бумажного счёта кабинета после появления объекта в снимке"],
+    }),
+  },
+
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((spec) => [spec.bot_id, mayakPassport(spec)])),
 };
 
@@ -1501,7 +1600,8 @@ function applyMoexMulti360AccountToPassport(passport, account) {
   const matches =
     (passport.botId === MOEX_QUAD_360_BOT_ID && isMoexQuad360(account)) ||
     (passport.botId === MOEX_TRIO_360_BOT_ID && isMoexTrio360(account)) ||
-    (passport.botId === MOEX_QUAD_360_OIL_BOT_ID && isMoexQuad360Oil(account));
+    (passport.botId === MOEX_QUAD_360_OIL_BOT_ID && isMoexQuad360Oil(account)) ||
+    (passport.botId === MOEX_CURVES_CARRY_BOT_ID && isMoexCurvesCarrySat(account));
   if (!matches) return passport;
   const acc = withMoexMulti360Aliases(account);
   const copy = {
@@ -1567,7 +1667,8 @@ export function getPassport(botId, fallbackLogic = "", account = null) {
     if (
       botId === MOEX_QUAD_360_BOT_ID ||
       botId === MOEX_TRIO_360_BOT_ID ||
-      botId === MOEX_QUAD_360_OIL_BOT_ID
+      botId === MOEX_QUAD_360_OIL_BOT_ID ||
+      botId === MOEX_CURVES_CARRY_BOT_ID
     ) {
       return applyMoexMulti360AccountToPassport(base, account);
     }

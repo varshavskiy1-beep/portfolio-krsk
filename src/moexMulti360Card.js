@@ -9,10 +9,13 @@ import { hasTimeOfDay, timedHistoryPoints } from "./ethOkxCard.js";
 import { formatPctRu, parseFeedNumber, RATE_CYCLE_OPENED_LINE } from "./rateCycleCard.js";
 import {
   isEmptyEquityField,
+  isMoexCurvesCarrySat,
   isMoexMulti360,
   isMoexQuad360,
   isMoexQuad360Oil,
   isMoexTrio360,
+  MOEX_CURVES_CARRY_LOGIC,
+  MOEX_CURVES_CARRY_TITLE,
   MOEX_QUAD_360_LOGIC,
   MOEX_QUAD_360_OIL_LOGIC,
   MOEX_QUAD_360_OIL_TITLE,
@@ -30,6 +33,10 @@ const CR_FUTURES = /^CR[FGHJKMNQUVXZ]\d{1,2}$/;
 const EH_FUTURES = /^EH[FGHJKMNQUVXZ]\d{1,2}$/;
 const BR_FUTURES = /^BR[FGHJKMNQUVXZ]\d{1,2}$/;
 const GN_FUTURES = /^GN[FGHJKMNQUVXZ]\d{1,2}$/;
+const NGM_FUTURES = /^NGM[FGHJKMNQUVXZ]\d{1,2}$/;
+const UC_FUTURES = /^UC[FGHJKMNQUVXZ]\d{1,2}$/;
+const CURVE_ONLY_FUTURES = /^(NG|GD|BM|GL)[FGHJKMNQUVXZ]\d{1,2}$/;
+const STOCK_TICKER = /^[A-Z]{3,6}$/;
 const MM_FUTURES = /^MM[FGHJKMNQUVXZ]\d{1,2}$/;
 const OFZ_SECID = /^SU\d+/;
 const HIDDEN_SYMBOLS = /^(MIX|RGBITR|BTC|BTCUSDT)/;
@@ -148,7 +155,18 @@ function ofzFromAccount(account) {
   };
 }
 
-/** ОФЗ (если ofz_qty > 0) и активные фьючерсы; qty === 0 скрыты; шорт штатный. */
+function isCurvesCarryVisibleSymbol(position, account) {
+  const s = normalizeMoexMulti360Symbol(position);
+  if (!s || isMoexMulti360HiddenSymbol(s) || s === "DXY") return false;
+  if (isMoexMulti360OfzSymbol(position, account)) return true;
+  if (s === "NGM" || NGM_FUTURES.test(s)) return true;
+  if (s === "GN" || s === "GOLD" || s === "GOLDM" || GN_FUTURES.test(s)) return true;
+  if (s === "UCNY" || s === "UC" || UC_FUTURES.test(s)) return true;
+  if (CURVE_ONLY_FUTURES.test(s)) return false;
+  return STOCK_TICKER.test(s);
+}
+
+/** ОФЗ (если ofz_qty > 0) и активные фьючерсы; у SAT-A ещё ноги акций. qty === 0 скрыты; шорт штатный. */
 export function visibleMoexMulti360Positions(account) {
   const acc = aliased(account);
   const raw = Array.isArray(acc?.positions) ? acc.positions : [];
@@ -157,9 +175,10 @@ export function visibleMoexMulti360Positions(account) {
   for (const p of raw) {
     if (!hasNonZeroQty(p)) continue;
     if (isMoexMulti360HiddenSymbol(p)) continue;
-    if (isMoexMulti360OfzSymbol(p, acc) || isMoexMulti360FuturesSymbol(p)) {
-      rows.push(displayPosition(p, acc));
-    }
+    const shown = isMoexCurvesCarrySat(acc)
+      ? isCurvesCarryVisibleSymbol(p, acc)
+      : isMoexMulti360OfzSymbol(p, acc) || isMoexMulti360FuturesSymbol(p);
+    if (shown) rows.push(displayPosition(p, acc));
   }
   if (!ofzAlreadyListed(rows, acc)) {
     const ofz = ofzFromAccount(acc);
@@ -198,6 +217,9 @@ export function moexMulti360FallbackNote(account) {
   const acc = aliased(account);
   const startCapital = parseFeedNumber(acc?.seed);
   const start = startCapital != null ? formatMoneyRu(startCapital, "RUB") : "1 000 000";
+  if (isMoexCurvesCarrySat(acc)) {
+    return `Бумага. ${MOEX_CURVES_CARRY_TITLE}, старт ${start} ₽. ${MOEX_CURVES_CARRY_LOGIC}`;
+  }
   if (isMoexQuad360Oil(acc)) {
     return `Бумага. «${MOEX_QUAD_360_OIL_TITLE}», старт ${start} ₽. ${MOEX_QUAD_360_OIL_LOGIC}`;
   }
@@ -257,6 +279,10 @@ export function moexMulti360StoredPoints(account, history) {
   if (isMoexQuad360Oil(acc)) {
     keys.push("moex_quad_360_oil_v1::paper_moex_quad_360_oil_v1");
     keys.push("moex_quad_360_oil_v1::moex_quad_360_oil_v1");
+  }
+  if (isMoexCurvesCarrySat(acc)) {
+    keys.push("moex_curves_carry_sat_v1::paper_moex_curves_carry_sat_v1");
+    keys.push("moex_curves_carry_sat_v1::moex_curves_carry_sat_v1");
   }
   for (const key of keys) {
     const pts = history?.series?.[key]?.points;

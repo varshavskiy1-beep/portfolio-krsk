@@ -34,6 +34,7 @@ import { formatMoneyRu, patternLabel, positionHasField, sideLabel } from "./uiCo
  * ETH по сигналу OKX: qty ≠ 0; цена — текущая отметка, не вход; LQDT не выдумываем.
  * Сигналы Офиса: акции TQBR, MM*, CR*, FMMM/LQDT с qty ≠ 0; IMOEXF скрыт; номинал фьючерса не суммируется.
  * Кватро/Трио/Кватро+Нефть: залог ОФЗ + фьючерсы CR/IMOEXF/GLDRUBF/EH/BR/GN/MM с qty ≠ 0; шорт штатен.
+ * SAT-A: ОФЗ, NGM/GN/UCNY и ноги акций RF_CS_DIV с qty ≠ 0; шорт штатен.
  */
 export default function PositionsTable({ positions, compact = false, botId, account }) {
   const acc = account || { bot_id: botId };

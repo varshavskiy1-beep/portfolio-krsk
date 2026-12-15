@@ -803,3 +803,58 @@ test("oil route, passport and history key stay separate from quatro and trio", (
   assert.doesNotMatch(moexMulti360Description(QUAD_BOOK), /Нефть/);
   assert.doesNotMatch(moexMulti360Description(TRIO_BOOK), /Нефть|BFLY/);
 });
+
+test("SAT-A card shows stock legs and NGM/GN, hides curve-only contracts", () => {
+  const row = {
+    bot_id: "moex_curves_carry_sat_v1",
+    account_id: "paper_moex_curves_carry_sat_v1",
+    currency: "RUB",
+    equity: "1000000.00",
+    seed: "1000000",
+    ofz_secid: "SU26232RMFS7",
+    ofz_qty: 1040,
+    ofz_px: "954",
+    go_used_rub: 120000,
+    go_pct: 12,
+    collateral_coverage_x: 2.07,
+    positions: [
+      { symbol: "NGMH6", side: "long", qty: "2", mark: "3.1", notional_rub: 400000 },
+      { symbol: "NGH6", side: "long", qty: "1", mark: "3.1", notional_rub: 1 },
+      { symbol: "GNZ6", side: "short", qty: "-3", mark: "3600", notional_rub: 200000 },
+      { symbol: "GDZ6", side: "long", qty: "4", mark: "8000", notional_rub: 1 },
+      { symbol: "SBER", side: "long", qty: "100", mark: "280", notional_rub: 28000 },
+      { symbol: "GAZP", side: "short", qty: "-50", mark: "130", notional_rub: 6500 },
+      { symbol: "LKOH", side: "long", qty: "0", mark: "7000", notional_rub: 1 },
+      { symbol: "UCNY", side: "long", qty: "8", mark: "11.2", notional_rub: 90000 },
+      { symbol: "RGBITR", side: "long", qty: "10", mark: "100", notional_rub: 1 },
+    ],
+  };
+  assert.equal(cardTitle(row), "Спутник «MOEX Кривые и Кэрри»");
+  assert.doesNotMatch(cardSubtitle(row), /SAT-A|paper_moex_curves_carry_sat_v1|moex_curves_carry_sat_v1/);
+  assert.match(cardSubtitle(row), /4 рукава/);
+  assert.equal(moexMulti360BookEquity(row), 1000000);
+  const visible = visibleMoexMulti360Positions(row);
+  assert.deepEqual(
+    visible.map((p) => `${p.symbol}:${p.side}:${p.qty}`),
+    ["SU26232RMFS7:long:1040", "NGMH6:long:2", "GNZ6:short:3", "SBER:long:100", "GAZP:short:50", "UCNY:long:8"],
+  );
+  assert.equal(moexMulti360PositionSide(visible.find((p) => p.symbol === "GAZP")), "short");
+  const p = getPassport("moex_curves_carry_sat_v1");
+  assert.deepEqual(validatePassport(p), []);
+  const text = passportUiStrings("moex_curves_carry_sat_v1").join("\n");
+  assert.match(text, /\+36,04%/);
+  assert.match(text, /−10,01%/);
+  assert.match(text, /\+35,61%/);
+  assert.match(text, /4c6648b/);
+  assert.match(text, /RF_CS_DIV/);
+  assert.doesNotMatch(text, /\bseed\b/i);
+  assert.match(text, /Спутник «MOEX Кривые и Кэрри»/);
+  assert.doesNotMatch(text, /SAT-A|paper_moex_curves_carry_sat_v1/);
+  assert.equal(parsePortalHash("#/s/moex_curves_carry_sat_v1").botId, "moex_curves_carry_sat_v1");
+  const feedNote =
+    "РФ, бумага, старт 1 000 000 RUB. «MOEX Кривые и Кэрри» (SAT-A): NGM, GOLDM, RF_CS_DIV, UCNY. На биржу ордера не идут.";
+  const shown = moexMulti360Description({ ...row, note: feedNote });
+  assert.match(shown, /Спутник «MOEX Кривые и Кэрри»/);
+  assert.doesNotMatch(shown, /SAT-A|paper_moex_curves_carry_sat_v1/);
+  assert.equal(row.note, undefined);
+});

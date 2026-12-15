@@ -82,3 +82,13 @@ CODE_GO с 2023-10-02 по всем четырём счетам, раньше �
 | moex_quad_360_oil_v1::paper_moex_quad_360_oil_v1 | RUB 1 000 000 | 2023-12-18…2026-12-11 (756) | 1 д | WORK@378d908 integer-lot replay v1.1 | IS (`backtest_in_sample_replay`) | CR / IMOEXF / GLDRUBF / BR 2,31 б.п., EH 2,00 б.п., ОФЗ 5 б.п., порог 1,5% | 89362242cc7caf26486cd2ed04caa99a0b168767a7a7c8ac21a6f42e66e52317 |
 
 Официальные метрики replay (не итог CSV как CAGR): 100% ОФЗ брутто CAGR +84,38%, MaxDD −7,17%, Sharpe 4,24, нарушений ГО 0, MinCov 2,07×. Целые лоты CAGR +83,79%, MaxDD −7,25%, Sharpe 4,22, MinCov 2,10×. Последняя точка ряда 6 146 780,46 ₽.
+
+## MOEX Кривые и Кэрри (SAT-A, 2026-12-15)
+
+Дневной integer-lot replay нового счёта `moex_curves_carry_sat_v1`. `WORK@4c6648bcc02ffddd6f0828f6c1aa61087e768dcc`, окно 2023-03-01…2026-12-11, 960 дн., старт 1 000 000 ₽. Шов с живой бумагой с 2026-12-15: 4 д (`GAP_DAYS=7`). Живая `equity_curve` — форвард; CSV — префикс до шва. `latest.json` / `history.json` не правились.
+
+| key | валюта/старт | период | шов | источник | IS/WF | издержки | csv sha256 |
+|---|---|---|---|---|---|---|---|
+| moex_curves_carry_sat_v1::paper_moex_curves_carry_sat_v1 | RUB 1 000 000 | 2023-03-01…2026-12-11 (960) | 4 д | WORK@4c6648b integer-lot replay | IS (`backtest_in_sample_replay`) | комиссии рукавов и ребаланс ОФЗ внутри ряда целых лотов | 261b070823546d0304cea617fe2b72dcd0da96d80e5f747fb1c12e99adc4ca8f |
+
+Официальные метрики replay: OFZ 100% брутто CAGR +36,04%, MaxDD −10,01%, Sharpe 2,269, нарушений ГО 0. Целые лоты CAGR +35,61%, MaxDD −9,90%, Sharpe 2,286. Последняя точка ряда 3 163 511,71 ₽.

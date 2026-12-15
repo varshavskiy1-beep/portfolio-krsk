@@ -5,8 +5,12 @@ import {
   TEST_STATUS,
   getPassport,
 } from "./strategyPassport.js";
-import { isHiddenPortalId, isMoexQuad360Oil } from "./strategyMeta.js";
-import { rewriteAccountCurrencyCopy, rewriteMoexQuad360OilVisibleName } from "./uiCopy.js";
+import { isHiddenPortalId, isMoexCurvesCarrySat, isMoexQuad360Oil } from "./strategyMeta.js";
+import {
+  rewriteAccountCurrencyCopy,
+  rewriteCurvesCarryVisibleName,
+  rewriteMoexQuad360OilVisibleName,
+} from "./uiCopy.js";
 
 function ValueCell({ row }) {
   if (!row.known || row.value === NO_DATA) {
@@ -132,7 +136,11 @@ export default function StrategyPassport({ botId, logic, generatedAt, account = 
   const passport = getPassport(botId, logic, account);
   if (passport.hidden) return null;
   const techRaw = logic ? rewriteAccountCurrencyCopy(logic, botId) : "";
-  const tech = isMoexQuad360Oil(botId) ? rewriteMoexQuad360OilVisibleName(techRaw) : techRaw;
+  const tech = isMoexCurvesCarrySat(botId)
+    ? rewriteCurvesCarryVisibleName(techRaw)
+    : isMoexQuad360Oil(botId)
+      ? rewriteMoexQuad360OilVisibleName(techRaw)
+      : techRaw;
   const hasBook = passport.testing.status === TEST_STATUS.HAS_BOOK;
 
   return (
