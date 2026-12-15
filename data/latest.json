@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-15T00:29:28Z",
+  "generated_at": "2026-12-15T00:40:36Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "940256.38568527",
-      "updated_utc": "2026-12-15T00:29:25.177070Z",
+      "updated_utc": "2026-12-15T00:40:31.780095Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -36,18 +36,9 @@
       "account_id": "paper_forts",
       "venue": "FORTS",
       "currency": "RUB",
-      "equity": "985381.8685052801",
-      "updated_utc": "2026-12-15T00:29:25.180717Z",
-      "positions": [
-        {
-          "position_id": "p_d791c3c3f0bb",
-          "symbol": "GZZ6",
-          "side": "long",
-          "qty": "13.0",
-          "avg_px": "9409.7624",
-          "stop_px": "9381.98625"
-        }
-      ],
+      "equity": "984962.2986834401",
+      "updated_utc": "2026-12-15T00:40:31.782371Z",
+      "positions": [],
       "seed": "1000000"
     },
     {
@@ -56,7 +47,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-15T00:29:25.183922Z",
+      "updated_utc": "2026-12-15T00:40:31.784893Z",
       "positions": [],
       "seed": "10000"
     },
@@ -67,7 +58,7 @@
       "seed": "10000",
       "equity": "9289.090005009744",
       "cash": "1.1368683772161603e-13",
-      "updated_utc": "2026-12-15T00:20:01Z",
+      "updated_utc": "2026-12-15T00:40:01Z",
       "positions": [
         {
           "symbol": "AAPL",
@@ -13072,6 +13063,60 @@
       "collateral_coverage_x": 4.5
     },
     {
+      "bot_id": "moex_curves_carry_sat_v1",
+      "account_id": "paper_moex_curves_carry_sat_v1",
+      "canonical_id": "MOEX_CURVES_CARRY_SAT_v1",
+      "display_name": "MOEX Кривые и Кэрри (SAT-A)",
+      "mode": "paper",
+      "currency": "RUB",
+      "seed": "1000000",
+      "equity": "1000000.00",
+      "cash": "1000000.00",
+      "updated_utc": "2026-12-15T00:39:21Z",
+      "positions": [],
+      "history": [],
+      "equity_curve": [],
+      "note": "РФ, бумага, старт 1 000 000 RUB. «MOEX Кривые и Кэрри» (SAT-A): 100% залог в ближних ОФЗ-ПД <= 1 г., 4 рукава — NGM carry, GOLDM butterfly (GD*), RF_CS_DIV 3L/3S из 16 акций, UCNY carry×DXY60; Inverse-Vol + VT 15%, ГО <= 45%. На биржу ордера не идут.",
+      "seed_capital": 1000000,
+      "cash_rub": 1000000,
+      "ofz_secid": "SU26232RMFS7",
+      "ofz_qty": 0,
+      "ofz_value_rub": 0,
+      "go_used_rub": 0,
+      "go_pct": 0,
+      "collateral_coverage_x": 99,
+      "as_of": "2026-12-15",
+      "sleeves_summary": [
+        {
+          "code": "NG",
+          "l_eff": 0.1576,
+          "total_go_rub": 0,
+          "status": "ok"
+        },
+        {
+          "code": "GOLD",
+          "l_eff": 0.2686,
+          "total_go_rub": 0,
+          "status": "ok"
+        },
+        {
+          "code": "RF_CS_DIV",
+          "l_eff": 0.8814,
+          "total_go_rub": 0,
+          "open_legs": 0,
+          "status": "ok",
+          "next_rebal_in_days": 0
+        },
+        {
+          "code": "UCNY",
+          "l_eff": 1.655,
+          "total_go_rub": 0,
+          "status": "ok"
+        }
+      ],
+      "pct_return": 0
+    },
+    {
       "bot_id": "moex_crypto_wave",
       "account_id": "moex_crypto_wave",
       "canonical_id": "MOEX_CRYPTO_PERP_TS1_LO_v1",
@@ -13364,6 +13409,10 @@
     {
       "bot_id": "moex_quad_360_oil_v1",
       "logic": "РФ, бумага, старт 1 000 000 ₽. «Кватро-360 + Нефть + Золото BFLY»: 100% залог в ближних ОФЗ-ПД <= 1 г., 6 рукавов — CR, IMOEXF, GLDRUBF, EH (как у Кватро-360) + BR (BR_CURVE_BFLY_VIX20, обновление 1×/день с 10:00 МСК, Yahoo/CBOE VIX) + GOLDM (CURVE_BUTTERFLY_F1F2F3 по кривой GD* F1-2F2+F3, 0 параметров, с 10:00 МСК), суточный Inverse-Vol + портфельный VT 15%, потолок ГО <= 45%. На биржу ордера не идут."
+    },
+    {
+      "bot_id": "moex_curves_carry_sat_v1",
+      "logic": "РФ, бумага, старт 1 000 000 ₽. «MOEX Кривые и Кэрри» (SAT-A / MOEX_CURVES_CARRY_SAT_v1): 100% залог в ближних ОФЗ-ПД <= 1 г., 4 рукава — NGM carry, GOLDM butterfly (кривая GD*), RF_CS_DIV 3L/3S из 16 акций, UCNY carry×DXY60; Inverse-Vol + VT 15%, ГО <= 45%. На биржу ордера не идут."
     },
     {
       "bot_id": "moex_crypto_wave",
