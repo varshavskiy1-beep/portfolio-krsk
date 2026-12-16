@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-16T07:47:53Z",
+  "generated_at": "2026-12-16T08:00:57Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,8 +27,17 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "938264.0624071298",
-      "updated_utc": "2026-12-16T07:47:47.079554Z",
-      "positions": [],
+      "updated_utc": "2026-12-16T08:00:55.468631Z",
+      "positions": [
+        {
+          "position_id": "p_e89cbd3a7e6d",
+          "symbol": "GMKN",
+          "side": "short",
+          "qty": "2221.0",
+          "avg_px": "105.52721",
+          "stop_px": "105.864"
+        }
+      ],
       "seed": "1000000"
     },
     {
@@ -36,8 +45,8 @@
       "account_id": "paper_forts",
       "venue": "FORTS",
       "currency": "RUB",
-      "equity": "983908.7142748001",
-      "updated_utc": "2026-12-16T07:47:47.082773Z",
+      "equity": "983166.4058312802",
+      "updated_utc": "2026-12-16T08:00:55.471279Z",
       "positions": [
         {
           "position_id": "p_2b5e6ab5d9a6",
@@ -46,14 +55,6 @@
           "qty": "2.0",
           "avg_px": "84893.0292",
           "stop_px": "85139.81875"
-        },
-        {
-          "position_id": "p_e8da607c8dab",
-          "symbol": "GZH7",
-          "side": "short",
-          "qty": "17.0",
-          "avg_px": "9701.118",
-          "stop_px": "9728.76125"
         }
       ],
       "seed": "1000000"
@@ -64,7 +65,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-16T07:47:47.085871Z",
+      "updated_utc": "2026-12-16T08:00:55.473752Z",
       "positions": [],
       "seed": "10000"
     },
