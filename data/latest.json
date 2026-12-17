@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-17T04:15:49Z",
+  "generated_at": "2026-12-17T04:32:00Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "934927.20095038",
-      "updated_utc": "2026-12-17T04:15:47.113908Z",
+      "updated_utc": "2026-12-17T04:31:59.454992Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -37,7 +37,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "981040.0165098401",
-      "updated_utc": "2026-12-17T04:15:47.116410Z",
+      "updated_utc": "2026-12-17T04:31:59.457926Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -47,7 +47,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-17T04:15:47.119713Z",
+      "updated_utc": "2026-12-17T04:31:59.460747Z",
       "positions": [],
       "seed": "10000"
     },
@@ -199,7 +199,7 @@
       "seed": "1000000",
       "equity": "1026508.6407350586",
       "cash": "1.3995350586483255",
-      "updated_utc": "2026-12-16T22:30:38Z",
+      "updated_utc": "2026-12-17T04:30:39Z",
       "positions": [
         {
           "symbol": "LQDT",
@@ -532,27 +532,27 @@
       "account_id": "rf_conservative_comon",
       "currency": "RUB",
       "seed": "50000",
-      "equity": "51270.72654348",
+      "equity": "51306.19254348",
       "cash": "100.24254347999606",
-      "updated_utc": "2026-12-16T04:30:52Z",
+      "updated_utc": "2026-12-17T04:30:42Z",
       "positions": [
         {
           "symbol": "SBRB",
           "side": "long",
           "qty": "2399",
-          "avg_px": "19.216",
-          "mark": "19.216"
+          "avg_px": "19.23",
+          "mark": "19.23"
         },
         {
           "symbol": "LQDT",
           "side": "long",
           "qty": "2350",
-          "avg_px": "2.158",
-          "mark": "2.158"
+          "avg_px": "2.1588",
+          "mark": "2.1588"
         }
       ],
       "note": "Бумага. «РФ Консерватив» Comon, SBMX/SBRB/LQDT, старт 50000 RUB. На биржу ордера не идут.",
-      "as_of": "2026-12-16",
+      "as_of": "2026-12-17",
       "equity_curve": [
         {
           "t": "2026-09-30T16:00:00Z",
@@ -769,6 +769,10 @@
         {
           "t": "2026-12-15T16:00:00Z",
           "equity": "51270.73"
+        },
+        {
+          "t": "2026-12-16T16:00:00Z",
+          "equity": "51306.19"
         }
       ]
     },
@@ -4313,15 +4317,15 @@
       "account_id": "cny_mom_h360",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "288612.26",
-      "cash": "2843.271603770816",
-      "updated_utc": "2026-12-17T03:21:02Z",
+      "equity": "289284.92",
+      "cash": "3423.2716037708037",
+      "updated_utc": "2026-12-17T04:21:01Z",
       "positions": [
         {
           "symbol": "LQDT",
           "side": "long",
           "qty": "132374",
-          "avg_px": "2.1588"
+          "avg_px": "2.1595"
         },
         {
           "symbol": "CRZ6",
@@ -9601,6 +9605,10 @@
         {
           "t": "2026-12-17T05:00:00",
           "equity": "288612.26"
+        },
+        {
+          "t": "2026-12-17T06:00:00",
+          "equity": "289284.92"
         }
       ],
       "note": "Бумага. «Юань 360», старт 300000 RUB. Паи LQDT и фьючерс юаня CR. Дисконт пая 0: пай в залог целиком. Фьючерс юаня по сигналу. На биржу ордера не идут.",
@@ -9609,7 +9617,7 @@
       "generation": "cny-journal-capital-v1",
       "start": "2026-10-23T08:00:00",
       "as_of": "2026-12-17",
-      "pct_return": -3.795913333333334
+      "pct_return": -3.5716933333333367
     },
     {
       "bot_id": "rf_bonds_rate_cycle",
