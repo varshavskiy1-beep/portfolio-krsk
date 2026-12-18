@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-18T18:33:30Z",
+  "generated_at": "2026-12-18T18:45:38Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,7 +27,7 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "919667.8659268902",
-      "updated_utc": "2026-12-18T18:33:29.008611Z",
+      "updated_utc": "2026-12-18T18:45:33.125948Z",
       "positions": [
         {
           "position_id": "p_2820b36140e5",
@@ -46,7 +46,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "974416.1481656802",
-      "updated_utc": "2026-12-18T18:33:29.016338Z",
+      "updated_utc": "2026-12-18T18:45:33.128349Z",
       "positions": [],
       "seed": "1000000"
     },
@@ -56,7 +56,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-18T18:33:29.019407Z",
+      "updated_utc": "2026-12-18T18:45:33.131105Z",
       "positions": [],
       "seed": "10000"
     },
@@ -67,7 +67,7 @@
       "seed": "10000",
       "equity": "10010.2198339882",
       "cash": "1083.2424635133139",
-      "updated_utc": "2026-12-18T18:30:01Z",
+      "updated_utc": "2026-12-18T18:40:01Z",
       "positions": [
         {
           "symbol": "AAPL",
@@ -10053,9 +10053,9 @@
       "canonical_id": "MAYAK_imoex_lowvol10",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "305752.75980205537",
-      "cash": "305752.75980205537",
-      "as_of": "2026-11-25",
+      "equity": "308279.4061667299",
+      "cash": "308279.4061667299",
+      "as_of": "2026-12-17",
       "positions": [],
       "note": "Бумага. «Маяк Low Vol», акции MOEX (TQBR) и LQDT, старт 300 000 RUB. На биржу ордера не идут.",
       "stocks": "0",
@@ -10063,8 +10063,8 @@
       "borrowing": false,
       "regime": "hard",
       "key_rate_pct": "14",
-      "cpi_pct": "6.87",
-      "updated_utc": "2026-11-26T16:34:25Z"
+      "cpi_pct": "7.29",
+      "updated_utc": "2026-12-18T18:45:27Z"
     },
     {
       "bot_id": "mayak_imoex_mom10",
@@ -10072,9 +10072,9 @@
       "canonical_id": "MAYAK_imoex_mom10",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "305752.75980205537",
-      "cash": "305752.75980205537",
-      "as_of": "2026-11-25",
+      "equity": "308279.4061667299",
+      "cash": "308279.4061667299",
+      "as_of": "2026-12-17",
       "positions": [],
       "note": "Бумага. «Маяк Momentum», акции MOEX (TQBR) и LQDT, старт 300 000 RUB. На биржу ордера не идут.",
       "stocks": "0",
@@ -10082,8 +10082,8 @@
       "borrowing": false,
       "regime": "hard",
       "key_rate_pct": "14",
-      "cpi_pct": "6.87",
-      "updated_utc": "2026-11-26T16:34:30Z"
+      "cpi_pct": "7.29",
+      "updated_utc": "2026-12-18T18:45:34Z"
     },
     {
       "bot_id": "mayak_imoex_mom10_lev15",
@@ -10231,9 +10231,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1033865.65",
+      "equity": "1032800.41",
       "cash": "5145.09",
-      "updated_utc": "2026-12-18T18:22:06Z",
+      "updated_utc": "2026-12-18T18:40:07Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -10242,10 +10242,10 @@
           "side": "long",
           "qty": "1076",
           "signed_qty": 1076,
-          "value_rub": 1028720.56,
+          "value_rub": 1027655.32,
           "status": "ok",
-          "avg_px": "956.06",
-          "mark": "956.06"
+          "avg_px": "955.07",
+          "mark": "955.07"
         },
         {
           "symbol": "CRH7",
@@ -11372,6 +11372,10 @@
         {
           "t": "2026-12-18T18:00:00Z",
           "equity": 1033865.65
+        },
+        {
+          "t": "2026-12-18T18:40:07Z",
+          "equity": 1032800.41
         }
       ],
       "equity_curve": [
@@ -12446,6 +12450,10 @@
         {
           "t": "2026-12-18T18:00:00Z",
           "equity": "1033865.65"
+        },
+        {
+          "t": "2026-12-18T18:40:07Z",
+          "equity": "1032800.41"
         }
       ],
       "note": "Бумага. «Кватро-360 Ставка и Крипта» (CR, IMOEXF, GLDRUBF, EH под 100% залог ближних ОФЗ <= 1 г.), старт 1 000 000 RUB. На биржу ордера не идут.",
@@ -12453,12 +12461,12 @@
       "cash_rub": 5145.09,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1076,
-      "ofz_value_rub": 1028720.56,
-      "pct_return": 3.3866,
+      "ofz_value_rub": 1027655.32,
+      "pct_return": 3.28,
       "as_of": "2026-12-18",
       "go_used_rub": 162772.72,
-      "go_pct": 15.74,
-      "collateral_coverage_x": 5.91
+      "go_pct": 15.76,
+      "collateral_coverage_x": 5.9
     },
     {
       "bot_id": "moex_trio_360_clean_v1",
@@ -12468,9 +12476,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1014122.93",
+      "equity": "1014438.23",
       "cash": "10659.66",
-      "updated_utc": "2026-12-18T18:24:04Z",
+      "updated_utc": "2026-12-18T18:42:06Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -12479,10 +12487,10 @@
           "side": "long",
           "qty": "1051",
           "signed_qty": 1051,
-          "value_rub": 1003463.27,
+          "value_rub": 1003778.57,
           "status": "ok",
-          "avg_px": "954.77",
-          "mark": "954.77"
+          "avg_px": "955.07",
+          "mark": "955.07"
         },
         {
           "symbol": "CRH7",
@@ -13596,6 +13604,10 @@
         {
           "t": "2026-12-18T18:00:00Z",
           "equity": 1014122.93
+        },
+        {
+          "t": "2026-12-18T18:42:06Z",
+          "equity": 1014438.23
         }
       ],
       "equity_curve": [
@@ -14670,6 +14682,10 @@
         {
           "t": "2026-12-18T18:00:00Z",
           "equity": "1014122.93"
+        },
+        {
+          "t": "2026-12-18T18:42:06Z",
+          "equity": "1014438.23"
         }
       ],
       "note": "Бумага. «Трио-360 · Всепогодный» (CR, MXI, GLDRUBF под 100% залог ближних ОФЗ <= 1 г., только MOEX), старт 1 000 000 RUB. На биржу ордера не идут.",
@@ -14677,8 +14693,8 @@
       "cash_rub": 10659.66,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1051,
-      "ofz_value_rub": 1003463.27,
-      "pct_return": 1.4123,
+      "ofz_value_rub": 1003778.57,
+      "pct_return": 1.4438,
       "as_of": "2026-12-18",
       "go_used_rub": 120113.34,
       "go_pct": 11.84,
@@ -14692,9 +14708,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1002829.31",
+      "equity": "1002996.35",
       "cash": "5903.27",
-      "updated_utc": "2026-12-18T18:26:11Z",
+      "updated_utc": "2026-12-18T18:44:10Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -14703,10 +14719,10 @@
           "side": "long",
           "qty": "1044",
           "signed_qty": 1044,
-          "value_rub": 996926.04,
+          "value_rub": 997093.08,
           "status": "ok",
-          "avg_px": "954.91",
-          "mark": "954.91"
+          "avg_px": "955.07",
+          "mark": "955.07"
         },
         {
           "symbol": "CRH7",
@@ -15139,6 +15155,10 @@
         {
           "t": "2026-12-18T18:00:00Z",
           "equity": 1002829.31
+        },
+        {
+          "t": "2026-12-18T18:44:10Z",
+          "equity": 1002996.35
         }
       ],
       "equity_curve": [
@@ -15493,6 +15513,10 @@
         {
           "t": "2026-12-18T18:00:00Z",
           "equity": "1002829.31"
+        },
+        {
+          "t": "2026-12-18T18:44:10Z",
+          "equity": "1002996.35"
         }
       ],
       "note": "Бумага. «Кватро-360 + Нефть + Золото BFLY» (CR, IMOEXF, GLDRUBF, EH + BR BFLY+VIX20 + GOLDM BFLY под 100% залог ближних ОФЗ <= 1 г.), старт 1 000 000 RUB. На биржу ордера не идут.",
@@ -15500,8 +15524,8 @@
       "cash_rub": 5903.27,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1044,
-      "ofz_value_rub": 996926.04,
-      "pct_return": 0.2829,
+      "ofz_value_rub": 997093.08,
+      "pct_return": 0.2996,
       "as_of": "2026-12-18",
       "go_used_rub": 215231.31,
       "go_pct": 21.46,
