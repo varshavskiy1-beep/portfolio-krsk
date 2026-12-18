@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-18T14:40:34Z",
+  "generated_at": "2026-12-18T14:56:44Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -27,8 +27,25 @@
       "venue": "RU_EQ",
       "currency": "RUB",
       "equity": "922088.8513038402",
-      "updated_utc": "2026-12-18T14:40:26.472318Z",
-      "positions": [],
+      "updated_utc": "2026-12-18T14:56:34.217654Z",
+      "positions": [
+        {
+          "position_id": "p_edb1ad674399",
+          "symbol": "LKOH",
+          "side": "long",
+          "qty": "42.0",
+          "avg_px": "5408.703",
+          "stop_px": "5392.235625"
+        },
+        {
+          "position_id": "p_766797b2b559",
+          "symbol": "ROSN",
+          "side": "long",
+          "qty": "736.0",
+          "avg_px": "313.05645",
+          "stop_px": "312.0928125"
+        }
+      ],
       "seed": "1000000"
     },
     {
@@ -37,7 +54,7 @@
       "venue": "FORTS",
       "currency": "RUB",
       "equity": "974372.9913407202",
-      "updated_utc": "2026-12-18T14:40:26.474762Z",
+      "updated_utc": "2026-12-18T14:56:34.220833Z",
       "positions": [
         {
           "position_id": "p_0a84878ba35f",
@@ -56,7 +73,7 @@
       "venue": "CRYPTO_PERP",
       "currency": "USDT",
       "equity": "10000.0",
-      "updated_utc": "2026-12-18T14:40:26.477172Z",
+      "updated_utc": "2026-12-18T14:56:34.224072Z",
       "positions": [],
       "seed": "10000"
     },
@@ -67,7 +84,7 @@
       "seed": "10000",
       "equity": "10010.2198339882",
       "cash": "1083.2424635133139",
-      "updated_utc": "2026-12-18T14:40:07Z",
+      "updated_utc": "2026-12-18T14:50:01Z",
       "positions": [
         {
           "symbol": "AAPL",
@@ -12402,7 +12419,7 @@
       "seed": "1000000",
       "equity": "1013054.92",
       "cash": "8235.86",
-      "updated_utc": "2026-12-18T14:24:07Z",
+      "updated_utc": "2026-12-18T14:42:11Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -14594,7 +14611,7 @@
       "seed": "1000000",
       "equity": "1005416.47",
       "cash": "7289.83",
-      "updated_utc": "2026-12-18T14:26:12Z",
+      "updated_utc": "2026-12-18T14:44:17Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -15383,9 +15400,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "993748.21",
+      "equity": "993810.55",
       "cash": "464.21",
-      "updated_utc": "2026-12-18T14:28:47Z",
+      "updated_utc": "2026-12-18T14:46:50Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -15394,7 +15411,7 @@
           "side": "long",
           "qty": "1039",
           "signed_qty": 1039,
-          "value_rub": 993284,
+          "value_rub": 993346.34,
           "status": "ok"
         },
         {
@@ -15504,7 +15521,7 @@
       "cash_rub": 464.21,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1039,
-      "ofz_value_rub": 993284,
+      "ofz_value_rub": 993346.34,
       "go_used_rub": 354669.91,
       "go_pct": 35.69,
       "collateral_coverage_x": 2.61,
@@ -15537,7 +15554,7 @@
           "status": "ok"
         }
       ],
-      "pct_return": -0.6252
+      "pct_return": -0.6189
     },
     {
       "bot_id": "moex_crypto_wave",
