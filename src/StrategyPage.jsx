@@ -269,14 +269,12 @@ function AccountBlock({ a, points, history, backtests, generatedAt }) {
           baseCaption={mode === "pct" ? chartBase.caption : null}
         />
       </div>
-      {isOfficeSignalsComonCny(a) ? null : (
-        <StitchedCharts
-          account={a}
-          paperPoints={stitchPaperPoints(a, points, history)}
-          backtests={backtests}
-          generatedAt={generatedAt}
-        />
-      )}
+      <StitchedCharts
+        account={a}
+        paperPoints={stitchPaperPoints(a, points, history)}
+        backtests={backtests}
+        generatedAt={generatedAt}
+      />
       <MayakFromStart account={a} hasData={hasData} />
 
       <h3 className="subhead">Открытые позиции</h3>

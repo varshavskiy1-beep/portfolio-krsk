@@ -47,6 +47,7 @@ import {
   stitchEquity,
 } from "./stitchEquity.js";
 import { stitchPctBase } from "./stitchedChartModel.js";
+import { isOfficeSignalsComonCny } from "./strategyMeta.js";
 
 const UP = "#1f7a4c";
 const DOWN = "#c23b3b";
@@ -455,6 +456,13 @@ export default function StitchedCharts({ account, paperPoints, backtests, genera
     <section className="stitch-block">
       <h3 className="subhead">Бэктест и бумага, помесячно</h3>
       <HonestyNotes backtests={backtests} account={account} generatedAt={generatedAt} />
+      {isOfficeSignalsComonCny(account) ? (
+        <p className="note">
+          Блок «Изменение эквити в шкале трека» показывает рубли в масштабе бэктеста: конец ряда около
+          7,40 млн ₽, старт бумаги 1 000 000 ₽. Проценты бумаги сохраняются, рублёвая дельта
+          масштабируется.
+        </p>
+      ) : null}
       <p className="note">
         Синяя линия — дневный бэктест до бумаги и бумажный трек после, без скачка на стыке{" "}
         {result.joinDay}. Оранжевая линия — тот же бумажный участок поверх. Фиолетовая верхняя —

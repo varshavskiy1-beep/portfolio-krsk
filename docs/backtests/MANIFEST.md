@@ -5,12 +5,12 @@ Schema `backtest_equity.v1`, `backtests.json` sha256 1d72cc20…2268. Прове
 | key | валюта/старт | период | шов | источник | IS/WF | издержки | csv sha256 |
 |---|---|---|---|---|---|---|---|
 | oac_paper::oac_paper | USD 10 000 | 2024-10-24…2026-09-24 (481) | 1 д | WORK@0bc436a0 m1_nav_base.csv | параметры заданы заранее, весь период | 5 б.п. + проскальзывание 10/25 б.п., BOXX 2 б.п., Open t+1 | ff1f1735… |
-| desyatka_earn_paper::desyatka_earn_paper | USD 10 000 | 2024-10-04…2026-09-28 (496) | 2 д | WORK@6b6ef27871 replay.py, slip 10 | IS | 5 б.п. + 10 б.п., Open t+1 | b35524b1… |
+| desyatka_earn_paper::desyatka_earn_paper | USD 10 000 | 2024-10-04…2026-12-01 (541) | 1 д | WORK PR #770 @567a1ba, engine 21fcf523, OCC | IS | 5 б.п. + 10 б.п., Open t+1 | b5f6366e… |
 | three_robots_okx_nasdaq_1h::paper_block2 | USDT 10 000 | 2026-05-01…2026-10-14 (113) | 1 д | WORK@8967c62725 run_block2_livelike_backtest.py, перезапуск | IS до 09-08, OOS 09-08…10-14 | 3 б.п. на \|Δpos\|; funding нет (см. ниже) | b4e51ee5… |
 | cycle_6040_paper::cycle_6040_paper | RUB 1 000 000 | 2016-09-29…2026-09-29 (3653) | 2 д | WORK@bc8e4c1f nav_replica.csv | IS | фонды 1,3%/0,9% год., комиссия 0,10% | 9f17a64a… |
 | rf_conservative_comon::rf_conservative_comon | RUB 50 000 | 2019-09-30…2026-09-29 (1755) | 2 д | WORK@67c19d7f golden_account_50k.csv | IS | 6 б.п., целые паи | 9c06cacb… |
 | rf_bonds_rate_cycle::rf_bonds_rate_cycle | RUB 300 000 | 2019-06-21…2026-10-09, недельно (378) | 0 д | WORK@a752acc replay бота = эталон | IS (половины: 10,6% / 15,6% CAGR) | 12 б.п. облигации, 5 б.п. юань | 0be637ef… |
-| eth_okx_moex::eth_okx_moex | RUB 300 000 | 2025-11-18…2026-10-10 (299) | 3 д | WORK@8b2d974c same_bar_hourly.csv, пересчёт со сдвигом знака на 1 час | IS | 2 б.п. на сторону, плечо 0,5 | ccdea652… |
+| eth_okx_moex::eth_okx_moex | RUB 300 000 | 2025-11-18…2026-11-09 (327) | 1 д | WORK PR #770 @567a1ba, полная замена с исправлением комиссии ролла | IS | 2 б.п. на сторону, плечо 0,5 | 737d2d46… |
 | cny_mom_h360::cny_mom_h360 | RUB 300 000 | 2022-08-15…2026-10-09 (1053) | 3 д | пересчёт по ТЗ и коду WORK@ed937322 на ISS (лента 718/718) | IS | 1,47 б.п. на сторону + шаг 0,001; LQDT | 9b6ffe13… |
 
 ## Предупреждения
@@ -92,3 +92,18 @@ CODE_GO с 2023-10-02 по всем четырём счетам, раньше �
 | moex_curves_carry_sat_v1::paper_moex_curves_carry_sat_v1 | RUB 1 000 000 | 2023-03-01…2026-12-11 (960) | 4 д | WORK@4c6648b integer-lot replay | IS (`backtest_in_sample_replay`) | комиссии рукавов и ребаланс ОФЗ внутри ряда целых лотов | 261b070823546d0304cea617fe2b72dcd0da96d80e5f747fb1c12e99adc4ca8f |
 
 Официальные метрики replay: OFZ 100% брутто CAGR +36,04%, MaxDD −10,01%, Sharpe 2,269, нарушений ГО 0. Целые лоты CAGR +35,61%, MaxDD −9,90%, Sharpe 2,286. Последняя точка ряда 3 163 511,71 ₽.
+
+## Аудированные ряды для склейки (2026-12-20)
+
+Источник: WORK PR #770, HEAD `567a1ba56feb548ff3d8dccbf5f901df401b0f0d`, отчёт `docs/releases/TESTER_PORTAL_BACKTEST_EQUITY_20261220.md`. Повторный аудит: CODE_GO. `GAP_DAYS=7` не менялся. `latest.json` / `history.json` не правились. Ряды who_pays не публиковались и не продлевались.
+
+| key | валюта/старт | период | шов | источник | csv sha256 |
+|---|---|---|---|---|---|
+| desyatka_earn_paper::desyatka_earn_paper | USD 10 000 | 2024-10-04…2026-12-01 (541) | 1 д до 2026-12-02 | engine 21fcf523, OCC | b5f6366e0a96ff9941e38943d623b804cd61dbdc351b9c81af235aa58812773c |
+| eth_okx_moex::eth_okx_moex | RUB 300 000 | 2025-11-18…2026-11-09 (327) | 1 д до 2026-11-10 | полная замена, комиссия ролла в час ролла | 737d2d46e307ad01cceaf373b0e90703aa5c657da9011c80326b01fca0abd65f |
+| office_signals_comon_cny::office_signals_comon_cny | RUB 1 000 000 | 2022-09-06…2026-11-23 (1073) | 1 д до 2026-11-24 | `--cny-roll-days 1` | b37abf34b2a569c7a055a3d4a4cb54fb17e40f479cc9bc147bec14896732787d |
+| moex_crypto_wave::moex_crypto_wave | RUB 500 000 | 2026-09-22…2026-12-01 (50) | 1 д до 2026-12-02 | paper replay canon_4 | b3417da710f274e5d7ec910a52f598c18a0198fcf1ea59fd4f6a502416613d6a |
+| forts_radar_15::forts_radar_15 | RUB 3 000 000 | 2026-04-15…2026-12-02 (163) | 1 д до 2026-12-03 | paper engine | d9b867c6a83fd400a4c2c11e140fafcb5e9e8e1e2ec970309288bc82204a5c79 |
+| us_mma_cash_plus_v2::us_mma_cash_plus_v2 | USD 15 000 | 2023-01-03…2026-12-04 (985) | 3 д до 2026-12-07 | PaperEngine, целые паи | 2ef61322a89c9d1736d242d3e82e52934e2ca48b6f739203154386e25f527377 |
+
+Допущения radar: `specs_by_ac` на 20.12.2026 применены ретроспективно; вечный IMOEXF не сопоставлен с IMOEX; у WHEAT меньше 4h-баров. Десятка: бэктест на OCC, живая бумага при ключе — Unusual Whales. ETH: бумага с 10.11.2026 на другом движке (целые контракты, LQDT).

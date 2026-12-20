@@ -45,16 +45,16 @@ export const OFFICE_SIGNALS_REPLAY_SOURCE = {
   forwardGapCalendarDays: 25,
 };
 
-export const OFFICE_SIGNALS_REPLAY_HEADING = "Исторический replay (не форвард)";
+export const OFFICE_SIGNALS_REPLAY_HEADING = "Стресс-проверка replay с роллом 0 (не основной трек)";
 
 export const OFFICE_SIGNALS_REPLAY_ENGINE_LABEL =
-  "Исторический replay движка 08d3ca6 — не форвардные сделки кабинета";
+  "Стресс-проверка движка 08d3ca6 с роллом 0 — не основной трек склейки и не форвардные сделки кабинета";
 
 export const OFFICE_SIGNALS_REPLAY_FORMULA_NOTE =
   "Формулы источника (replay.py): CAGR = (E_end / E_0)^(365.25 / cal_days) − 1; MaxDD = min(E_t / peak_t − 1); LongDD — макс. число торговых дней от пика до восстановления; MAR = CAGR / |MaxDD|; ИТА = trades / days. Цифры ниже — из verified replay 08d3ca6, в кабинете не пересчитывались.";
 
 export const OFFICE_SIGNALS_REPLAY_ROLL_NOTE =
-  "Эталон карточки — replay --cny-roll-days 0. С живым роллом за 1 торговый день (--cny-roll-days 1), как на сервере: W1 CAGR +64,00% / MaxDD −9,48%; W2 CAGR +49,09% / MaxDD −17,78%.";
+  "Основной трек склейки — дневной бэктест с роллом за 1 торговый день, как в живой бумаге. Окна ниже — стресс-проверка с роллом 0, не основной трек. С живым роллом за 1 торговый день, как на сервере: W1 CAGR +64,00% / MaxDD −9,48%; W2 CAGR +49,09% / MaxDD −17,78%.";
 
 export const OFFICE_SIGNALS_REPLAY_ACCOUNTING_NOTE =
   "Учёт: equity = cash + stocks + park после вариационной маржи; номинал MXI/CR к equity повторно не прибавляется. Издержки в одну сторону: акции 10 б.п., MXI 2 б.п., CR 2,31 б.п., парковка 2 б.п.; дисконт FMMM 15%, овердрафт RUSFAR + 4%, свободный положительный кэш 0%. Первый день уже содержит комиссии — точку 1 000 000 ₽ не подставляем.";
@@ -72,7 +72,7 @@ export const OFFICE_SIGNALS_REPLAY_WINDOWS = {
     id: "W1",
     file: "W1_journal.csv",
     label: "W1",
-    switchLabel: "W1 · реальный CR",
+    switchLabel: "W1 · стресс, ролл 0",
     start: "2022-09-06",
     end: "2026-10-30",
     rows: 1058,
@@ -80,7 +80,7 @@ export const OFFICE_SIGNALS_REPLAY_WINDOWS = {
     crInstrument: "CR",
     siProxy: false,
     caption:
-      "Исторический replay бумажного движка 08d3ca6 (реальный CR, 06.09.2022–30.10.2026, 1 000 000 ₽, Comon 0%, без НДФЛ). Не является форвардными бумажными сделками кабинета; форвардная бумага запущена 24.11.2026.",
+      "Стресс-проверка с роллом 0, не основной трек. Исторический replay бумажного движка 08d3ca6 (реальный CR, 06.09.2022–30.10.2026, 1 000 000 ₽, Comon 0%, без НДФЛ). Основной ряд склейки использует ролл за 1 торговый день, как живая бумага. Не является форвардными бумажными сделками кабинета; форвардная бумага запущена 24.11.2026.",
     sourced: {
       finalRub: 8171643.66,
       finalRubDisplay: "8 171 644",
@@ -116,7 +116,7 @@ export const OFFICE_SIGNALS_REPLAY_WINDOWS = {
     id: "W2",
     file: "W2_journal.csv",
     label: "W2",
-    switchLabel: "W2 · Si → CR",
+    switchLabel: "W2 · стресс, Si → CR",
     start: "2019-07-31",
     end: "2026-10-30",
     rows: 1823,
@@ -125,7 +125,7 @@ export const OFFICE_SIGNALS_REPLAY_WINDOWS = {
     siProxy: true,
     siProxyUntil: "2022-09-05",
     caption:
-      "Исторический replay бумажного движка 08d3ca6 (реальный CR, 06.09.2022–30.10.2026, 1 000 000 ₽, Comon 0%, без НДФЛ). Не является форвардными бумажными сделками кабинета; форвардная бумага запущена 24.11.2026. Расширенное стресс-окно 31.07.2019–30.10.2026: до 05.09.2022 вместо CR использован прокси-фьючерс Si.",
+      "Отдельное стресс-окно с роллом 0, не основной трек. Исторический replay бумажного движка 08d3ca6 (реальный CR, 06.09.2022–30.10.2026, 1 000 000 ₽, Comon 0%, без НДФЛ). Не является форвардными бумажными сделками кабинета; форвардная бумага запущена 24.11.2026. Расширенное стресс-окно 31.07.2019–30.10.2026: до 05.09.2022 вместо CR использован прокси-фьючерс Si.",
     sourced: {
       finalRub: 19092191.21,
       finalRubDisplay: "19 092 191",
