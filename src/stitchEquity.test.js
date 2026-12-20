@@ -65,6 +65,10 @@ const SERIES_KEYS = [
   "moex_trio_360_clean_v1::paper_moex_trio_360_clean_v1",
   "moex_quad_360_oil_v1::paper_moex_quad_360_oil_v1",
   "moex_curves_carry_sat_v1::paper_moex_curves_carry_sat_v1",
+  "office_signals_comon_cny::office_signals_comon_cny",
+  "moex_crypto_wave::moex_crypto_wave",
+  "forts_radar_15::forts_radar_15",
+  "us_mma_cash_plus_v2::us_mma_cash_plus_v2",
 ];
 const MOEX_MULTI_360_KEYS = [
   "moex_quad_360_carry_v1::paper_moex_quad_360_carry_v1",
@@ -76,6 +80,21 @@ const OIL_PAPER_START = [{ t: "2026-12-12", equity: 1000000 }];
 const SAT_KEY = "moex_curves_carry_sat_v1::paper_moex_curves_carry_sat_v1";
 /** Live SAT paper starts 2026-12-15; bundled history.json has no points. */
 const SAT_PAPER_START = [{ t: "2026-12-15", equity: 1000000 }];
+const OFFICE_KEY = "office_signals_comon_cny::office_signals_comon_cny";
+const CRYPTO_WAVE_KEY = "moex_crypto_wave::moex_crypto_wave";
+const RADAR_KEY = "forts_radar_15::forts_radar_15";
+const US_MMA_KEY = "us_mma_cash_plus_v2::us_mma_cash_plus_v2";
+/** Bundled history.json is the Oct 24 fallback; live paper of these books starts later. */
+const OFFICE_PAPER_START = [{ t: "2026-11-24", equity: 1000000 }];
+const CRYPTO_WAVE_PAPER_START = [{ t: "2026-12-02", equity: 499951.01 }];
+const RADAR_PAPER_START = [{ t: "2026-12-03", equity: 2999730.03 }];
+const US_MMA_PAPER_START = [{ t: "2026-12-07", equity: 14982.13 }];
+const NEW_SERIES_PAPER_START = {
+  [OFFICE_KEY]: OFFICE_PAPER_START,
+  [CRYPTO_WAVE_KEY]: CRYPTO_WAVE_PAPER_START,
+  [RADAR_KEY]: RADAR_PAPER_START,
+  [US_MMA_KEY]: US_MMA_PAPER_START,
+};
 /** Bundled history.json is the Oct 24 fallback; live paper of these books starts 2026-11-27. */
 const MOEX_MULTI_360_PAPER_START = [{ t: "2026-11-27", equity: 1000000 }];
 /** Archived backtest curve still present in stitchEquity.js; portal card retired. */
@@ -178,16 +197,19 @@ test("backtests.json has the live tester series — no invented keys", () => {
     [...SERIES_KEYS, ...RETIRED_BACKTEST_KEYS].sort(),
   );
   const pts = backtestPointsFor(backtests, DESYATKA);
-  assert.equal(pts.length, 496);
+  assert.equal(pts.length, 541);
   assert.equal(pts[0].t, "2024-10-04");
-  assert.equal(pts.at(-1).t, "2026-09-28");
+  assert.equal(pts.at(-1).t, "2026-12-01");
+  assert.equal(pts.at(-1).equity, 18537.139664);
   const rate = backtestPointsFor(backtests, { bot_id: "rf_bonds_rate_cycle", account_id: "rf_bonds_rate_cycle" });
   assert.equal(rate.length, 378);
   assert.equal(rate[0].t, "2019-06-21");
   assert.equal(rate.at(-1).t, "2026-10-09");
   const eth = backtestPointsFor(backtests, { bot_id: "eth_okx_moex", account_id: "eth_okx_moex" });
-  assert.equal(eth.length, 299);
+  assert.equal(eth.length, 327);
   assert.equal(eth[0].t, "2025-11-18");
+  assert.equal(eth.at(-1).t, "2026-11-09");
+  assert.equal(eth.at(-1).equity, 389740);
   const cny = backtestPointsFor(backtests, { bot_id: "cny_mom_h360", account_id: "cny_mom_h360" });
   assert.equal(cny.length, 1053);
   assert.equal(cny[0].t, "2022-08-15");
@@ -223,6 +245,26 @@ test("backtests.json has the live tester series — no invented keys", () => {
   assert.equal(backtestRowFor(backtests, trioAcc).kind, "backtest_in_sample_replay");
   assert.equal(backtestRowFor(backtests, trioAcc).currency, "RUB");
   assert.equal(backtestRowFor(backtests, trioAcc).initial_equity, 1000000);
+  const office = backtestPointsFor(backtests, { bot_id: "office_signals_comon_cny", account_id: "office_signals_comon_cny" });
+  assert.equal(office.length, 1073);
+  assert.equal(office[0].t, "2022-09-06");
+  assert.equal(office.at(-1).t, "2026-11-23");
+  assert.equal(office.at(-1).equity, 7404277.310580273);
+  const wave = backtestPointsFor(backtests, { bot_id: "moex_crypto_wave", account_id: "moex_crypto_wave" });
+  assert.equal(wave.length, 50);
+  assert.equal(wave[0].t, "2026-09-22");
+  assert.equal(wave.at(-1).t, "2026-12-01");
+  assert.equal(wave.at(-1).equity, 507920.6478691384);
+  const radar = backtestPointsFor(backtests, { bot_id: "forts_radar_15", account_id: "forts_radar_15" });
+  assert.equal(radar.length, 163);
+  assert.equal(radar[0].t, "2026-04-15");
+  assert.equal(radar.at(-1).t, "2026-12-02");
+  assert.equal(radar.at(-1).equity, 4366214.37);
+  const mma = backtestPointsFor(backtests, { bot_id: "us_mma_cash_plus_v2", account_id: "us_mma_cash_plus_v2" });
+  assert.equal(mma.length, 985);
+  assert.equal(mma[0].t, "2023-01-03");
+  assert.equal(mma.at(-1).t, "2026-12-04");
+  assert.equal(mma.at(-1).equity, 18732.9754);
 });
 
 test("kindHonestyLine maps known kinds and hides unknown", () => {
@@ -268,6 +310,10 @@ test("kindHonestyLine maps known kinds and hides unknown", () => {
   const desyatka = backtestHonestyLines(backtestRowFor(backtests, DESYATKA), DESYATKA);
   assert.equal(desyatka[0], IN_SAMPLE_ONLY);
   assert.equal(desyatka[1], COSTS_RU_BY_KEY[seriesKey(DESYATKA)]);
+  assert.equal(desyatka.includes(EXTRA_HONESTY_BY_KEY[seriesKey(DESYATKA)]), true);
+  assert.match(SOURCE_RU_BY_KEY[seriesKey(DESYATKA)], /21fcf523/);
+  assert.match(SOURCE_RU_BY_KEY[seriesKey(DESYATKA)], /OCC/);
+  assert.match(EXTRA_HONESTY_BY_KEY[seriesKey(DESYATKA)], /Unusual Whales/);
   const desyatkaRow = backtestRowFor(backtests, DESYATKA);
   assert.equal(backtestSourceDisplay(desyatkaRow, DESYATKA), SOURCE_RU_BY_KEY[seriesKey(DESYATKA)]);
   assert.match(feedSourceLine("2026-10-17T10:45:45Z"), /лента бумажных счетов/);
@@ -375,7 +421,7 @@ test("who_pays paper_crypto_perp: after 10k fix1 reset, old 15k backtest is not 
   assert.match(stitchCaption(st), /Склейки нет/);
 });
 
-test("desyatka_earn_paper: after 10k seed reset, old backtest is not glued", () => {
+test("desyatka_earn_paper: after 10k seed reset, rebuilt backtest stitches within GAP_DAYS", () => {
   const paper = stitchPaperPoints(DESYATKA, null, history);
   assert.equal(paper[0].t.startsWith("2026-12-02"), true);
   assert.equal(
@@ -390,10 +436,9 @@ test("desyatka_earn_paper: after 10k seed reset, old backtest is not glued", () 
     false,
   );
   const st = stitchEquity(backtestPointsFor(backtests, DESYATKA), paper);
-  assert.equal(st.ok, false);
-  assert.equal(st.reason, "gap");
+  assert.equal(st.ok, true);
   assert.equal(st.paperStart, "2026-12-02");
-  assert.match(stitchCaption(st), /Склейки нет/);
+  assert.equal(st.joinDay, "2026-12-01");
 });
 
 test("who_pays ru/forts have no tape backtest — one gray line", () => {
@@ -413,9 +458,7 @@ test("who_pays ru/forts have no tape backtest — one gray line", () => {
 });
 
 test("all remaining tester series stitch with history.json within GAP_DAYS", () => {
-  const accounts = SERIES_KEYS.filter(
-    (k) => k !== "who_pays::paper_crypto_perp" && k !== "desyatka_earn_paper::desyatka_earn_paper",
-  ).map((k) => {
+  const accounts = SERIES_KEYS.filter((k) => k !== "who_pays::paper_crypto_perp").map((k) => {
     const [bot_id, account_id] = k.split("::");
     return { bot_id, account_id };
   });
@@ -428,6 +471,8 @@ test("all remaining tester series stitch with history.json within GAP_DAYS", () 
       paper = SAT_PAPER_START;
     } else if (!paper.length && MOEX_MULTI_360_KEYS.includes(key)) {
       paper = MOEX_MULTI_360_PAPER_START;
+    } else if (!paper.length && NEW_SERIES_PAPER_START[key]) {
+      paper = NEW_SERIES_PAPER_START[key];
     }
     const st = stitchEquity(backtestPointsFor(backtests, a), paper);
     assert.equal(st.ok, true, key);
@@ -622,6 +667,101 @@ test("stitchPaperPoints: equity_curve wins over stale history.json", () => {
   assert.ok(!pts.some((p) => p.equity === 19500));
   const noCurve = stitchPaperPoints({ bot_id: "cycle_6040_paper", account_id: "cycle_6040_paper" }, null, stale);
   assert.equal(noCurve[0].equity, 19500);
+});
+
+test("audited 2026-12-20 series: CSV sha, window and stitch before live paper", () => {
+  const expected = [
+    {
+      key: "desyatka_earn_paper::desyatka_earn_paper",
+      file: "desyatka_earn_paper__desyatka_earn_paper.csv",
+      n: 541,
+      first: "2024-10-04",
+      last: ["2026-12-01", 18537.139664],
+      paper: [{ t: "2026-12-02", equity: 10000 }],
+      join: "2026-12-01",
+    },
+    {
+      key: "eth_okx_moex::eth_okx_moex",
+      file: "eth_okx_moex__eth_okx_moex.csv",
+      n: 327,
+      first: "2025-11-18",
+      last: ["2026-11-09", 389740],
+      paper: [{ t: "2026-11-10", equity: 300000 }],
+      join: "2026-11-09",
+    },
+    {
+      key: OFFICE_KEY,
+      file: "office_signals_comon_cny__office_signals_comon_cny.csv",
+      n: 1073,
+      first: "2022-09-06",
+      last: ["2026-11-23", 7404277.310580273],
+      paper: OFFICE_PAPER_START,
+      join: "2026-11-23",
+    },
+    {
+      key: CRYPTO_WAVE_KEY,
+      file: "moex_crypto_wave__moex_crypto_wave.csv",
+      n: 50,
+      first: "2026-09-22",
+      last: ["2026-12-01", 507920.6478691384],
+      paper: CRYPTO_WAVE_PAPER_START,
+      join: "2026-12-01",
+    },
+    {
+      key: RADAR_KEY,
+      file: "forts_radar_15__forts_radar_15.csv",
+      n: 163,
+      first: "2026-04-15",
+      last: ["2026-12-02", 4366214.37],
+      paper: RADAR_PAPER_START,
+      join: "2026-12-02",
+    },
+    {
+      key: US_MMA_KEY,
+      file: "us_mma_cash_plus_v2__us_mma_cash_plus_v2.csv",
+      n: 985,
+      first: "2023-01-03",
+      last: ["2026-12-04", 18732.9754],
+      paper: US_MMA_PAPER_START,
+      join: "2026-12-04",
+    },
+  ];
+  for (const spec of expected) {
+    const [bot_id, account_id] = spec.key.split("::");
+    const acc = { bot_id, account_id };
+    const csvSha = createHash("sha256")
+      .update(readFileSync(join(root, "docs/backtests", spec.file)))
+      .digest("hex");
+    const row = backtestRowFor(backtests, acc);
+    assert.equal(row.file_sha256, csvSha, spec.key);
+    const pts = backtestPointsFor(backtests, acc);
+    assert.equal(pts.length, spec.n, spec.key);
+    assert.equal(pts[0].t, spec.first, spec.key);
+    assert.equal(pts.at(-1).t, spec.last[0], spec.key);
+    assert.equal(pts.at(-1).equity, spec.last[1], spec.key);
+    const st = stitchEquity(pts, spec.paper);
+    assert.equal(st.ok, true, spec.key);
+    assert.equal(st.joinDay, spec.join, spec.key);
+    const gapMs = Date.parse(`${st.paperStart}T00:00:00Z`) - Date.parse(`${st.joinDay}T00:00:00Z`);
+    assert.ok(Math.round(gapMs / 86400000) <= GAP_DAYS, spec.key);
+    const src = backtestSourceDisplay(row, acc);
+    assert.equal(src, SOURCE_RU_BY_KEY[spec.key], spec.key);
+    assert.equal(cardLineHasTesterJargon(src), false, src);
+    assert.equal(cardLineHasTesterJargon(costsHonestyLine(row, acc)), false, spec.key);
+  }
+  assert.match(SOURCE_RU_BY_KEY["eth_okx_moex::eth_okx_moex"], /заменён целиком с исправлением комиссии ролла/);
+  assert.match(EXTRA_HONESTY_BY_KEY[OFFICE_KEY], /7,40 млн/);
+  assert.match(EXTRA_HONESTY_BY_KEY[RADAR_KEY], /IMOEXF/);
+  assert.match(EXTRA_HONESTY_BY_KEY[RADAR_KEY], /WHEAT/);
+  assert.equal(GAP_DAYS, 7);
+});
+
+test("who_pays paper_ru_eq and paper_forts still have no published backtest series", () => {
+  assert.equal(backtests.series["who_pays::paper_ru_eq"], undefined);
+  assert.equal(backtests.series["who_pays::paper_forts"], undefined);
+  const who = backtestPointsFor(backtests, WHO_PERP);
+  assert.equal(who.length, 32);
+  assert.equal(who.at(-1).t, "2026-09-19");
 });
 
 test("stitchPaperPoints on live feed: ETH series is present and not empty", () => {

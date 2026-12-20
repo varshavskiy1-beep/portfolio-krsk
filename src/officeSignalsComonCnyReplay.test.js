@@ -68,20 +68,25 @@ test("W1 has CR short and long days; funding copy is long-only stop", () => {
 
 test("W1/W2 captions, proxy label, default window and sourced KPIs", () => {
   assert.equal(officeSignalsReplayWindowId("nope"), "W1");
-  assert.equal(OFFICE_SIGNALS_REPLAY_HEADING, "Исторический replay (не форвард)");
+  assert.equal(OFFICE_SIGNALS_REPLAY_HEADING, "Стресс-проверка replay с роллом 0 (не основной трек)");
   assert.equal(
     OFFICE_SIGNALS_REPLAY_ENGINE_LABEL,
-    "Исторический replay движка 08d3ca6 — не форвардные сделки кабинета",
+    "Стресс-проверка движка 08d3ca6 с роллом 0 — не основной трек склейки и не форвардные сделки кабинета",
   );
   const w1 = officeSignalsReplayCaption("W1");
   const w2 = officeSignalsReplayCaption("W2");
   assert.match(w1, /реальный CR/);
   assert.match(w1, /06\.09\.2022–30\.10\.2026/);
   assert.match(w1, /24\.11\.2026/);
+  assert.match(w1, /роллом 0/);
+  assert.match(w1, /не основной трек/);
   assert.doesNotMatch(w1, /прокси-фьючерс Si/);
   assert.match(w2, /прокси-фьючерс Si/);
   assert.match(w2, /05\.09\.2022/);
   assert.match(w2, /31\.07\.2019–30\.10\.2026/);
+  assert.match(w2, /стресс-окно/);
+  assert.equal(OFFICE_SIGNALS_REPLAY_WINDOWS.W1.switchLabel, "W1 · стресс, ролл 0");
+  assert.equal(OFFICE_SIGNALS_REPLAY_WINDOWS.W2.switchLabel, "W2 · стресс, Si → CR");
   assert.equal(OFFICE_SIGNALS_REPLAY_WINDOWS.W2.siProxy, true);
   const kpis = officeSignalsReplayKpis("W1").map((k) => `${k.name}:${k.value}`).join("|");
   assert.match(kpis, /CAGR:\+65,95%/);
@@ -121,9 +126,17 @@ test("main forward curve ignores replay journals; stitch would gap", () => {
   assert.equal(OFFICE_SIGNALS_REPLAY_SOURCE.forwardGapCalendarDays > 7, true);
 });
 
-test("replay series is not in backtests.json or live snapshots", () => {
+test("roll-1 backtest is published; roll-0 W1 journal is not the stitch series", () => {
   const backtests = JSON.parse(readFileSync(join(root, "public/data/backtests.json"), "utf8"));
-  assert.equal(backtests.series["office_signals_comon_cny::office_signals_comon_cny"], undefined);
+  const row = backtests.series["office_signals_comon_cny::office_signals_comon_cny"];
+  assert.ok(row);
+  assert.equal(row.points.length, 1073);
+  assert.equal(row.points[0].t, "2022-09-06");
+  assert.equal(row.points.at(-1).t, "2026-11-23");
+  assert.equal(row.points.at(-1).equity, 7404277.310580273);
+  const w1 = parseOfficeSignalsReplayJournal(loadJournal("W1"));
+  assert.equal(w1.at(-1).date, "2026-10-30");
+  assert.notEqual(row.points.at(-1).equity, w1.at(-1).equity);
   const latest = JSON.parse(readFileSync(join(root, "public/data/latest.json"), "utf8"));
   const history = JSON.parse(readFileSync(join(root, "public/data/history.json"), "utf8"));
   assert.equal(
