@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-21T18:57:47Z",
+  "generated_at": "2026-12-21T19:11:55Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -36,17 +36,9 @@
       "account_id": "paper_forts",
       "venue": "FORTS",
       "currency": "RUB",
-      "equity": "971695.8076722403",
-      "updated_utc": "2026-12-21T15:52:32.888054Z",
+      "equity": "971302.5644915203",
+      "updated_utc": "2026-12-21T19:08:30.396510Z",
       "positions": [
-        {
-          "position_id": "p_0ddd1181c0c5",
-          "symbol": "GZH7",
-          "side": "long",
-          "qty": "13.0",
-          "avg_px": "9080.0",
-          "stop_px": "9026.6421565"
-        },
         {
           "position_id": "p_2723765a02ac",
           "symbol": "SRH7",
@@ -75,7 +67,7 @@
       "seed": "10000",
       "equity": "10176.092154074608",
       "cash": "57.46867680129253",
-      "updated_utc": "2026-12-21T18:50:00Z",
+      "updated_utc": "2026-12-21T19:10:01Z",
       "positions": [
         {
           "symbol": "AAPL",
@@ -839,20 +831,20 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "358990.86169149796",
-      "cash": "0.6664914980331673",
-      "updated_utc": "2026-12-21T18:02:08Z",
+      "equity": "359194.646591498",
+      "cash": "1.1481914980373915",
+      "updated_utc": "2026-12-21T19:02:05Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
           "qty": "111",
-          "avg_px": "1503.8"
+          "avg_px": "1501.6"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "165984",
+          "qty": "166078",
           "avg_px": "2.1628"
         }
       ],
@@ -4828,6 +4820,10 @@
         {
           "t": "2026-12-21T20:00:00",
           "equity": "358990.86"
+        },
+        {
+          "t": "2026-12-21T21:00:00",
+          "equity": "359194.65"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан. На биржу ордера не идут.",
@@ -4836,7 +4832,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-21",
-      "pct_return": 19.663620563832662
+      "pct_return": 19.73154886383266
     },
     {
       "bot_id": "cny_mom_h360",
