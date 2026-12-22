@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-22T05:59:45Z",
+  "generated_at": "2026-12-22T06:19:02Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -38,7 +38,24 @@
       "currency": "RUB",
       "equity": "970677.2923571203",
       "updated_utc": "2026-12-22T00:00:04.930045Z",
-      "positions": [],
+      "positions": [
+        {
+          "position_id": "p_c1ee0ed321eb",
+          "symbol": "GZH7",
+          "side": "short",
+          "qty": "27.0",
+          "avg_px": "8984.0",
+          "stop_px": "9042.4506365"
+        },
+        {
+          "position_id": "p_fd4414f1e4d0",
+          "symbol": "SiH7",
+          "side": "short",
+          "qty": "1.0",
+          "avg_px": "84165.0",
+          "stop_px": "84382.93125"
+        }
+      ],
       "seed": "1000000"
     },
     {
@@ -834,20 +851,20 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "357888.30642426806",
-      "cash": "0.7396242680291305",
-      "updated_utc": "2026-12-22T05:02:10Z",
+      "equity": "360660.95347442606",
+      "cash": "1.8150744260251486",
+      "updated_utc": "2026-12-22T06:02:06Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
-          "qty": "110",
-          "avg_px": "1517.0"
+          "qty": "113",
+          "avg_px": "1486.7"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "165413",
+          "qty": "166694",
           "avg_px": "2.1636"
         }
       ],
@@ -4867,6 +4884,10 @@
         {
           "t": "2026-12-22T07:00:00",
           "equity": "357888.31"
+        },
+        {
+          "t": "2026-12-22T08:00:00",
+          "equity": "360660.95"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан. На биржу ордера не идут.",
@@ -4875,7 +4896,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-22",
-      "pct_return": 19.29610214142268
+      "pct_return": 20.22031782480869
     },
     {
       "bot_id": "cny_mom_h360",
