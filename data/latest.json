@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-22T06:44:20Z",
+  "generated_at": "2026-12-22T07:02:32Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -851,20 +851,20 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "360660.95347442606",
-      "cash": "1.8150744260251486",
-      "updated_utc": "2026-12-22T06:02:06Z",
+      "equity": "361412.925789172",
+      "cash": "0.8545891720251575",
+      "updated_utc": "2026-12-22T07:02:06Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
-          "qty": "113",
-          "avg_px": "1486.7"
+          "qty": "114",
+          "avg_px": "1478.7"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "166694",
+          "qty": "167042",
           "avg_px": "2.1636"
         }
       ],
@@ -4888,6 +4888,10 @@
         {
           "t": "2026-12-22T08:00:00",
           "equity": "360660.95"
+        },
+        {
+          "t": "2026-12-22T09:00:00",
+          "equity": "361412.93"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан. На биржу ордера не идут.",
@@ -4896,7 +4900,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-22",
-      "pct_return": 20.22031782480869
+      "pct_return": 20.470975263057344
     },
     {
       "bot_id": "cny_mom_h360",
@@ -16844,9 +16848,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "999710.88",
+      "equity": "999731.54",
       "cash": "10995.59",
-      "updated_utc": "2026-12-22T06:28:54Z",
+      "updated_utc": "2026-12-22T06:46:57Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -16856,10 +16860,10 @@
           "qty": "1033",
           "signed_qty": 1033,
           "status": "ok",
-          "notional_rub": 988715.29,
+          "notional_rub": 988735.95,
           "go_rub": 0,
-          "avg_px": "957.13",
-          "mark": "957.13"
+          "avg_px": "957.15",
+          "mark": "957.15"
         },
         {
           "symbol": "NRZ6",
@@ -16986,7 +16990,7 @@
       "cash_rub": 10995.59,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1033,
-      "ofz_value_rub": 988715.29,
+      "ofz_value_rub": 988735.95,
       "go_used_rub": 354384.61,
       "go_pct": 35.45,
       "collateral_coverage_x": 2.63,
@@ -17019,7 +17023,7 @@
           "status": "ok"
         }
       ],
-      "pct_return": -0.0289
+      "pct_return": -0.0268
     },
     {
       "bot_id": "moex_crypto_wave",
