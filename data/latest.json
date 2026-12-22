@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-22T15:46:45Z",
+  "generated_at": "2026-12-22T16:04:52Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -26,18 +26,9 @@
       "account_id": "paper_ru_eq",
       "venue": "RU_EQ",
       "currency": "RUB",
-      "equity": "910276.6662342603",
-      "updated_utc": "2026-12-22T15:15:38.626470Z",
-      "positions": [
-        {
-          "position_id": "p_a339c8748697",
-          "symbol": "LKOH",
-          "side": "long",
-          "qty": "43.0",
-          "avg_px": "5298.648",
-          "stop_px": "5283.009375"
-        }
-      ],
+      "equity": "909176.8550730103",
+      "updated_utc": "2026-12-22T15:47:06.674458Z",
+      "positions": [],
       "seed": "1000000"
     },
     {
@@ -84,7 +75,7 @@
       "seed": "10000",
       "equity": "10214.92151409449",
       "cash": "57.46867680129253",
-      "updated_utc": "2026-12-22T15:40:01Z",
+      "updated_utc": "2026-12-22T16:00:00Z",
       "positions": [
         {
           "symbol": "AAPL",
@@ -860,21 +851,21 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "359511.77343816403",
-      "cash": "0.8149381640210351",
-      "updated_utc": "2026-12-22T15:02:07Z",
+      "equity": "359425.8758181641",
+      "cash": "2.153018164029504",
+      "updated_utc": "2026-12-22T16:02:06Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
           "qty": "112",
-          "avg_px": "1498.4"
+          "avg_px": "1499.5"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "166171",
-          "avg_px": "2.1635"
+          "qty": "166123",
+          "avg_px": "2.1636"
         }
       ],
       "history": [
@@ -4933,6 +4924,10 @@
         {
           "t": "2026-12-22T17:00:00",
           "equity": "359511.77"
+        },
+        {
+          "t": "2026-12-22T18:00:00",
+          "equity": "359425.88"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан. На биржу ордера не идут.",
@@ -4941,7 +4936,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-22",
-      "pct_return": 19.837257812721344
+      "pct_return": 19.808625272721358
     },
     {
       "bot_id": "cny_mom_h360",
@@ -17145,9 +17140,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1000555.77",
+      "equity": "999987.62",
       "cash": "10259.99",
-      "updated_utc": "2026-12-22T15:29:03Z",
+      "updated_utc": "2026-12-22T15:46:56Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -17157,10 +17152,10 @@
           "qty": "1033",
           "signed_qty": 1033,
           "status": "ok",
-          "notional_rub": 990295.78,
+          "notional_rub": 989727.63,
           "go_rub": 0,
-          "avg_px": "958.66",
-          "mark": "958.66"
+          "avg_px": "958.11",
+          "mark": "958.11"
         },
         {
           "symbol": "NRZ6",
@@ -17287,9 +17282,9 @@
       "cash_rub": 10259.99,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1033,
-      "ofz_value_rub": 990295.78,
+      "ofz_value_rub": 989727.63,
       "go_used_rub": 378237.31,
-      "go_pct": 37.8,
+      "go_pct": 37.82,
       "collateral_coverage_x": 2.46,
       "as_of": "2026-12-22",
       "sleeves_summary": [
@@ -17320,7 +17315,7 @@
           "status": "ok"
         }
       ],
-      "pct_return": 0.0556
+      "pct_return": -0.0012
     },
     {
       "bot_id": "moex_crypto_wave",
