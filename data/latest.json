@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-22T15:01:24Z",
+  "generated_at": "2026-12-22T15:11:30Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -36,6 +36,14 @@
           "qty": "43.0",
           "avg_px": "5298.648",
           "stop_px": "5283.009375"
+        },
+        {
+          "position_id": "p_200035e5933d",
+          "symbol": "ROSN",
+          "side": "short",
+          "qty": "741.0",
+          "avg_px": "306.996425",
+          "stop_px": "307.9930625"
         }
       ],
       "seed": "1000000"
@@ -55,6 +63,14 @@
           "qty": "8.0",
           "avg_px": "27812.0",
           "stop_px": "27692.680169"
+        },
+        {
+          "position_id": "p_6a0ff2e265f3",
+          "symbol": "GZH7",
+          "side": "short",
+          "qty": "12.0",
+          "avg_px": "9260.0",
+          "stop_px": "9338.0842545"
         }
       ],
       "seed": "1000000"
@@ -76,7 +92,7 @@
       "seed": "10000",
       "equity": "10214.92151409449",
       "cash": "57.46867680129253",
-      "updated_utc": "2026-12-22T15:00:01Z",
+      "updated_utc": "2026-12-22T15:10:01Z",
       "positions": [
         {
           "symbol": "AAPL",
@@ -852,20 +868,20 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "360395.87942189205",
-      "cash": "0.049421892029755554",
-      "updated_utc": "2026-12-22T14:02:07Z",
+      "equity": "359511.77343816403",
+      "cash": "0.8149381640210351",
+      "updated_utc": "2026-12-22T15:02:07Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
-          "qty": "113",
-          "avg_px": "1489.0"
+          "qty": "112",
+          "avg_px": "1498.4"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "166580",
+          "qty": "166171",
           "avg_px": "2.1635"
         }
       ],
@@ -4921,6 +4937,10 @@
         {
           "t": "2026-12-22T16:00:00",
           "equity": "360395.88"
+        },
+        {
+          "t": "2026-12-22T17:00:00",
+          "equity": "359511.77"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан. На биржу ордера не идут.",
@@ -4929,7 +4949,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-22",
-      "pct_return": 20.131959807297363
+      "pct_return": 19.837257812721344
     },
     {
       "bot_id": "cny_mom_h360",
@@ -17497,14 +17517,14 @@
       "canonical_id": "US_MMA_CASH_PLUS_ETF_V2",
       "currency": "USD",
       "seed": "15000",
-      "equity": "15003.63",
-      "cash": "90.62",
-      "updated_utc": "2026-12-21T15:05:13Z",
+      "equity": "14975.46",
+      "cash": "83.72",
+      "updated_utc": "2026-12-22T15:05:11Z",
       "positions": [
         {
           "symbol": "BOXX@BATS",
           "side": "long",
-          "qty": "67",
+          "qty": "23",
           "avg_px": "119.33",
           "avg_price": "119.33",
           "entry_price": "119.33",
@@ -17513,11 +17533,20 @@
         {
           "symbol": "JAAA@ARCX",
           "side": "long",
-          "qty": "88",
-          "avg_px": "50.5227",
-          "avg_price": "50.5227",
-          "entry_price": "50.5227",
-          "mark": "50.615"
+          "qty": "163",
+          "avg_px": "50.4777",
+          "avg_price": "50.4777",
+          "entry_price": "50.4777",
+          "mark": "50.5276"
+        },
+        {
+          "symbol": "SRLN@ARCX",
+          "side": "long",
+          "qty": "37",
+          "avg_px": "39.7764",
+          "avg_price": "39.7764",
+          "entry_price": "39.7764",
+          "mark": "39.7764"
         },
         {
           "symbol": "UUP@ARCX",
@@ -17582,11 +17611,15 @@
         {
           "t": "2026-12-21T21:00:00Z",
           "equity": 15003.63
+        },
+        {
+          "t": "2026-12-22T21:00:00Z",
+          "equity": 14975.46
         }
       ],
       "note": "Бумага. «Долларовый Щит ETF», US ETF ЕДП ММА, старт 15000 USD. На биржу ордера не идут.",
-      "as_of": "2026-12-21",
-      "gate_state": "OFF"
+      "as_of": "2026-12-22",
+      "gate_state": "ON"
     }
   ],
   "manifest": [
