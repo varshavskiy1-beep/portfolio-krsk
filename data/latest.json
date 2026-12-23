@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-23T08:58:46Z",
+  "generated_at": "2026-12-23T09:14:52Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -28,7 +28,24 @@
       "currency": "RUB",
       "equity": "908167.5656844403",
       "updated_utc": "2026-12-23T08:20:45.860594Z",
-      "positions": [],
+      "positions": [
+        {
+          "position_id": "p_547de10eda73",
+          "symbol": "GMKN",
+          "side": "short",
+          "qty": "2266.0",
+          "avg_px": "100.1499",
+          "stop_px": "100.440475"
+        },
+        {
+          "position_id": "p_f4e260a9e2a1",
+          "symbol": "ROSN",
+          "side": "long",
+          "qty": "729.0",
+          "avg_px": "311.3556",
+          "stop_px": "310.471875"
+        }
+      ],
       "seed": "1000000"
     },
     {
@@ -46,6 +63,14 @@
           "qty": "3.0",
           "avg_px": "28190.0",
           "stop_px": "28093.135178"
+        },
+        {
+          "position_id": "p_8402fa079486",
+          "symbol": "GZH7",
+          "side": "short",
+          "qty": "25.0",
+          "avg_px": "9550.1784",
+          "stop_px": "9577.38375"
         }
       ],
       "seed": "1000000"
@@ -855,20 +880,20 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "354695.84646943805",
-      "cash": "0.46766943803359273",
-      "updated_utc": "2026-12-23T08:02:07Z",
+      "equity": "355262.33107207005",
+      "cash": "2.0438720700213935",
+      "updated_utc": "2026-12-23T09:02:06Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
-          "qty": "107",
-          "avg_px": "1552.3"
+          "qty": "108",
+          "avg_px": "1545.9"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "163877",
+          "qty": "164138",
           "avg_px": "2.1644"
         }
       ],
@@ -4996,6 +5021,10 @@
         {
           "t": "2026-12-23T10:00:00",
           "equity": "354695.85"
+        },
+        {
+          "t": "2026-12-23T11:00:00",
+          "equity": "355262.33"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан. На биржу ордера не идут.",
@@ -5004,7 +5033,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-23",
-      "pct_return": 18.231948823146027
+      "pct_return": 18.42077702402336
     },
     {
       "bot_id": "cny_mom_h360",
@@ -18047,6 +18076,99 @@
       "note": "Бумага. «Долларовый Щит ETF», US ETF ЕДП ММА, старт 15000 USD. На биржу ордера не идут.",
       "as_of": "2026-12-22",
       "gate_state": "ON"
+    },
+    {
+      "bot_id": "dc_lab_cnyrubf",
+      "account_id": "dc_lab_cnyrubf",
+      "canonical_id": "DC_LAB_H1_CNYRUBF_D20_L25",
+      "currency": "RUB",
+      "seed": "300000",
+      "initial_equity": "300000",
+      "equity": "294867.72",
+      "cash": "294867.72",
+      "updated_utc": "2026-12-23T09:02:05Z",
+      "positions": [
+        {
+          "symbol": "CNYRUBF",
+          "side": "long",
+          "qty": "60",
+          "avg_px": "12.417",
+          "entry_price": "12.417"
+        }
+      ],
+      "history": [
+        {
+          "t": "2026-12-01",
+          "equity": 299204.99
+        },
+        {
+          "t": "2026-12-02",
+          "equity": 298861.27
+        },
+        {
+          "t": "2026-12-03",
+          "equity": 298450.14
+        },
+        {
+          "t": "2026-12-04",
+          "equity": 298196.09
+        },
+        {
+          "t": "2026-12-07",
+          "equity": 297927.57
+        },
+        {
+          "t": "2026-12-08",
+          "equity": 297754.06
+        },
+        {
+          "t": "2026-12-09",
+          "equity": 297531.49
+        },
+        {
+          "t": "2026-12-10",
+          "equity": 297103.88
+        },
+        {
+          "t": "2026-12-11",
+          "equity": 296802.58
+        },
+        {
+          "t": "2026-12-14",
+          "equity": 296514.32
+        },
+        {
+          "t": "2026-12-15",
+          "equity": 296263.02
+        },
+        {
+          "t": "2026-12-16",
+          "equity": 295939.78
+        },
+        {
+          "t": "2026-12-17",
+          "equity": 295474.14
+        },
+        {
+          "t": "2026-12-18",
+          "equity": 295314.27
+        },
+        {
+          "t": "2026-12-21",
+          "equity": 295128.14
+        },
+        {
+          "t": "2026-12-22",
+          "equity": 294867.72
+        },
+        {
+          "t": "2026-12-23",
+          "equity": 294867.72
+        }
+      ],
+      "note": "Бумага. «DC Lab CNYRUBF» (DC_LAB_H1_CNYRUBF_D20_L25), старт 300000 RUB. H1 сигнал / D1 канал Donchian20, плечо ~2,5×, FORTS CNYRUBF. На биржу ордера не идут.",
+      "as_of": "2026-12-23",
+      "regime": "LONG"
     }
   ],
   "manifest": [
@@ -18125,6 +18247,10 @@
     {
       "bot_id": "us_mma_cash_plus_v2",
       "logic": "USD ETF Long-Only под Финам ЕДП ММА: BOXX/JAAA/SRLN + IAU/UUP тренд + DBMF, кредитный гейт VIX/HYG, старт $15 000. На биржу ордера не идут."
+    },
+    {
+      "bot_id": "dc_lab_cnyrubf",
+      "logic": "РФ, бумага, старт 300 000 ₽. «DC Lab CNYRUBF» (DC_LAB_H1_CNYRUBF_D20_L25): FORTS CNYRUBF, сигнал H1 / канал D1 Donchian20, long+short, плечо ~2,5×, ATR-выход + hard stop. На биржу ордера не идут."
     }
   ]
 }
