@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-23T17:41:29Z",
+  "generated_at": "2026-12-23T18:04:46Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -45,17 +45,9 @@
       "account_id": "paper_forts",
       "venue": "FORTS",
       "currency": "RUB",
-      "equity": "964394.1997376005",
-      "updated_utc": "2026-12-23T15:27:57.606629Z",
+      "equity": "963927.9238616005",
+      "updated_utc": "2026-12-23T17:47:56.356743Z",
       "positions": [
-        {
-          "position_id": "p_4398174a5c46",
-          "symbol": "GZH7",
-          "side": "long",
-          "qty": "25.0",
-          "avg_px": "9573.0",
-          "stop_px": "9533.8956465"
-        },
         {
           "position_id": "p_baab0c267cdf",
           "symbol": "SiH7",
@@ -63,6 +55,14 @@
           "qty": "1.0",
           "avg_px": "83514.0",
           "stop_px": "83763.38625"
+        },
+        {
+          "position_id": "p_c2ed4dc1f3b0",
+          "symbol": "SRH7",
+          "side": "long",
+          "qty": "8.0",
+          "avg_px": "28260.0",
+          "stop_px": "28188.85125"
         }
       ],
       "seed": "1000000"
@@ -84,7 +84,7 @@
       "seed": "10000",
       "equity": "10008.828670900559",
       "cash": "57.46867680129253",
-      "updated_utc": "2026-12-23T17:40:02Z",
+      "updated_utc": "2026-12-23T18:00:00Z",
       "positions": [
         {
           "symbol": "AAPL",
@@ -872,20 +872,20 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "357194.1639167581",
-      "cash": "1.067516758033861",
-      "updated_utc": "2026-12-23T17:02:07Z",
+      "equity": "356201.6174104541",
+      "cash": "1.9806104540256833",
+      "updated_utc": "2026-12-23T18:02:12Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
-          "qty": "110",
-          "avg_px": "1524.3"
+          "qty": "109",
+          "avg_px": "1535.2"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "165031",
+          "qty": "164572",
           "avg_px": "2.1644"
         }
       ],
@@ -5049,6 +5049,10 @@
         {
           "t": "2026-12-23T19:00:00",
           "equity": "357194.16"
+        },
+        {
+          "t": "2026-12-23T20:00:00",
+          "equity": "356201.62"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан. На биржу ордера не идут.",
@@ -5057,7 +5061,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-23",
-      "pct_return": 19.06472130558603
+      "pct_return": 18.73387247015137
     },
     {
       "bot_id": "cny_mom_h360",
@@ -13932,7 +13936,7 @@
       "seed": "1000000",
       "equity": "1017432.96",
       "cash": "11405.25",
-      "updated_utc": "2026-12-23T17:24:08Z",
+      "updated_utc": "2026-12-23T17:42:10Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -16580,7 +16584,7 @@
       "seed": "1000000",
       "equity": "1004636.87",
       "cash": "4352.42",
-      "updated_utc": "2026-12-23T17:26:24Z",
+      "updated_utc": "2026-12-23T17:44:20Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -17827,7 +17831,7 @@
       "seed": "1000000",
       "equity": "996182.38",
       "cash": "7384.45",
-      "updated_utc": "2026-12-23T17:28:49Z",
+      "updated_utc": "2026-12-23T17:47:07Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -18342,7 +18346,7 @@
       "initial_equity": "300000",
       "equity": "294867.72",
       "cash": "294867.72",
-      "updated_utc": "2026-12-23T17:02:04Z",
+      "updated_utc": "2026-12-23T18:02:11Z",
       "positions": [
         {
           "symbol": "CNYRUBF",
@@ -18492,7 +18496,7 @@
           "equity": 294867.72
         },
         {
-          "t": "2026-12-23T17:02:04Z",
+          "t": "2026-12-23T18:02:11Z",
           "equity": 294867.72
         }
       ],
