@@ -361,7 +361,7 @@ export default function StrategyPage({
       </button>
       <header>
         <h1>{pageTitle}</h1>
-        {pageTitle !== botId && !isMoexCurvesCarrySat(botId) ? (
+        {pageTitle !== botId && !isMoexCurvesCarrySat(botId) && !isMoexComonPaper(botId) ? (
           <p className="strategy-title">{botId}</p>
         ) : null}
         {pageTitle === botId && passport.title !== botId ? (

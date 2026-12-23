@@ -155,20 +155,20 @@ export const MOEX_CURVES_CARRY_LOGIC =
 export const MOEX_COMON_P1_BOT_ID = "moex_comon_p1";
 export const MOEX_COMON_P1_ACCOUNT_ID = "moex_comon_p1";
 export const MOEX_COMON_P1_SERIES_KEY = `${MOEX_COMON_P1_BOT_ID}::${MOEX_COMON_P1_ACCOUNT_ID}`;
-export const MOEX_COMON_P1_TITLE = "MOEX Comon P1 · неквал 1.0×";
+export const MOEX_COMON_P1_TITLE = "Комон Ансамбль трендов 1× (неквал)";
 export const MOEX_COMON_P1_CANON_ID = "MOEX_Comon_P1_NonQual_1x";
 export const MOEX_COMON_P1_CURRENCY = "RUB";
 export const MOEX_COMON_P1_LOGIC =
-  "Бумага. MOEX Comon P1, неквал, плечо 1.0×, старт 1 000 000 ₽. Слот 11:00 МСК. Главное эквити — NAV с LQDT. AUM 100 млн ₽ — режим ёмкости Comon, не банк карточки. На биржу ордера не идут.";
+  "Бумага. Комон Ансамбль трендов 1× (неквал), плечо 1.0×, старт 1 000 000 ₽. Слот 11:00 МСК. Главное эквити — NAV с LQDT. AUM 100 млн ₽ — режим ёмкости Comon, не банк карточки. На биржу ордера не идут.";
 
 export const MOEX_COMON_P3_BOT_ID = "moex_comon_p3";
 export const MOEX_COMON_P3_ACCOUNT_ID = "moex_comon_p3";
 export const MOEX_COMON_P3_SERIES_KEY = `${MOEX_COMON_P3_BOT_ID}::${MOEX_COMON_P3_ACCOUNT_ID}`;
-export const MOEX_COMON_P3_TITLE = "MOEX Comon P3 · квал 1.5×";
+export const MOEX_COMON_P3_TITLE = "Комон Ансамбль трендов 1.5× (квал)";
 export const MOEX_COMON_P3_CANON_ID = "MOEX_Comon_P3_Qual_15x";
 export const MOEX_COMON_P3_CURRENCY = "RUB";
 export const MOEX_COMON_P3_LOGIC =
-  "Бумага. MOEX Comon P3, квал, плечо 1.5×, старт 1 000 000 ₽. Слоты 11:00 и 17:00 МСК, утро — только первый транш TWAP. Главное эквити — NAV с LQDT. AUM 300 млн ₽ — режим ёмкости Comon, не банк карточки. На биржу ордера не идут.";
+  "Бумага. Комон Ансамбль трендов 1.5× (квал), плечо 1.5×, старт 1 000 000 ₽. Слоты 11:00 и 17:00 МСК, утро — только первый транш TWAP. Главное эквити — NAV с LQDT. AUM 300 млн ₽ — режим ёмкости Comon, не банк карточки. На биржу ордера не идут.";
 
 export const MOEX_COMON_PAPER_ACCOUNTS = [
   {
@@ -591,16 +591,8 @@ export function cardTitle(account) {
       ? MOEX_CURVES_CARRY_TITLE
       : title;
   }
-  if (isMoexComonP1(account)) {
-    return title === MOEX_COMON_P1_ACCOUNT_ID || title === MOEX_COMON_P1_BOT_ID
-      ? MOEX_COMON_P1_TITLE
-      : title;
-  }
-  if (isMoexComonP3(account)) {
-    return title === MOEX_COMON_P3_ACCOUNT_ID || title === MOEX_COMON_P3_BOT_ID
-      ? MOEX_COMON_P3_TITLE
-      : title;
-  }
+  if (isMoexComonP1(account)) return MOEX_COMON_P1_TITLE;
+  if (isMoexComonP3(account)) return MOEX_COMON_P3_TITLE;
   return title;
 }
 

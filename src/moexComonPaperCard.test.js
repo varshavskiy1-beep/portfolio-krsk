@@ -9,6 +9,7 @@ import {
   formatMoexComonPaperMark,
   hasMoexComonPaperAccountLine,
   moexComonPaperBookEquity,
+  moexComonPaperDescription,
   moexComonPaperEquityLine,
   moexComonPaperFromStartPctLine,
   moexComonPaperHistoryPoints,
@@ -117,15 +118,35 @@ test("identifiers: two separate paper cards, RUB, titles, canon ids", () => {
   assert.equal(MOEX_COMON_P1_BOT_ID, "moex_comon_p1");
   assert.equal(MOEX_COMON_P1_ACCOUNT_ID, "moex_comon_p1");
   assert.equal(MOEX_COMON_P1_CANON_ID, "MOEX_Comon_P1_NonQual_1x");
-  assert.equal(MOEX_COMON_P1_TITLE, "MOEX Comon P1 · неквал 1.0×");
+  assert.equal(MOEX_COMON_P1_TITLE, "Комон Ансамбль трендов 1× (неквал)");
   assert.equal(MOEX_COMON_P3_BOT_ID, "moex_comon_p3");
   assert.equal(MOEX_COMON_P3_ACCOUNT_ID, "moex_comon_p3");
   assert.equal(MOEX_COMON_P3_CANON_ID, "MOEX_Comon_P3_Qual_15x");
-  assert.equal(MOEX_COMON_P3_TITLE, "MOEX Comon P3 · квал 1.5×");
+  assert.equal(MOEX_COMON_P3_TITLE, "Комон Ансамбль трендов 1.5× (квал)");
   assert.equal(cardTitle({ bot_id: MOEX_COMON_P1_BOT_ID, account_id: MOEX_COMON_P1_ACCOUNT_ID }), MOEX_COMON_P1_TITLE);
   assert.equal(cardTitle({ bot_id: MOEX_COMON_P3_BOT_ID, account_id: MOEX_COMON_P3_ACCOUNT_ID }), MOEX_COMON_P3_TITLE);
   assert.equal(chipLabel(MOEX_COMON_P1_BOT_ID), MOEX_COMON_P1_TITLE);
   assert.equal(chipLabel(MOEX_COMON_P3_BOT_ID), MOEX_COMON_P3_TITLE);
+  assert.equal(
+    cardTitle({
+      bot_id: MOEX_COMON_P1_BOT_ID,
+      account_id: MOEX_COMON_P1_ACCOUNT_ID,
+      display_name: "MOEX Comon P1 · неквал 1.0×",
+    }),
+    MOEX_COMON_P1_TITLE,
+  );
+  assert.equal(
+    cardTitle({
+      bot_id: MOEX_COMON_P3_BOT_ID,
+      account_id: MOEX_COMON_P3_ACCOUNT_ID,
+      display_name: "MOEX Comon P3 · квал 1.5×",
+    }),
+    MOEX_COMON_P3_TITLE,
+  );
+  assert.doesNotMatch(cardTitle({ bot_id: MOEX_COMON_P1_BOT_ID, account_id: MOEX_COMON_P1_ACCOUNT_ID }), /MOEX Comon P1/);
+  assert.doesNotMatch(cardTitle({ bot_id: MOEX_COMON_P3_BOT_ID, account_id: MOEX_COMON_P3_ACCOUNT_ID }), /MOEX Comon P3/);
+  assert.doesNotMatch(chipLabel(MOEX_COMON_P1_BOT_ID), /MOEX Comon P1 · неквал/);
+  assert.doesNotMatch(chipLabel(MOEX_COMON_P3_BOT_ID), /MOEX Comon P3 · квал/);
   assert.equal(isMoexComonP1(P1_BOOK), true);
   assert.equal(isMoexComonP3(P1_BOOK), false);
   assert.equal(isMoexComonP3(P3_BOOK), true);
@@ -270,12 +291,28 @@ test("authored passports validate with 0 errors and never say seed", () => {
     assert.match(text, /1 000 000/);
     assert.match(text, /NAV с LQDT/);
     assert.match(text, /нет данных/);
+    assert.doesNotMatch(text, /MOEX Comon P1 · неквал 1\.0×|MOEX Comon P3 · квал 1\.5×/);
     assert.doesNotMatch(text, /rf_conservative_comon.*=|office_signals_comon_cny.*=/);
   }
   const p1 = getPassport(MOEX_COMON_P1_BOT_ID, "", { bot_id: MOEX_COMON_P1_BOT_ID, no_data: true });
   assert.equal(p1.parameters.find((r) => r.name === "Начальный капитал").value, "нет данных");
   const live = getPassport(MOEX_COMON_P1_BOT_ID, "", P1_BOOK);
   assert.match(live.parameters.find((r) => r.name === "Начальный капитал").value, /1\s?000\s?000/);
+  assert.equal(getPassport(MOEX_COMON_P1_BOT_ID).title, MOEX_COMON_P1_TITLE);
+  assert.equal(getPassport(MOEX_COMON_P3_BOT_ID).title, MOEX_COMON_P3_TITLE);
+});
+
+test("feed note with old visible name is rewritten; contract ids stay", () => {
+  const shown = moexComonPaperDescription({
+    ...P1_BOOK,
+    note: "Бумага. MOEX Comon P1 · неквал 1.0×, старт 1 000 000 RUB.",
+  });
+  assert.match(shown, /Комон Ансамбль трендов 1× \(неквал\)/);
+  assert.doesNotMatch(shown, /MOEX Comon P1 · неквал 1\.0×/);
+  assert.equal(P1_BOOK.bot_id, "moex_comon_p1");
+  assert.equal(P1_BOOK.account_id, "moex_comon_p1");
+  assert.equal(P1_BOOK.canonical_id, "MOEX_Comon_P1_NonQual_1x");
+  assert.equal(parsePortalHash("#/s/moex_comon_p1").botId, "moex_comon_p1");
 });
 
 test("bundled latest.json still has no P1/P3 objects; shells stay нет данных", () => {
