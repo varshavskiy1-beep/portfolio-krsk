@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-23T06:02:01Z",
+  "generated_at": "2026-12-23T06:10:06Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -38,7 +38,16 @@
       "currency": "RUB",
       "equity": "970206.6240139205",
       "updated_utc": "2026-12-23T00:00:05.655639Z",
-      "positions": [],
+      "positions": [
+        {
+          "position_id": "p_8ce6e610465c",
+          "symbol": "GZH7",
+          "side": "long",
+          "qty": "25.0",
+          "avg_px": "9445.0",
+          "stop_px": "9394.341282"
+        }
+      ],
       "seed": "1000000"
     },
     {
@@ -846,21 +855,21 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "354888.434522814",
-      "cash": "1.6706228140295707",
-      "updated_utc": "2026-12-23T05:02:12Z",
+      "equity": "355214.51204613404",
+      "cash": "1.8416461340295314",
+      "updated_utc": "2026-12-23T06:02:06Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
-          "qty": "107",
-          "avg_px": "1550.0"
+          "qty": "108",
+          "avg_px": "1546.5"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "163973",
-          "avg_px": "2.1643"
+          "qty": "164116",
+          "avg_px": "2.1644"
         }
       ],
       "history": [
@@ -4975,6 +4984,10 @@
         {
           "t": "2026-12-23T07:00:00",
           "equity": "354888.43"
+        },
+        {
+          "t": "2026-12-23T08:00:00",
+          "equity": "355214.51"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан. На биржу ордера не идут.",
@@ -4983,7 +4996,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-23",
-      "pct_return": 18.296144840938
+      "pct_return": 18.404837348711347
     },
     {
       "bot_id": "cny_mom_h360",
