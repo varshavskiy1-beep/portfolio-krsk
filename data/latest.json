@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-23T09:56:15Z",
+  "generated_at": "2026-12-23T10:10:40Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -872,20 +872,20 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "355262.33107207005",
-      "cash": "2.0438720700213935",
-      "updated_utc": "2026-12-23T09:02:06Z",
+      "equity": "355432.15459207003",
+      "cash": "0.8797920700295094",
+      "updated_utc": "2026-12-23T10:02:07Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
           "qty": "108",
-          "avg_px": "1545.9"
+          "avg_px": "1544.0"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "164138",
+          "qty": "164217",
           "avg_px": "2.1644"
         }
       ],
@@ -5017,6 +5017,10 @@
         {
           "t": "2026-12-23T11:00:00",
           "equity": "355262.33"
+        },
+        {
+          "t": "2026-12-23T12:00:00",
+          "equity": "355432.15"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан. На биржу ордера не идут.",
@@ -5025,7 +5029,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-23",
-      "pct_return": 18.42077702402336
+      "pct_return": 18.47738486402335
     },
     {
       "bot_id": "cny_mom_h360",
@@ -18090,7 +18094,7 @@
       "initial_equity": "300000",
       "equity": "294867.72",
       "cash": "294867.72",
-      "updated_utc": "2026-12-23T09:02:05Z",
+      "updated_utc": "2026-12-23T10:02:07Z",
       "positions": [
         {
           "symbol": "CNYRUBF",
@@ -18173,6 +18177,176 @@
       "note": "Бумага. «DC Lab CNYRUBF» (DC_LAB_H1_CNYRUBF_D20_L25), старт 300000 RUB. H1 сигнал / D1 канал Donchian20, плечо ~2,5×, FORTS CNYRUBF. На биржу ордера не идут.",
       "as_of": "2026-12-23",
       "regime": "LONG"
+    },
+    {
+      "bot_id": "moex_comon_p1",
+      "account_id": "moex_comon_p1",
+      "canonical_id": "MOEX_Comon_P1_NonQual_1x",
+      "currency": "RUB",
+      "seed": "1000000",
+      "initial_equity": "1000000",
+      "equity": "1000155.70",
+      "nav_pure_rub": "999751.70",
+      "nav_lqdt_rub": "1000155.70",
+      "cash": null,
+      "updated_utc": "2026-12-23T09:21:33Z",
+      "positions": [
+        {
+          "symbol": "USDRUBF",
+          "side": "long",
+          "qty": "2",
+          "mark": "82.62",
+          "avg_px": "82.62"
+        },
+        {
+          "symbol": "IMOEXF",
+          "side": "short",
+          "qty": "9",
+          "mark": "2153",
+          "avg_px": "2153"
+        },
+        {
+          "symbol": "RGBIF",
+          "side": "short",
+          "qty": "20",
+          "mark": "108.02",
+          "avg_px": "108.02"
+        },
+        {
+          "symbol": "SRH7",
+          "side": "short",
+          "qty": "6",
+          "mark": "28012",
+          "avg_px": "28012"
+        },
+        {
+          "symbol": "GZH7",
+          "side": "short",
+          "qty": "8",
+          "mark": "9316",
+          "avg_px": "9316"
+        },
+        {
+          "symbol": "VBH7",
+          "side": "short",
+          "qty": "10",
+          "mark": "5303",
+          "avg_px": "5303"
+        }
+      ],
+      "history": [
+        {
+          "t": "2026-12-23T09:20:33Z",
+          "equity": "1000000.00",
+          "nav_lqdt_rub": "1000000.00"
+        },
+        {
+          "t": "2026-12-23T09:21:33Z",
+          "equity": "1000155.70",
+          "nav_lqdt_rub": "1000155.70"
+        }
+      ],
+      "equity_curve": [
+        {
+          "t": "2026-12-23T09:20:33Z",
+          "equity": "1000000.00",
+          "nav_lqdt_rub": "1000000.00",
+          "nav_pure_rub": "1000000.00"
+        },
+        {
+          "t": "2026-12-23T09:21:33Z",
+          "equity": "1000155.70",
+          "nav_lqdt_rub": "1000155.70",
+          "nav_pure_rub": "999751.70"
+        }
+      ],
+      "note": "Бумага. «Комон Ансамбль трендов 1× (неквал)», плечо 1.0×, старт 1 000 000 RUB. Слот 11:00 МСК. Главное эквити — NAV с LQDT. AUM 100 млн ₽ — режим ёмкости Comon, не банк карточки. На биржу ордера не идут.",
+      "as_of": "2026-12-23"
+    },
+    {
+      "bot_id": "moex_comon_p3",
+      "account_id": "moex_comon_p3",
+      "canonical_id": "MOEX_Comon_P3_Qual_15x",
+      "currency": "RUB",
+      "seed": "1000000",
+      "initial_equity": "1000000",
+      "equity": "999783.27",
+      "nav_pure_rub": "999783.27",
+      "nav_lqdt_rub": "999783.27",
+      "cash": null,
+      "updated_utc": "2026-12-23T09:22:06Z",
+      "positions": [
+        {
+          "symbol": "USDRUBF",
+          "side": "long",
+          "qty": "1",
+          "mark": "82.62",
+          "avg_px": "82.62"
+        },
+        {
+          "symbol": "IMOEXF",
+          "side": "short",
+          "qty": "9",
+          "mark": "2153",
+          "avg_px": "2153"
+        },
+        {
+          "symbol": "RGBIF",
+          "side": "short",
+          "qty": "16",
+          "mark": "108.02",
+          "avg_px": "108.02"
+        },
+        {
+          "symbol": "SRH7",
+          "side": "short",
+          "qty": "6",
+          "mark": "28012",
+          "avg_px": "28012"
+        },
+        {
+          "symbol": "GZH7",
+          "side": "short",
+          "qty": "7",
+          "mark": "9316",
+          "avg_px": "9316"
+        },
+        {
+          "symbol": "VBH7",
+          "side": "short",
+          "qty": "9",
+          "mark": "5303",
+          "avg_px": "5303"
+        }
+      ],
+      "history": [
+        {
+          "t": "2026-12-23T09:21:06Z",
+          "equity": "1000000.00",
+          "nav_lqdt_rub": "1000000.00"
+        },
+        {
+          "t": "2026-12-23T09:22:06Z",
+          "equity": "999783.27",
+          "nav_lqdt_rub": "999783.27"
+        }
+      ],
+      "equity_curve": [
+        {
+          "t": "2026-12-23T09:21:06Z",
+          "equity": "1000000.00",
+          "nav_lqdt_rub": "1000000.00",
+          "nav_pure_rub": "1000000.00"
+        },
+        {
+          "t": "2026-12-23T09:22:06Z",
+          "equity": "999783.27",
+          "nav_lqdt_rub": "999783.27",
+          "nav_pure_rub": "999783.27"
+        }
+      ],
+      "note": "Бумага. «Комон Ансамбль трендов 1.5× (квал)», плечо 1.5×, старт 1 000 000 RUB. Слоты 11:00 и 17:00 МСК, утро — только первый транш TWAP. Главное эквити — NAV с LQDT. AUM 300 млн ₽ — режим ёмкости Comon, не банк карточки. На биржу ордера не идут.",
+      "as_of": "2026-12-23"
     }
   ],
   "manifest": [
@@ -18255,6 +18429,14 @@
     {
       "bot_id": "dc_lab_cnyrubf",
       "logic": "РФ, бумага, старт 300 000 ₽. «DC Lab CNYRUBF» (DC_LAB_H1_CNYRUBF_D20_L25): FORTS CNYRUBF, сигнал H1 / канал D1 Donchian20, long+short, плечо ~2,5×, ATR-выход + hard stop. На биржу ордера не идут."
+    },
+    {
+      "bot_id": "moex_comon_p1",
+      "logic": "РФ, бумага, старт 1 000 000 ₽. «Комон Ансамбль трендов 1× (неквал)»: MOEX фьючерсы, слот 11:00 МСК, главное эквити — NAV с LQDT. На биржу ордера не идут."
+    },
+    {
+      "bot_id": "moex_comon_p3",
+      "logic": "РФ, бумага, старт 1 000 000 ₽. «Комон Ансамбль трендов 1.5× (квал)»: MOEX фьючерсы, слоты 11:00 и 17:00 МСК, главное эквити — NAV с LQDT. На биржу ордера не идут."
     }
   ]
 }
