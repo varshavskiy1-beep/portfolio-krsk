@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-23T07:33:02Z",
+  "generated_at": "2026-12-23T07:42:07Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -28,7 +28,16 @@
       "currency": "RUB",
       "equity": "909176.8550730103",
       "updated_utc": "2026-12-23T00:00:05.653741Z",
-      "positions": [],
+      "positions": [
+        {
+          "position_id": "p_6e582f371fc8",
+          "symbol": "ROSN",
+          "side": "short",
+          "qty": "739.0",
+          "avg_px": "307.34625",
+          "stop_px": "308.2436875"
+        }
+      ],
       "seed": "1000000"
     },
     {
@@ -11176,18 +11185,18 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1041235.25",
-      "cash": "-1286.23",
-      "updated_utc": "2026-12-23T07:22:14Z",
+      "equity": "1041233.48",
+      "cash": "626.64",
+      "updated_utc": "2026-12-23T07:40:19Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
           "secid": "SU26232RMFS7",
           "code": "OFZ",
           "side": "long",
-          "qty": "1089",
-          "signed_qty": 1089,
-          "value_rub": 1042521.48,
+          "qty": "1087",
+          "signed_qty": 1087,
+          "value_rub": 1040606.84,
           "status": "ok",
           "avg_px": "957.32",
           "mark": "957.32"
@@ -12489,6 +12498,10 @@
         {
           "t": "2026-12-23T07:00:00Z",
           "equity": 1041235.25
+        },
+        {
+          "t": "2026-12-23T07:40:19Z",
+          "equity": 1041233.48
         }
       ],
       "equity_curve": [
@@ -13735,15 +13748,19 @@
         {
           "t": "2026-12-23T07:00:00Z",
           "equity": "1041235.25"
+        },
+        {
+          "t": "2026-12-23T07:40:19Z",
+          "equity": "1041233.48"
         }
       ],
       "note": "Бумага. «Кватро-360 Ставка и Крипта» (CR, IMOEXF, GLDRUBF, EH под 100% залог ближних ОФЗ <= 1 г.), старт 1 000 000 RUB. На биржу ордера не идут.",
       "seed_capital": 1000000,
-      "cash_rub": -1286.23,
+      "cash_rub": 626.64,
       "ofz_secid": "SU26232RMFS7",
-      "ofz_qty": 1089,
-      "ofz_value_rub": 1042521.48,
-      "pct_return": 4.1235,
+      "ofz_qty": 1087,
+      "ofz_value_rub": 1040606.84,
+      "pct_return": 4.1233,
       "as_of": "2026-12-23",
       "go_used_rub": 171937.73,
       "go_pct": 16.51,
