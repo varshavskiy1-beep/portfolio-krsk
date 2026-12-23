@@ -40,6 +40,8 @@ const DISPLAYED = [
   "moex_curves_carry_sat_v1",
   "dc_lab_cnyrubf",
   "us_mma_cash_plus_v2",
+  "moex_comon_p1",
+  "moex_comon_p3",
 ];
 
 test("cycle_6040_paper stays on the dashboard; snapshot row is used when present", () => {

@@ -3,7 +3,12 @@
  * это стартовый / начальный капитал счёта. Поле JSON `seed` не трогаем.
  */
 
-import { MOEX_CURVES_CARRY_TITLE, MOEX_QUAD_360_OIL_TITLE } from "./strategyMeta.js";
+import {
+  MOEX_COMON_P1_TITLE,
+  MOEX_COMON_P3_TITLE,
+  MOEX_CURVES_CARRY_TITLE,
+  MOEX_QUAD_360_OIL_TITLE,
+} from "./strategyMeta.js";
 
 export function formatMoneyRu(n, currency) {
   if (n == null || Number.isNaN(n)) return "—";
@@ -86,6 +91,35 @@ export function rewriteCurvesCarryVisibleName(text) {
   return out.split(CURVES_TITLE_PLACEHOLDER).join(MOEX_CURVES_CARRY_TITLE);
 }
 
+const COMON_P1_TITLE_PLACEHOLDER = "\u0000COMON_P1_TITLE\u0000";
+const COMON_P3_TITLE_PLACEHOLDER = "\u0000COMON_P3_TITLE\u0000";
+const COMON_P1_FEED_NAME_LEGACY = [
+  "MOEX Comon P1 · неквал 1.0×",
+  "MOEX Comon P1",
+];
+const COMON_P3_FEED_NAME_LEGACY = [
+  "MOEX Comon P3 · квал 1.5×",
+  "MOEX Comon P3",
+];
+
+/** Старые имена P1/P3 из ленты → утверждённые видимые заголовки. JSON не меняем. */
+export function rewriteMoexComonPaperVisibleName(text) {
+  let out = String(text ?? "");
+  out = out.split(MOEX_COMON_P1_TITLE).join(COMON_P1_TITLE_PLACEHOLDER);
+  out = out.split(MOEX_COMON_P3_TITLE).join(COMON_P3_TITLE_PLACEHOLDER);
+  for (const legacy of COMON_P1_FEED_NAME_LEGACY) {
+    out = out.split(legacy).join(COMON_P1_TITLE_PLACEHOLDER);
+  }
+  for (const legacy of COMON_P3_FEED_NAME_LEGACY) {
+    out = out.split(legacy).join(COMON_P3_TITLE_PLACEHOLDER);
+  }
+  return out
+    .split(COMON_P1_TITLE_PLACEHOLDER)
+    .join(MOEX_COMON_P1_TITLE)
+    .split(COMON_P3_TITLE_PLACEHOLDER)
+    .join(MOEX_COMON_P3_TITLE);
+}
+
 /** Технические note из снимка: seed → «начальный капитал», без сырых id; валюта — по инструменту. */
 export function displayNote(note, account) {
   if (note == null || note === "") return "";
@@ -94,8 +128,10 @@ export function displayNote(note, account) {
     .replace(/\bmir_caps\b/gi, "")
     .replace(/\s{2,}/g, " ")
     .trim();
-  return rewriteCurvesCarryVisibleName(
-    rewriteMoexQuad360OilVisibleName(rewriteAccountCurrencyCopy(cleaned, account)),
+  return rewriteMoexComonPaperVisibleName(
+    rewriteCurvesCarryVisibleName(
+      rewriteMoexQuad360OilVisibleName(rewriteAccountCurrencyCopy(cleaned, account)),
+    ),
   );
 }
 

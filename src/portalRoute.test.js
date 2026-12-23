@@ -30,6 +30,8 @@ test("hash #/s/forts_adr_adaptive is a blocked strategy route", () => {
   assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/moex_quad_360_oil_v1")), false);
   assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/moex_curves_carry_sat_v1")), false);
   assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/dc_lab_cnyrubf")), false);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/moex_comon_p1")), false);
+  assert.equal(isBlockedStrategyRoute(parsePortalHash("#/s/moex_comon_p3")), false);
 });
 
 test("hash #/s/pump_radar and #/s/forts_adr_static are blocked strategy routes", () => {

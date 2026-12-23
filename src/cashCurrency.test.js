@@ -279,6 +279,16 @@ test("dc_lab_cnyrubf is always RUB and never remapped to USD/USDT", () => {
   );
 });
 
+test("moex comon paper P1/P3 books are always RUB and never remapped to USD/USDT", () => {
+  for (const row of [
+    { bot_id: "moex_comon_p1", account_id: "moex_comon_p1" },
+    { bot_id: "moex_comon_p3", account_id: "moex_comon_p3" },
+  ]) {
+    assert.equal(canonicalCurrency({ ...row, currency: "USD" }), "RUB");
+    assert.equal(canonicalCurrency({ ...row, venue: "US_EQ", currency: "USDT" }), "RUB");
+  }
+});
+
 test("office signals comon cny is always RUB and never remapped to USD/USDT", () => {
   assert.equal(
     canonicalCurrency({

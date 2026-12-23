@@ -110,10 +110,10 @@ CODE_GO с 2023-10-02 по всем четырём счетам, раньше �
 
 ## DC Lab CNYRUBF 2.5× (2026-12-23)
 
-Дневной paper forts-replay канона `DC_LAB_H1_CNYRUBF_D20_L25` на вечном фьючерсе MOEX FORTS `CNYRUBF`. `CODE_SHA = fbe93e548de784405fa55a6abfa9aae0276ee660` (WORK PR #819). Окно `2022-05-01…2026-12-22`, 1178 точек (seed 2022-05-01 + 1177 торг. дней ISS), старт 300 000 ₽. L=2.5× (потолок 3.0×), Donchian D1/H1 `days=20`, `hard=3.2%`, трейлинг `arm=3.0%` / `dailyATR(14)×1.0`, издержки `12 bps RT` + фактический `SWAPRATE` MOEX. Метрики: trades=63, mc=0, final=1 955 412,87 ₽, CAGR 49,84%, MaxDD −28,01%. Шов с живой бумагой с 2026-12-01 (`GAP_DAYS=7`): CSV — префикс до `firstPaperDate`. `latest.json` / `history.json` не правились.
+Дневной paper forts-replay канона `DC_LAB_H1_CNYRUBF_D20_L25` на вечном фьючерсе MOEX FORTS `CNYRUBF`. `CODE_SHA = fbe93e548de784405fa55a6abfa9aae0276ee660` (WORK PR #819). Окно `2022-05-01…2026-12-22`, 1178 торговых дней, старт 300 000 ₽. L=2.5× (потолок 3.0×), Donchian D1/H1 `days=20`, `hard=3.2%`, трейлинг `arm=3.0%` / `dailyATR(14)×1.0`, издержки `12 bps RT` + фактический `SWAPRATE` MOEX. Метрики: trades=63, mc=0, final=1 955 412,87 ₽, CAGR 49,84%, MaxDD −28,01%. Шов с живой бумагой с 2026-12-01 (`GAP_DAYS=7`): CSV — префикс до `firstPaperDate`. `latest.json` / `history.json` не правились.
 
 | key | валюта/старт | период | шов | источник | IS/WF | издержки | csv sha256 |
 |---|---|---|---|---|---|---|---|
-| dc_lab_cnyrubf::dc_lab_cnyrubf | RUB 300 000 | 2022-05-01…2026-12-22 (1178) | до 2026-12-01 | WORK@fbe93e54 paper forts replay | IS (`backtest_in_sample_replay`) | 12 б.п. RT + SWAPRATE MOEX | 3ade0424ca2784c47ae1934554f27653fdc35816b28eb8f47c4cac59e4042b88 |
+| dc_lab_cnyrubf::dc_lab_cnyrubf | RUB 300 000 | 2022-05-01…2026-12-22 (1178) | до 2026-12-01 | WORK@fbe93e54 paper forts replay | IS (`backtest_in_sample_replay`) | 12 б.п. RT + SWAPRATE MOEX | d40e89feb82c5ec0114a01eb3d5f62545ee6230092a0103e84f0531ada7040dd |
 
 Файл: `dc_lab_cnyrubf__dc_lab_cnyrubf.csv`.

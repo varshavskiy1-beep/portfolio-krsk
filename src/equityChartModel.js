@@ -7,6 +7,7 @@ import { cnyChartUnix, cnyFullHistoryPoints, cnyPointsHaveMixedClocks } from "./
 import { ethOkxHistoryPoints } from "./ethOkxCard.js";
 import { PCT_BASE_FROM_FIRST_POINT } from "./feedValidate.js";
 import { filterResetPoints, seriesKey } from "./historyReset.js";
+import { moexComonPaperHistoryPoints } from "./moexComonPaperCard.js";
 import { moexMulti360HistoryPoints } from "./moexMulti360Card.js";
 import { officeSignalsHistoryPoints } from "./officeSignalsComonCnyCard.js";
 import { rateCycleHistoryPoints } from "./rateCycleCard.js";
@@ -14,6 +15,7 @@ import {
   hasAccountData,
   isCnyMomH360,
   isEthOkxMoex,
+  isMoexComonPaper,
   isMoexMulti360,
   isOfficeSignalsComonCny,
   isRfBondsRateCycle,
@@ -153,6 +155,7 @@ export function resolveEquityPoints(account, history) {
   if (isEthOkxMoex(account)) return ethOkxHistoryPoints(account);
   if (isOfficeSignalsComonCny(account)) return officeSignalsHistoryPoints(account);
   if (isMoexMulti360(account)) return moexMulti360HistoryPoints(account, history);
+  if (isMoexComonPaper(account)) return moexComonPaperHistoryPoints(account, history);
   if (!hasAccountData(account)) return [];
   let points = [];
   if (Array.isArray(account.equity) && account.equity.length) {
