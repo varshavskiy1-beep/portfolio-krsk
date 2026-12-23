@@ -148,6 +148,50 @@ export const MOEX_CURVES_CARRY_LOGIC =
   "MOEX FORTS ЕДП, 4 рукава (NGM carry, GOLDM BFLY, RF_CS_DIV 3L/3S, UCNY carry×DXY60) под 100% залог ближних ОФЗ ≤ 1 г., старт 1 000 000 ₽. На биржу ордера не идут.";
 
 /**
+ * Бумажные счета MOEX Comon P1 / P3. Две отдельные карточки.
+ * Стартовый банк 1 000 000 ₽. AUM 100 / 300 млн ₽ — режим ёмкости, не банк карточки.
+ * Пока id нет в accounts[] — «нет данных».
+ */
+export const MOEX_COMON_P1_BOT_ID = "moex_comon_p1";
+export const MOEX_COMON_P1_ACCOUNT_ID = "moex_comon_p1";
+export const MOEX_COMON_P1_SERIES_KEY = `${MOEX_COMON_P1_BOT_ID}::${MOEX_COMON_P1_ACCOUNT_ID}`;
+export const MOEX_COMON_P1_TITLE = "MOEX Comon P1 · неквал 1.0×";
+export const MOEX_COMON_P1_CANON_ID = "MOEX_Comon_P1_NonQual_1x";
+export const MOEX_COMON_P1_CURRENCY = "RUB";
+export const MOEX_COMON_P1_LOGIC =
+  "Бумага. MOEX Comon P1, неквал, плечо 1.0×, старт 1 000 000 ₽. Слот 11:00 МСК. Главное эквити — NAV с LQDT. AUM 100 млн ₽ — режим ёмкости Comon, не банк карточки. На биржу ордера не идут.";
+
+export const MOEX_COMON_P3_BOT_ID = "moex_comon_p3";
+export const MOEX_COMON_P3_ACCOUNT_ID = "moex_comon_p3";
+export const MOEX_COMON_P3_SERIES_KEY = `${MOEX_COMON_P3_BOT_ID}::${MOEX_COMON_P3_ACCOUNT_ID}`;
+export const MOEX_COMON_P3_TITLE = "MOEX Comon P3 · квал 1.5×";
+export const MOEX_COMON_P3_CANON_ID = "MOEX_Comon_P3_Qual_15x";
+export const MOEX_COMON_P3_CURRENCY = "RUB";
+export const MOEX_COMON_P3_LOGIC =
+  "Бумага. MOEX Comon P3, квал, плечо 1.5×, старт 1 000 000 ₽. Слоты 11:00 и 17:00 МСК, утро — только первый транш TWAP. Главное эквити — NAV с LQDT. AUM 300 млн ₽ — режим ёмкости Comon, не банк карточки. На биржу ордера не идут.";
+
+export const MOEX_COMON_PAPER_ACCOUNTS = [
+  {
+    bot_id: MOEX_COMON_P1_BOT_ID,
+    account_id: MOEX_COMON_P1_ACCOUNT_ID,
+    canonical_id: MOEX_COMON_P1_CANON_ID,
+    title: MOEX_COMON_P1_TITLE,
+    subtitle: MOEX_COMON_P1_LOGIC,
+    leverageBadge: "плечо 1.0×",
+    currency: MOEX_COMON_P1_CURRENCY,
+  },
+  {
+    bot_id: MOEX_COMON_P3_BOT_ID,
+    account_id: MOEX_COMON_P3_ACCOUNT_ID,
+    canonical_id: MOEX_COMON_P3_CANON_ID,
+    title: MOEX_COMON_P3_TITLE,
+    subtitle: MOEX_COMON_P3_LOGIC,
+    leverageBadge: "плечо 1.5×",
+    currency: MOEX_COMON_P3_CURRENCY,
+  },
+];
+
+/**
  * Семейство бумажных счетов «Маяк». Четыре отдельные карточки.
  * Стартовый капитал не зашит: только поле seed из accounts[] снимка.
  */
@@ -268,6 +312,8 @@ export const BOT_TITLE = {
   [MOEX_TRIO_360_BOT_ID]: MOEX_TRIO_360_TITLE,
   [MOEX_QUAD_360_OIL_BOT_ID]: MOEX_QUAD_360_OIL_TITLE,
   [MOEX_CURVES_CARRY_BOT_ID]: MOEX_CURVES_CARRY_TITLE,
+  [MOEX_COMON_P1_BOT_ID]: MOEX_COMON_P1_TITLE,
+  [MOEX_COMON_P3_BOT_ID]: MOEX_COMON_P3_TITLE,
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((s) => [s.bot_id, s.title])),
 };
 
@@ -288,6 +334,10 @@ export const ACCOUNT_TITLE = {
   [MOEX_QUAD_360_OIL_BOT_ID]: MOEX_QUAD_360_OIL_TITLE,
   [MOEX_CURVES_CARRY_ACCOUNT_ID]: MOEX_CURVES_CARRY_TITLE,
   [MOEX_CURVES_CARRY_BOT_ID]: MOEX_CURVES_CARRY_TITLE,
+  [MOEX_COMON_P1_ACCOUNT_ID]: MOEX_COMON_P1_TITLE,
+  [MOEX_COMON_P1_BOT_ID]: MOEX_COMON_P1_TITLE,
+  [MOEX_COMON_P3_ACCOUNT_ID]: MOEX_COMON_P3_TITLE,
+  [MOEX_COMON_P3_BOT_ID]: MOEX_COMON_P3_TITLE,
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((s) => [s.account_id, s.title])),
 };
 
@@ -307,6 +357,8 @@ export const ACCOUNT_SUBTITLE = {
   [MOEX_TRIO_360_BOT_ID]: MOEX_TRIO_360_LOGIC,
   [MOEX_QUAD_360_OIL_BOT_ID]: MOEX_QUAD_360_OIL_LOGIC,
   [MOEX_CURVES_CARRY_BOT_ID]: MOEX_CURVES_CARRY_LOGIC,
+  [MOEX_COMON_P1_BOT_ID]: MOEX_COMON_P1_LOGIC,
+  [MOEX_COMON_P3_BOT_ID]: MOEX_COMON_P3_LOGIC,
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((s) => [s.bot_id, s.subtitle])),
 };
 
@@ -329,6 +381,10 @@ export const PAPER_NOT_LIVE_EXCLUDED = new Set([
   MOEX_QUAD_360_OIL_ACCOUNT_ID,
   MOEX_CURVES_CARRY_BOT_ID,
   MOEX_CURVES_CARRY_ACCOUNT_ID,
+  MOEX_COMON_P1_BOT_ID,
+  MOEX_COMON_P1_ACCOUNT_ID,
+  MOEX_COMON_P3_BOT_ID,
+  MOEX_COMON_P3_ACCOUNT_ID,
   ...MAYAK_BOT_IDS,
 ]);
 
@@ -403,6 +459,16 @@ export const PORTAL_SHELLS = [
     currency: US_MMA_CASH_PLUS_V2_CURRENCY,
     seed: "15000",
   },
+  {
+    bot_id: MOEX_COMON_P1_BOT_ID,
+    account_id: MOEX_COMON_P1_ACCOUNT_ID,
+    currency: MOEX_COMON_P1_CURRENCY,
+  },
+  {
+    bot_id: MOEX_COMON_P3_BOT_ID,
+    account_id: MOEX_COMON_P3_ACCOUNT_ID,
+    currency: MOEX_COMON_P3_CURRENCY,
+  },
 ];
 
 export function accountKey(a) {
@@ -446,6 +512,8 @@ export function displayTitle(account) {
   if (isMoexTrio360(account)) return MOEX_TRIO_360_TITLE;
   if (isMoexQuad360Oil(account)) return MOEX_QUAD_360_OIL_TITLE;
   if (isMoexCurvesCarrySat(account)) return MOEX_CURVES_CARRY_TITLE;
+  if (isMoexComonP1(account)) return MOEX_COMON_P1_TITLE;
+  if (isMoexComonP3(account)) return MOEX_COMON_P3_TITLE;
   return (
     ACCOUNT_TITLE[account.account_id] ||
     BOT_TITLE[account.bot_id] ||
@@ -523,6 +591,16 @@ export function cardTitle(account) {
       ? MOEX_CURVES_CARRY_TITLE
       : title;
   }
+  if (isMoexComonP1(account)) {
+    return title === MOEX_COMON_P1_ACCOUNT_ID || title === MOEX_COMON_P1_BOT_ID
+      ? MOEX_COMON_P1_TITLE
+      : title;
+  }
+  if (isMoexComonP3(account)) {
+    return title === MOEX_COMON_P3_ACCOUNT_ID || title === MOEX_COMON_P3_BOT_ID
+      ? MOEX_COMON_P3_TITLE
+      : title;
+  }
   return title;
 }
 
@@ -541,6 +619,8 @@ export function chipLabel(botId) {
   if (botId === MOEX_TRIO_360_BOT_ID) return MOEX_TRIO_360_TITLE;
   if (botId === MOEX_QUAD_360_OIL_BOT_ID) return MOEX_QUAD_360_OIL_TITLE;
   if (botId === MOEX_CURVES_CARRY_BOT_ID) return MOEX_CURVES_CARRY_TITLE;
+  if (botId === MOEX_COMON_P1_BOT_ID) return MOEX_COMON_P1_TITLE;
+  if (botId === MOEX_COMON_P3_BOT_ID) return MOEX_COMON_P3_TITLE;
   return BOT_TITLE[botId] || botId;
 }
 
@@ -581,6 +661,8 @@ export function accountSubtitle(account) {
   if (isMoexTrio360(account)) return ACCOUNT_SUBTITLE[MOEX_TRIO_360_BOT_ID];
   if (isMoexQuad360Oil(account)) return ACCOUNT_SUBTITLE[MOEX_QUAD_360_OIL_BOT_ID];
   if (isMoexCurvesCarrySat(account)) return ACCOUNT_SUBTITLE[MOEX_CURVES_CARRY_BOT_ID];
+  if (isMoexComonP1(account)) return ACCOUNT_SUBTITLE[MOEX_COMON_P1_BOT_ID];
+  if (isMoexComonP3(account)) return ACCOUNT_SUBTITLE[MOEX_COMON_P3_BOT_ID];
   return ACCOUNT_SUBTITLE[account.bot_id] || ACCOUNT_SUBTITLE[account.account_id] || "";
 }
 
@@ -619,6 +701,8 @@ export function cardSubtitle(account) {
   if (isMoexTrio360(account)) return ACCOUNT_SUBTITLE[MOEX_TRIO_360_BOT_ID];
   if (isMoexQuad360Oil(account)) return ACCOUNT_SUBTITLE[MOEX_QUAD_360_OIL_BOT_ID];
   if (isMoexCurvesCarrySat(account)) return ACCOUNT_SUBTITLE[MOEX_CURVES_CARRY_BOT_ID];
+  if (isMoexComonP1(account)) return ACCOUNT_SUBTITLE[MOEX_COMON_P1_BOT_ID];
+  if (isMoexComonP3(account)) return ACCOUNT_SUBTITLE[MOEX_COMON_P3_BOT_ID];
   return "";
 }
 
@@ -628,7 +712,7 @@ export function cardBlurb(account) {
 }
 
 export function leverageBadge(account) {
-  return mayakSpec(account)?.leverageBadge || null;
+  return mayakSpec(account)?.leverageBadge || moexComonPaperSpec(account)?.leverageBadge || null;
 }
 
 /** id счёта в бейджах для известных portal-ботов (не под заголовком). */
@@ -665,6 +749,8 @@ export function accountIdBadge(account) {
   if (isMoexTrio360(account)) return MOEX_TRIO_360_CANON_ID;
   if (isMoexQuad360Oil(account)) return MOEX_QUAD_360_OIL_CANON_ID;
   if (isMoexCurvesCarrySat(account)) return MOEX_CURVES_CARRY_CANON_ID;
+  if (isMoexComonP1(account)) return MOEX_COMON_P1_CANON_ID;
+  if (isMoexComonP3(account)) return MOEX_COMON_P3_CANON_ID;
   if (isKnownPortalBot(account.bot_id)) return account.account_id;
   return null;
 }
@@ -825,6 +911,50 @@ export function isMoexMulti360(accountOrId) {
   );
 }
 
+const MOEX_COMON_PAPER_BY_ID = new Map();
+for (const spec of MOEX_COMON_PAPER_ACCOUNTS) {
+  MOEX_COMON_PAPER_BY_ID.set(spec.bot_id, spec);
+  MOEX_COMON_PAPER_BY_ID.set(spec.account_id, spec);
+  MOEX_COMON_PAPER_BY_ID.set(spec.canonical_id, spec);
+}
+
+export function moexComonPaperSpec(accountOrId) {
+  if (accountOrId == null || accountOrId === "") return null;
+  if (typeof accountOrId === "string") return MOEX_COMON_PAPER_BY_ID.get(accountOrId) || null;
+  return (
+    MOEX_COMON_PAPER_BY_ID.get(accountOrId.bot_id) ||
+    MOEX_COMON_PAPER_BY_ID.get(accountOrId.account_id) ||
+    MOEX_COMON_PAPER_BY_ID.get(accountOrId.canonical_id) ||
+    null
+  );
+}
+
+export function isMoexComonP1(accountOrId) {
+  return moexComonPaperSpec(accountOrId)?.bot_id === MOEX_COMON_P1_BOT_ID;
+}
+
+export function isMoexComonP3(accountOrId) {
+  return moexComonPaperSpec(accountOrId)?.bot_id === MOEX_COMON_P3_BOT_ID;
+}
+
+export function isMoexComonPaper(accountOrId) {
+  return Boolean(moexComonPaperSpec(accountOrId));
+}
+
+/**
+ * Главное эквити карточки — NAV с LQDT. Поле equity снимка не используем,
+ * если есть nav_lqdt_rub. Стартовый банк вместо эквити не подставляем.
+ */
+export function withMoexComonPaperAliases(account) {
+  if (!account || !isMoexComonPaper(account)) return account;
+  const next = { ...account };
+  if (account.nav_lqdt_rub != null && account.nav_lqdt_rub !== "") {
+    next.equity = account.nav_lqdt_rub;
+  }
+  if (next.currency == null || next.currency === "") next.currency = "RUB";
+  return next;
+}
+
 /** seed/cash/updated_utc из синонимов снимка; equity не подменяем. */
 export function withMoexMulti360Aliases(account) {
   if (!account || !isMoexMulti360(account)) return account;
@@ -852,7 +982,8 @@ export function isHistoryOnlyRubPaper(account) {
     isCnyMomH360(account) ||
     isEthOkxMoex(account) ||
     isOfficeSignalsComonCny(account) ||
-    isMoexMulti360(account)
+    isMoexMulti360(account) ||
+    isMoexComonPaper(account)
   );
 }
 
@@ -896,7 +1027,8 @@ export function mergePortalAccounts(accounts = []) {
         a.account_id.trim() !== "" &&
         !isHiddenPortalAccount(a),
     )
-    .map(withMoexMulti360Aliases);
+    .map(withMoexMulti360Aliases)
+    .map(withMoexComonPaperAliases);
   const present = new Set(visible.map(accountKey));
   const merged = [...visible];
   for (const shell of PORTAL_SHELLS) {

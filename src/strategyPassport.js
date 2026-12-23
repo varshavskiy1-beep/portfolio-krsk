@@ -10,6 +10,7 @@ import {
   cnyMomFuturesSnapshotLine,
   hasCnyMomAccountLine,
 } from "./cnyMomCard.js";
+import { hasMoexComonPaperAccountLine } from "./moexComonPaperCard.js";
 import { hasMoexMulti360AccountLine } from "./moexMulti360Card.js";
 import { parseFeedNumber } from "./rateCycleCard.js";
 import {
@@ -20,6 +21,16 @@ import {
   ETH_OKX_MOEX_LOGIC,
   MAYAK_ACCOUNTS,
   MAYAK_COMMON_LOGIC,
+  MOEX_COMON_P1_ACCOUNT_ID,
+  MOEX_COMON_P1_BOT_ID,
+  MOEX_COMON_P1_CANON_ID,
+  MOEX_COMON_P1_LOGIC,
+  MOEX_COMON_P1_TITLE,
+  MOEX_COMON_P3_ACCOUNT_ID,
+  MOEX_COMON_P3_BOT_ID,
+  MOEX_COMON_P3_CANON_ID,
+  MOEX_COMON_P3_LOGIC,
+  MOEX_COMON_P3_TITLE,
   MOEX_QUAD_360_ACCOUNT_ID,
   MOEX_QUAD_360_BOT_ID,
   MOEX_QUAD_360_CANON_ID,
@@ -48,11 +59,14 @@ import {
   US_MMA_CASH_PLUS_V2_LOGIC,
   US_MMA_CASH_PLUS_V2_TITLE,
   isHiddenPortalId,
+  isMoexComonP1,
+  isMoexComonP3,
   isMoexCurvesCarrySat,
   isMoexQuad360,
   isMoexQuad360Oil,
   isMoexTrio360,
   mergePortalAccounts,
+  withMoexComonPaperAliases,
   withMoexMulti360Aliases,
 } from "./strategyMeta.js";
 import { formatMoneyRu } from "./uiCopy.js";
@@ -201,6 +215,136 @@ const COMMON_GAPS = {
     "Границы обучения и проверки, число окон, метод агрегации. Файлов теста нет.",
   ),
 };
+
+function moexComonPaperPassport(spec) {
+  const qual = spec.bot_id === MOEX_COMON_P3_BOT_ID;
+  const universe = qual
+    ? "CNYRUBF, USDRUBF, IMOEXF, RGBIF, GLDRUBF, BR*, NG*, SV*, SR*, GZ*, VB*, NA*, SF*, BTCUSDF"
+    : "CNYRUBF, USDRUBF, IMOEXF, RGBIF, GLDRUBF, BR*, NG*, SV*, SR*, GZ*, VB*, NA*, SF*";
+  const banned = qual
+    ? "AMDF, TSLAF, MSTRF, NBISF, ETHUSDF, шорт TQBR"
+    : "AMDF, TSLAF, MSTRF, NBISF, ETHUSDF, BTCUSDF, шорт TQBR";
+  return {
+    botId: spec.bot_id,
+    title: spec.title,
+    accounts: [{ botId: spec.bot_id, accountId: spec.account_id, currency: "RUB" }],
+    essence: {
+      paragraphs: [
+        qual
+          ? "Бумажный рублёвый счёт MOEX All-Weather Comon P3 для квалифицированного контура, плечо 1,5× (ENABLE_EXCHANGE_ORDERS=0). Стартовый банк карточки 1 000 000 ₽. Режим ёмкости Comon 300 млн ₽ задаёт слоты исполнения и не является банком карточки."
+          : "Бумажный рублёвый счёт MOEX All-Weather Comon P1 для неквалифицированного контура, плечо 1,0× (ENABLE_EXCHANGE_ORDERS=0). Стартовый банк карточки 1 000 000 ₽. Режим ёмкости Comon 100 млн ₽ задаёт слот исполнения и не является банком карточки.",
+        `Вселенная срочного рынка Мосбиржи: ${universe}. Американские фьючерсы NA* и SF* только в лонг. Запрещены: ${banned}.`,
+        "Сигнал считается по закрытию предыдущего дня. Ансамбль: TSMOM EMA с весом 0,50 (пары 10/30, 20/60, 40/120), Turtle 20/10 с весом 0,30 и канал DC-lab v2 с весом 0,20. Размер позиции — risk parity по обратной реализованной волатильности за 20 дней. Целевая волатильность портфеля " +
+          (qual ? "18%" : "14%") +
+          ". Потолок гарантийного обеспечения 75%. Свободный остаток паркуется в LQDT.",
+        qual
+          ? "Исполнение в двух слотах TWAP: 11:00 и 17:00 МСК, веса траншей 0,5 / 0,5. Утренний слот закрывает только первый транш."
+          : "Исполнение одним слотом 11:00 МСК: режим ёмкости ниже 150 млн ₽.",
+        "Это бумажный рублёвый счёт кабинета. Главное эквити карточки — NAV с LQDT из поля equity / nav_lqdt_rub снимка. Чистый NAV (nav_pure_rub) показан отдельной строкой. График строится по NAV с LQDT. Номинал фьючерсов к эквити не прибавляем. Пока идентификатора нет в accounts[], кабинет показывает «нет данных», без нуля и без подставленного банка. Цифры research-отчёта на карточку не подставляем. Live и live-кластер не используются, кнопки ордеров нет. На биржу ордера не идут.",
+      ],
+    },
+    decisionSteps: [
+      "Взять закрытие предыдущего дня по вселенной FORTS. Вечернюю сессию в сигнал не включать.",
+      "Посчитать ансамбль TSMOM EMA, Turtle 20/10 и канал DC-lab v2 и сложить веса 0,50 / 0,30 / 0,20.",
+      "Назначить веса risk parity по обратной RV20, отсечь малые веса, соблюсти квоты классов и потолок ГО 75%.",
+      "Для длинных перпов проверить гейт фандинга 12% годовых: дорогой лонг не открывается.",
+      qual
+        ? "Исполнить бумажный слот 11:00 МСК первым траншем TWAP, второй транш — в 17:00 МСК."
+        : "Исполнить бумажный слот 11:00 МСК.",
+      "Свободный остаток после ГО держать в LQDT. Ролл квартальных и месячных серий за 5–7 дней до экспирации.",
+      "На биржу ордера не отправляются. Live, Finam и Автоследование не используются.",
+    ],
+    parameters: [
+      param("Режим", "бумага", "Ордера на живую биржу не отправляются. ENABLE_EXCHANGE_ORDERS=0, live заблокирован на уровне кода. Live и live-кластер не используются."),
+      param("Рынок", "срочный рынок Мосбиржи, бумажный счёт Comon", spec.subtitle),
+      param(
+        "Канон (документация)",
+        spec.canonical_id,
+        `Идентификатор канона на карточке мелким бейджем. Код бумажного движка 9cc0c3b6, вердикт CODE_GO. Счета rf_conservative_comon и office_signals_comon_cny — отдельные карточки.`,
+      ),
+      param("Контур", qual ? "квал, плечо 1,5×" : "неквал, плечо 1,0×", spec.subtitle),
+      param(
+        "Инструменты",
+        universe,
+        qual
+          ? "14 инструментов, включая BTCUSDF только для квал-контура. Шорт спота TQBR запрещён."
+          : "13 инструментов. BTCUSDF, ETHUSDF и шорт спота TQBR запрещены.",
+      ),
+      param(
+        "Сигнал и размер",
+        "ансамбль 0,50 / 0,30 / 0,20, risk parity RV20",
+        "TSMOM EMA, Turtle 20/10, канал DC-lab v2. Пол весов 6%, потолок одного веса 30% в базе, полоса ребаланса 0,35.",
+      ),
+      param(
+        "Целевая волатильность и лимит ГО",
+        qual ? "18% годовых, ГО ≤ 75%" : "14% годовых, ГО ≤ 75%",
+        "Жёсткий потолок ГО 75% после полосы ребаланса.",
+      ),
+      param(
+        "Парковка",
+        "LQDT",
+        "Свободный остаток: max(0, 1 − Σ|вес| × доля ГО). Главное эквити карточки включает LQDT.",
+      ),
+      param(
+        "Расписание",
+        qual ? "11:00 и 17:00 МСК, TWAP 0,5 / 0,5" : "11:00 МСК, один слот",
+        qual
+          ? "Режим ёмкости 300 млн ₽ включает два слота. Банк карточки остаётся 1 000 000 ₽."
+          : "Режим ёмкости 100 млн ₽ — один слот. Банк карточки остаётся 1 000 000 ₽.",
+      ),
+      param(
+        "Издержки бумажной книги",
+        "комиссия 2 б.п., тариф Comon 6% годовых в теневом учёте ёмкости",
+        "Теневой тариф относится к режиму ёмкости, не к банку карточки 1 000 000 ₽.",
+      ),
+      param(
+        "Проверенный replay @ 9cc0c3b6 (не живая доходность)",
+        qual
+          ? "OOS H1: CAGR +LQDT 39,81%, чистый 27,78%, нетто 25,55%"
+          : "OOS H1: CAGR +LQDT 27,15%, чистый 12,27%, нетто 16,36%",
+        "Исторический verify замороженного кода, не форвардная бумага кабинета и не live. На карточку эти проценты не подставляем.",
+      ),
+      param(
+        "Заявки на биржу",
+        "не используются",
+        "Кнопки Live нет. Ордера на живую биржу не уходят.",
+      ),
+      gap(
+        "Начальный капитал",
+        "Приходит в снимке. Ожидается 1 000 000 ₽. Пока id нет или NAV пустой — на карточке «нет данных», сумму не подставляем как эквити.",
+      ),
+      param("Валюта счёта", "RUB", "Каноническая валюта кабинета для этого счёта, не USD и не USDT. Суммы в ₽. С долларовыми счетами не складываем."),
+      param(
+        "Эквити",
+        "NAV с LQDT",
+        "Главная цифра — nav_lqdt_rub. Чистый NAV nav_pure_rub показан отдельно. Линия графика — equity_curve по NAV с LQDT. Номинал фьючерсов к equity не прибавляется.",
+      ),
+      param(
+        "Источник данных кабинета",
+        "снимок кабинета, схема equity_ro.v1",
+        `Идентификатор счёта ${spec.account_id}. Цифры — из accounts[]. Пока объекта нет — «нет данных». Служебные файлы состояния и журнала событий кабинет не читает.`,
+      ),
+    ],
+    risk: {
+      paragraphs: [
+        "Бумажный счёт, не торговая рекомендация. Плечо и набор фьючерсов не гарантируют доходность.",
+        "Цифры replay @ 9cc0c3b6 — исторический прогон, не live и не кривая кабинета. Пока объекта нет в снимке — «нет данных».",
+        "Публичный ISS может отставать примерно на 15 минут: запуск слота в реальном времени в этом окне может получить отказ данных. Это ограничение бумажного движка, не повод подставлять research-цифры.",
+      ],
+      items: [
+        "Режим: только бумага, без live-кластера.",
+        "Пока id нет в снимке: «нет данных», не ноль и не стартовый банк вместо эквити.",
+        "AUM режима ёмкости не подменяет банк карточки 1 000 000 ₽.",
+        "Номинал фьючерсов к эквити не прибавляется.",
+        "Нулевые контракты в таблице не показываем; отсутствие avg_px и mark не ошибка.",
+        "Карточки rf_conservative_comon и office_signals_comon_cny не смешиваются с этим счётом.",
+      ],
+    },
+    testing: paperTesting({
+      extra: ["журнал сделок форвардного бумажного счёта кабинета после появления объекта в снимке"],
+    }),
+  };
+}
 
 function mayakPassport(spec) {
   const leveraged = Boolean(spec.leverageBadge);
@@ -1548,6 +1692,20 @@ const PASSPORTS = {
   },
 
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((spec) => [spec.bot_id, mayakPassport(spec)])),
+  [MOEX_COMON_P1_BOT_ID]: moexComonPaperPassport({
+    bot_id: MOEX_COMON_P1_BOT_ID,
+    account_id: MOEX_COMON_P1_ACCOUNT_ID,
+    canonical_id: MOEX_COMON_P1_CANON_ID,
+    title: MOEX_COMON_P1_TITLE,
+    subtitle: MOEX_COMON_P1_LOGIC,
+  }),
+  [MOEX_COMON_P3_BOT_ID]: moexComonPaperPassport({
+    bot_id: MOEX_COMON_P3_BOT_ID,
+    account_id: MOEX_COMON_P3_ACCOUNT_ID,
+    canonical_id: MOEX_COMON_P3_CANON_ID,
+    title: MOEX_COMON_P3_TITLE,
+    subtitle: MOEX_COMON_P3_LOGIC,
+  }),
 };
 
 function stubPassport(botId, fallbackLogic = "") {
@@ -1593,6 +1751,26 @@ export function authoredPassportIds() {
 export function hasAuthoredPassport(botId) {
   if (isHiddenPortalId(botId)) return false;
   return Boolean(PASSPORTS[botId]);
+}
+
+function applyMoexComonPaperAccountToPassport(passport, account) {
+  if (!account) return passport;
+  const matches =
+    (passport.botId === MOEX_COMON_P1_BOT_ID && isMoexComonP1(account)) ||
+    (passport.botId === MOEX_COMON_P3_BOT_ID && isMoexComonP3(account));
+  if (!matches) return passport;
+  const acc = withMoexComonPaperAliases(account);
+  const copy = {
+    ...passport,
+    parameters: passport.parameters.map((row) => ({ ...row })),
+  };
+  const seedN = parseFeedNumber(acc.seed);
+  const seedRow = copy.parameters.find((row) => row.name === "Начальный капитал");
+  if (seedRow && seedN != null && hasMoexComonPaperAccountLine(acc)) {
+    seedRow.known = true;
+    seedRow.value = `${formatMoneyRu(seedN, "RUB")} ₽`;
+  }
+  return copy;
 }
 
 function applyMoexMulti360AccountToPassport(passport, account) {
@@ -1671,6 +1849,9 @@ export function getPassport(botId, fallbackLogic = "", account = null) {
       botId === MOEX_CURVES_CARRY_BOT_ID
     ) {
       return applyMoexMulti360AccountToPassport(base, account);
+    }
+    if (botId === MOEX_COMON_P1_BOT_ID || botId === MOEX_COMON_P3_BOT_ID) {
+      return applyMoexComonPaperAccountToPassport(base, account);
     }
     return base;
   }
