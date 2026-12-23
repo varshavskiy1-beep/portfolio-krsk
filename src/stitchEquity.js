@@ -303,6 +303,8 @@ export const SOURCE_RU_BY_KEY = {
     "Источник ряда: исторический replay целых лотов v1.1 (378d908), не форвард и не живая бумага.",
   "moex_curves_carry_sat_v1::paper_moex_curves_carry_sat_v1":
     "Источник ряда: исторический replay целых лотов (4c6648b), не форвард и не живая бумага.",
+  "dc_lab_cnyrubf::dc_lab_cnyrubf":
+    "Источник ряда: исторический replay бумажного движка (коммит fbe93e54) на вечном фьючерсе CNYRUBF, не форвард и не живая бумага.",
   ...Object.fromEntries(MAYAK_KEYS.map((key) => [key, MAYAK_SOURCE_LINE])),
 };
 
@@ -339,6 +341,8 @@ export const COSTS_RU_BY_KEY = {
     "Фьючерсы CR / IMOEXF / GLDRUBF / BR — 2,31 б.п. на сторону, EH — 2,00 б.п. на сторону, ребаланс ОФЗ — 5 б.п. на сторону, порог докупки ОФЗ 1,5%.",
   "moex_curves_carry_sat_v1::paper_moex_curves_carry_sat_v1":
     "Комиссии рукавов NGM, GN, UCNY, ног акций и ребаланс ближних ОФЗ заложены в исторический ряд целых лотов.",
+  "dc_lab_cnyrubf::dc_lab_cnyrubf":
+    "12 б.п. RT (комиссия 4 + проскальзывание 2 на сторону) + фактический SWAPRATE MOEX; целые контракты FORTS.",
 };
 
 const CARD_JARGON_RE =

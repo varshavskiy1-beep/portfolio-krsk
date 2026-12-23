@@ -107,3 +107,13 @@ CODE_GO с 2023-10-02 по всем четырём счетам, раньше �
 | us_mma_cash_plus_v2::us_mma_cash_plus_v2 | USD 15 000 | 2023-01-03…2026-12-04 (985) | 3 д до 2026-12-07 | PaperEngine, целые паи | 2ef61322a89c9d1736d242d3e82e52934e2ca48b6f739203154386e25f527377 |
 
 Допущения radar: `specs_by_ac` на 20.12.2026 применены ретроспективно; вечный IMOEXF не сопоставлен с IMOEX; у WHEAT меньше 4h-баров. Десятка: бэктест на OCC, живая бумага при ключе — Unusual Whales. ETH: бумага с 10.11.2026 на другом движке (целые контракты, LQDT).
+
+## DC Lab CNYRUBF 2.5× (2026-12-23)
+
+Дневной paper forts-replay канона `DC_LAB_H1_CNYRUBF_D20_L25` на вечном фьючерсе MOEX FORTS `CNYRUBF`. `CODE_SHA = fbe93e548de784405fa55a6abfa9aae0276ee660` (WORK PR #819). Окно `2022-05-01…2026-12-22`, 1178 точек (seed 2022-05-01 + 1177 торг. дней ISS), старт 300 000 ₽. L=2.5× (потолок 3.0×), Donchian D1/H1 `days=20`, `hard=3.2%`, трейлинг `arm=3.0%` / `dailyATR(14)×1.0`, издержки `12 bps RT` + фактический `SWAPRATE` MOEX. Метрики: trades=63, mc=0, final=1 955 412,87 ₽, CAGR 49,84%, MaxDD −28,01%. Шов с живой бумагой с 2026-12-01 (`GAP_DAYS=7`): CSV — префикс до `firstPaperDate`. `latest.json` / `history.json` не правились.
+
+| key | валюта/старт | период | шов | источник | IS/WF | издержки | csv sha256 |
+|---|---|---|---|---|---|---|---|
+| dc_lab_cnyrubf::dc_lab_cnyrubf | RUB 300 000 | 2022-05-01…2026-12-22 (1178) | до 2026-12-01 | WORK@fbe93e54 paper forts replay | IS (`backtest_in_sample_replay`) | 12 б.п. RT + SWAPRATE MOEX | 3ade0424ca2784c47ae1934554f27653fdc35816b28eb8f47c4cac59e4042b88 |
+
+Файл: `dc_lab_cnyrubf__dc_lab_cnyrubf.csv`.

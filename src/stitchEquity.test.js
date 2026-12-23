@@ -69,7 +69,11 @@ const SERIES_KEYS = [
   "moex_crypto_wave::moex_crypto_wave",
   "forts_radar_15::forts_radar_15",
   "us_mma_cash_plus_v2::us_mma_cash_plus_v2",
+  "dc_lab_cnyrubf::dc_lab_cnyrubf",
 ];
+const DC_LAB_KEY = "dc_lab_cnyrubf::dc_lab_cnyrubf";
+/** Live DC Lab paper starts 2026-12-01; bundled history.json has no points. */
+const DC_LAB_PAPER_START = [{ t: "2026-12-01", equity: 300000 }];
 const MOEX_MULTI_360_KEYS = [
   "moex_quad_360_carry_v1::paper_moex_quad_360_carry_v1",
   "moex_trio_360_clean_v1::paper_moex_trio_360_clean_v1",
@@ -94,6 +98,7 @@ const NEW_SERIES_PAPER_START = {
   [CRYPTO_WAVE_KEY]: CRYPTO_WAVE_PAPER_START,
   [RADAR_KEY]: RADAR_PAPER_START,
   [US_MMA_KEY]: US_MMA_PAPER_START,
+  [DC_LAB_KEY]: DC_LAB_PAPER_START,
 };
 /** Bundled history.json is the Oct 24 fallback; live paper of these books starts 2026-11-27. */
 const MOEX_MULTI_360_PAPER_START = [{ t: "2026-11-27", equity: 1000000 }];
@@ -636,6 +641,37 @@ test("moex curves carry SAT integer-lot CSV stitches as a prefix before live pap
   const src = backtestSourceDisplay(row, acc);
   assert.equal(src, SOURCE_RU_BY_KEY[SAT_KEY]);
   assert.match(src, /4c6648b/);
+  assert.equal(cardLineHasTesterJargon(src), false, src);
+  assert.equal(cardLineHasTesterJargon(costsHonestyLine(row, acc)), false);
+  assert.doesNotMatch([src, costsHonestyLine(row, acc)].join("\n"), /\bseed\b/i);
+});
+
+test("dc_lab_cnyrubf CSV stitches as a prefix before live paper from 2026-12-01", () => {
+  const file = "dc_lab_cnyrubf__dc_lab_cnyrubf.csv";
+  const acc = { bot_id: "dc_lab_cnyrubf", account_id: "dc_lab_cnyrubf" };
+  const csvSha = createHash("sha256")
+    .update(readFileSync(join(root, "docs/backtests", file)))
+    .digest("hex");
+  const row = backtestRowFor(backtests, acc);
+  assert.equal(row.file_sha256, csvSha);
+  assert.equal(row.kind, "backtest_in_sample_replay");
+  assert.equal(row.currency, "RUB");
+  assert.equal(row.initial_equity, 300000);
+  const pts = backtestPointsFor(backtests, acc);
+  assert.equal(pts.length, 1178);
+  assert.equal(pts[0].t, "2022-05-01");
+  assert.equal(pts[0].equity, 300000);
+  assert.equal(pts.at(-1).t, "2026-12-22");
+  assert.equal(pts.at(-1).equity, 1955412.87);
+  const st = stitchEquity(pts, DC_LAB_PAPER_START);
+  assert.equal(st.ok, true);
+  assert.ok(st.joinDay <= "2026-12-01");
+  assert.equal(st.paperStart, "2026-12-01");
+  assert.ok(st.daily.every((row) => row.day < "2026-12-01" || row.segment === "paper"));
+  const src = backtestSourceDisplay(row, acc);
+  assert.equal(src, SOURCE_RU_BY_KEY[DC_LAB_KEY]);
+  assert.match(src, /fbe93e54/);
+  assert.match(costsHonestyLine(row, acc), /12 б\.п\. RT.*SWAPRATE/);
   assert.equal(cardLineHasTesterJargon(src), false, src);
   assert.equal(cardLineHasTesterJargon(costsHonestyLine(row, acc)), false);
   assert.doesNotMatch([src, costsHonestyLine(row, acc)].join("\n"), /\bseed\b/i);
