@@ -26,6 +26,14 @@ import {
   hasEthOkxAccountLine,
 } from "./ethOkxCard.js";
 import {
+  hasMoexComonPaperAccountLine,
+  moexComonPaperChartMoneyLabel,
+  moexComonPaperDescription,
+  moexComonPaperEquityLine,
+  moexComonPaperFromStartPctLine,
+  moexComonPaperPureNavLine,
+} from "./moexComonPaperCard.js";
+import {
   hasMoexMulti360AccountLine,
   moexMulti360ChartMoneyLabel,
   moexMulti360Description,
@@ -53,6 +61,7 @@ import {
   isCnyMomH360,
   isEthOkxMoex,
   isHistoryOnlyRubPaper,
+  isMoexComonPaper,
   isMoexMulti360,
   isOfficeSignalsComonCny,
   isMayak,
@@ -107,7 +116,9 @@ function AccountCard({ a, historyPoints, backtests, onOpenStrategy }) {
           ? hasOfficeSignalsAccountLine(a)
           : isMoexMulti360(a)
             ? hasMoexMulti360AccountLine(a)
-            : hasData;
+            : isMoexComonPaper(a)
+              ? hasMoexComonPaperAccountLine(a)
+              : hasData;
   const equity = showLine ? lastEquityValue(a) : null;
   const seed = showLine ? num(a.seed) : null;
   const delta = equity != null && seed != null ? equity - seed : null;
@@ -126,7 +137,9 @@ function AccountCard({ a, historyPoints, backtests, onOpenStrategy }) {
           ? officeSignalsFromStartPctLine(a)
           : isMoexMulti360(a)
             ? moexMulti360FromStartPctLine(a)
-            : "";
+            : isMoexComonPaper(a)
+              ? moexComonPaperFromStartPctLine(a)
+              : "";
   const noteText = isRfBondsRateCycle(a)
     ? rateCycleDescription(a)
     : isCnyMomH360(a)
@@ -137,7 +150,10 @@ function AccountCard({ a, historyPoints, backtests, onOpenStrategy }) {
           ? officeSignalsDescription(a)
           : isMoexMulti360(a)
             ? moexMulti360Description(a)
-            : "";
+            : isMoexComonPaper(a)
+              ? moexComonPaperDescription(a)
+              : "";
+  const pureNavLine = isMoexComonPaper(a) && showLine ? moexComonPaperPureNavLine(a) : "";
   const limits = showLine ? a.pending_limits || [] : [];
 
   return (
@@ -164,9 +180,12 @@ function AccountCard({ a, historyPoints, backtests, onOpenStrategy }) {
                   ? officeSignalsEquityLine(a)
                   : isMoexMulti360(a)
                     ? moexMulti360EquityLine(a)
-                    : `${fmt(equity, "RUB")} ₽`
+                    : isMoexComonPaper(a)
+                      ? moexComonPaperEquityLine(a)
+                      : `${fmt(equity, "RUB")} ₽`
               : `${fmt(equity, currency)} ${currency}`}
       </div>
+      {pureNavLine ? <div className="updated">{pureNavLine}</div> : null}
       {showLine && seed != null && historyCard && fromStart ? (
         <div className={`delta ${delta >= 0 ? "pos" : "neg"}`}>{fromStart}</div>
       ) : null}
@@ -199,7 +218,11 @@ function AccountCard({ a, historyPoints, backtests, onOpenStrategy }) {
             persistChartMode("money");
           }}
         >
-          {isMoexMulti360(a) ? moexMulti360ChartMoneyLabel() : chartMoneyLabel(a)}
+          {isMoexMulti360(a)
+            ? moexMulti360ChartMoneyLabel()
+            : isMoexComonPaper(a)
+              ? moexComonPaperChartMoneyLabel()
+              : chartMoneyLabel(a)}
         </button>
         <button
           type="button"
@@ -220,7 +243,11 @@ function AccountCard({ a, historyPoints, backtests, onOpenStrategy }) {
         seed={chartBase.base}
         currency={currency}
         mode={mode}
-        priceDigits={isEthOkxMoex(a) || isOfficeSignalsComonCny(a) || isMoexMulti360(a) ? 2 : undefined}
+        priceDigits={
+          isEthOkxMoex(a) || isOfficeSignalsComonCny(a) || isMoexMulti360(a) || isMoexComonPaper(a)
+            ? 2
+            : undefined
+        }
         baseCaption={mode === "pct" ? chartBase.caption : null}
       />
       <MayakFromStart account={a} hasData={hasData} />
