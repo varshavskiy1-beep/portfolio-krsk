@@ -38,6 +38,7 @@ const DISPLAYED = [
   "moex_trio_360_clean_v1",
   "moex_quad_360_oil_v1",
   "moex_curves_carry_sat_v1",
+  "dc_lab_cnyrubf",
   "us_mma_cash_plus_v2",
   "moex_comon_p1",
   "moex_comon_p3",

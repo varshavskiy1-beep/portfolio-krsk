@@ -147,6 +147,16 @@ export const MOEX_CURVES_CARRY_CURRENCY = "RUB";
 export const MOEX_CURVES_CARRY_LOGIC =
   "MOEX FORTS ЕДП, 4 рукава (NGM carry, GOLDM BFLY, RF_CS_DIV 3L/3S, UCNY carry×DXY60) под 100% залог ближних ОФЗ ≤ 1 г., старт 1 000 000 ₽. На биржу ордера не идут.";
 
+/** Paper id: dc_lab_cnyrubf. Бумага, RUB. Канон: DC_LAB_H1_CNYRUBF_D20_L25. Вечный фьючерс CNYRUBF. */
+export const DC_LAB_CNYRUBF_BOT_ID = "dc_lab_cnyrubf";
+export const DC_LAB_CNYRUBF_ACCOUNT_ID = "dc_lab_cnyrubf";
+export const DC_LAB_CNYRUBF_SERIES_KEY = `${DC_LAB_CNYRUBF_BOT_ID}::${DC_LAB_CNYRUBF_ACCOUNT_ID}`;
+export const DC_LAB_CNYRUBF_TITLE = "Юань DC Lab 2.5× (CNYRUBF)";
+export const DC_LAB_CNYRUBF_CANON_ID = "DC_LAB_H1_CNYRUBF_D20_L25";
+export const DC_LAB_CNYRUBF_CURRENCY = "RUB";
+export const DC_LAB_CNYRUBF_LOGIC =
+  "MOEX FORTS, вечный фьючерс CNYRUBF, Donchian D1/H1 days=20, плечо 2,5× (потолок 3,0×), старт 300 000 ₽. На биржу ордера не идут.";
+
 /**
  * Бумажные счета MOEX Comon P1 / P3. Две отдельные карточки.
  * Стартовый банк 1 000 000 ₽. AUM 100 / 300 млн ₽ — режим ёмкости, не банк карточки.
@@ -312,6 +322,7 @@ export const BOT_TITLE = {
   [MOEX_TRIO_360_BOT_ID]: MOEX_TRIO_360_TITLE,
   [MOEX_QUAD_360_OIL_BOT_ID]: MOEX_QUAD_360_OIL_TITLE,
   [MOEX_CURVES_CARRY_BOT_ID]: MOEX_CURVES_CARRY_TITLE,
+  [DC_LAB_CNYRUBF_BOT_ID]: DC_LAB_CNYRUBF_TITLE,
   [MOEX_COMON_P1_BOT_ID]: MOEX_COMON_P1_TITLE,
   [MOEX_COMON_P3_BOT_ID]: MOEX_COMON_P3_TITLE,
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((s) => [s.bot_id, s.title])),
@@ -334,6 +345,8 @@ export const ACCOUNT_TITLE = {
   [MOEX_QUAD_360_OIL_BOT_ID]: MOEX_QUAD_360_OIL_TITLE,
   [MOEX_CURVES_CARRY_ACCOUNT_ID]: MOEX_CURVES_CARRY_TITLE,
   [MOEX_CURVES_CARRY_BOT_ID]: MOEX_CURVES_CARRY_TITLE,
+  [DC_LAB_CNYRUBF_ACCOUNT_ID]: DC_LAB_CNYRUBF_TITLE,
+  [DC_LAB_CNYRUBF_BOT_ID]: DC_LAB_CNYRUBF_TITLE,
   [MOEX_COMON_P1_ACCOUNT_ID]: MOEX_COMON_P1_TITLE,
   [MOEX_COMON_P1_BOT_ID]: MOEX_COMON_P1_TITLE,
   [MOEX_COMON_P3_ACCOUNT_ID]: MOEX_COMON_P3_TITLE,
@@ -357,6 +370,7 @@ export const ACCOUNT_SUBTITLE = {
   [MOEX_TRIO_360_BOT_ID]: MOEX_TRIO_360_LOGIC,
   [MOEX_QUAD_360_OIL_BOT_ID]: MOEX_QUAD_360_OIL_LOGIC,
   [MOEX_CURVES_CARRY_BOT_ID]: MOEX_CURVES_CARRY_LOGIC,
+  [DC_LAB_CNYRUBF_BOT_ID]: DC_LAB_CNYRUBF_LOGIC,
   [MOEX_COMON_P1_BOT_ID]: MOEX_COMON_P1_LOGIC,
   [MOEX_COMON_P3_BOT_ID]: MOEX_COMON_P3_LOGIC,
   ...Object.fromEntries(MAYAK_ACCOUNTS.map((s) => [s.bot_id, s.subtitle])),
@@ -381,6 +395,8 @@ export const PAPER_NOT_LIVE_EXCLUDED = new Set([
   MOEX_QUAD_360_OIL_ACCOUNT_ID,
   MOEX_CURVES_CARRY_BOT_ID,
   MOEX_CURVES_CARRY_ACCOUNT_ID,
+  DC_LAB_CNYRUBF_BOT_ID,
+  DC_LAB_CNYRUBF_ACCOUNT_ID,
   MOEX_COMON_P1_BOT_ID,
   MOEX_COMON_P1_ACCOUNT_ID,
   MOEX_COMON_P3_BOT_ID,
@@ -454,6 +470,12 @@ export const PORTAL_SHELLS = [
     currency: MOEX_CURVES_CARRY_CURRENCY,
   },
   {
+    bot_id: DC_LAB_CNYRUBF_BOT_ID,
+    account_id: DC_LAB_CNYRUBF_ACCOUNT_ID,
+    currency: DC_LAB_CNYRUBF_CURRENCY,
+    seed: "300000",
+  },
+  {
     bot_id: US_MMA_CASH_PLUS_V2_BOT_ID,
     account_id: US_MMA_CASH_PLUS_V2_ACCOUNT_ID,
     currency: US_MMA_CASH_PLUS_V2_CURRENCY,
@@ -512,6 +534,7 @@ export function displayTitle(account) {
   if (isMoexTrio360(account)) return MOEX_TRIO_360_TITLE;
   if (isMoexQuad360Oil(account)) return MOEX_QUAD_360_OIL_TITLE;
   if (isMoexCurvesCarrySat(account)) return MOEX_CURVES_CARRY_TITLE;
+  if (isDcLabCnyrubf(account)) return DC_LAB_CNYRUBF_TITLE;
   if (isMoexComonP1(account)) return MOEX_COMON_P1_TITLE;
   if (isMoexComonP3(account)) return MOEX_COMON_P3_TITLE;
   return (
@@ -591,6 +614,11 @@ export function cardTitle(account) {
       ? MOEX_CURVES_CARRY_TITLE
       : title;
   }
+  if (isDcLabCnyrubf(account)) {
+    return title === DC_LAB_CNYRUBF_ACCOUNT_ID || title === DC_LAB_CNYRUBF_BOT_ID
+      ? DC_LAB_CNYRUBF_TITLE
+      : title;
+  }
   if (isMoexComonP1(account)) return MOEX_COMON_P1_TITLE;
   if (isMoexComonP3(account)) return MOEX_COMON_P3_TITLE;
   return title;
@@ -611,6 +639,7 @@ export function chipLabel(botId) {
   if (botId === MOEX_TRIO_360_BOT_ID) return MOEX_TRIO_360_TITLE;
   if (botId === MOEX_QUAD_360_OIL_BOT_ID) return MOEX_QUAD_360_OIL_TITLE;
   if (botId === MOEX_CURVES_CARRY_BOT_ID) return MOEX_CURVES_CARRY_TITLE;
+  if (botId === DC_LAB_CNYRUBF_BOT_ID) return DC_LAB_CNYRUBF_TITLE;
   if (botId === MOEX_COMON_P1_BOT_ID) return MOEX_COMON_P1_TITLE;
   if (botId === MOEX_COMON_P3_BOT_ID) return MOEX_COMON_P3_TITLE;
   return BOT_TITLE[botId] || botId;
@@ -653,6 +682,7 @@ export function accountSubtitle(account) {
   if (isMoexTrio360(account)) return ACCOUNT_SUBTITLE[MOEX_TRIO_360_BOT_ID];
   if (isMoexQuad360Oil(account)) return ACCOUNT_SUBTITLE[MOEX_QUAD_360_OIL_BOT_ID];
   if (isMoexCurvesCarrySat(account)) return ACCOUNT_SUBTITLE[MOEX_CURVES_CARRY_BOT_ID];
+  if (isDcLabCnyrubf(account)) return ACCOUNT_SUBTITLE[DC_LAB_CNYRUBF_BOT_ID];
   if (isMoexComonP1(account)) return ACCOUNT_SUBTITLE[MOEX_COMON_P1_BOT_ID];
   if (isMoexComonP3(account)) return ACCOUNT_SUBTITLE[MOEX_COMON_P3_BOT_ID];
   return ACCOUNT_SUBTITLE[account.bot_id] || ACCOUNT_SUBTITLE[account.account_id] || "";
@@ -693,6 +723,7 @@ export function cardSubtitle(account) {
   if (isMoexTrio360(account)) return ACCOUNT_SUBTITLE[MOEX_TRIO_360_BOT_ID];
   if (isMoexQuad360Oil(account)) return ACCOUNT_SUBTITLE[MOEX_QUAD_360_OIL_BOT_ID];
   if (isMoexCurvesCarrySat(account)) return ACCOUNT_SUBTITLE[MOEX_CURVES_CARRY_BOT_ID];
+  if (isDcLabCnyrubf(account)) return ACCOUNT_SUBTITLE[DC_LAB_CNYRUBF_BOT_ID];
   if (isMoexComonP1(account)) return ACCOUNT_SUBTITLE[MOEX_COMON_P1_BOT_ID];
   if (isMoexComonP3(account)) return ACCOUNT_SUBTITLE[MOEX_COMON_P3_BOT_ID];
   return "";
@@ -741,6 +772,7 @@ export function accountIdBadge(account) {
   if (isMoexTrio360(account)) return MOEX_TRIO_360_CANON_ID;
   if (isMoexQuad360Oil(account)) return MOEX_QUAD_360_OIL_CANON_ID;
   if (isMoexCurvesCarrySat(account)) return MOEX_CURVES_CARRY_CANON_ID;
+  if (isDcLabCnyrubf(account)) return DC_LAB_CNYRUBF_CANON_ID;
   if (isMoexComonP1(account)) return MOEX_COMON_P1_CANON_ID;
   if (isMoexComonP3(account)) return MOEX_COMON_P3_CANON_ID;
   if (isKnownPortalBot(account.bot_id)) return account.account_id;
@@ -894,6 +926,18 @@ export function isMoexCurvesCarrySat(accountOrId) {
   );
 }
 
+/** Юань DC Lab CNYRUBF 2.5×: bot_id или account_id. */
+export function isDcLabCnyrubf(accountOrId) {
+  if (accountOrId == null || accountOrId === "") return false;
+  if (typeof accountOrId === "string") {
+    return accountOrId === DC_LAB_CNYRUBF_BOT_ID || accountOrId === DC_LAB_CNYRUBF_ACCOUNT_ID;
+  }
+  return (
+    accountOrId.bot_id === DC_LAB_CNYRUBF_BOT_ID ||
+    accountOrId.account_id === DC_LAB_CNYRUBF_ACCOUNT_ID
+  );
+}
+
 export function isMoexMulti360(accountOrId) {
   return (
     isMoexQuad360(accountOrId) ||
@@ -967,7 +1011,7 @@ export function withMoexMulti360Aliases(account) {
   return next;
 }
 
-/** Цикл 80/20, Юань 360, ETH по сигналу OKX, Сигналы Офиса и MOEX Multi-360: линия из снимка, суммы в ₽. */
+/** Цикл 80/20, Юань 360, ETH по сигналу OKX, Сигналы Офиса, MOEX Multi-360, DC Lab CNYRUBF и Comon: линия из снимка, суммы в ₽. */
 export function isHistoryOnlyRubPaper(account) {
   return (
     isRfBondsRateCycle(account) ||
@@ -975,6 +1019,7 @@ export function isHistoryOnlyRubPaper(account) {
     isEthOkxMoex(account) ||
     isOfficeSignalsComonCny(account) ||
     isMoexMulti360(account) ||
+    isDcLabCnyrubf(account) ||
     isMoexComonPaper(account)
   );
 }
