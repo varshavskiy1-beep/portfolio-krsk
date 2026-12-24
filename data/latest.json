@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-24T07:46:28Z",
+  "generated_at": "2026-12-24T07:57:33Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -46,6 +46,14 @@
           "qty": "8.0",
           "avg_px": "28536.0",
           "stop_px": "28628.781193"
+        },
+        {
+          "position_id": "p_84436b6e5f3a",
+          "symbol": "SiH7",
+          "side": "short",
+          "qty": "1.0",
+          "avg_px": "83099.0",
+          "stop_px": "83307.24875"
         }
       ],
       "seed": "1000000"
@@ -18144,9 +18152,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "995392.17",
+      "equity": "995319.86",
       "cash": "4786.49",
-      "updated_utc": "2026-12-24T07:29:09Z",
+      "updated_utc": "2026-12-24T07:47:01Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -18156,10 +18164,10 @@
           "qty": "1033",
           "signed_qty": 1033,
           "status": "ok",
-          "notional_rub": 990605.68,
+          "notional_rub": 990533.37,
           "go_rub": 0,
-          "avg_px": "958.96",
-          "mark": "958.96"
+          "avg_px": "958.89",
+          "mark": "958.89"
         },
         {
           "symbol": "NRZ6",
@@ -18286,7 +18294,7 @@
       "cash_rub": 4786.49,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1033,
-      "ofz_value_rub": 990605.68,
+      "ofz_value_rub": 990533.37,
       "go_used_rub": 385619.9,
       "go_pct": 38.74,
       "collateral_coverage_x": 2.4,
@@ -18319,7 +18327,7 @@
           "status": "ok"
         }
       ],
-      "pct_return": -0.4608
+      "pct_return": -0.468
     },
     {
       "bot_id": "moex_crypto_wave",
