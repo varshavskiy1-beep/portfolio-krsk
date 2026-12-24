@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-24T14:17:38Z",
+  "generated_at": "2026-12-24T14:32:45Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -92,7 +92,7 @@
       "seed": "10000",
       "equity": "10163.273341549866",
       "cash": "57.46867680129253",
-      "updated_utc": "2026-12-24T14:10:01Z",
+      "updated_utc": "2026-12-24T14:30:01Z",
       "positions": [
         {
           "symbol": "AAPL",
@@ -5168,9 +5168,9 @@
       "account_id": "cny_mom_h360",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "288369.80",
-      "cash": "11161.406698740933",
-      "updated_utc": "2026-12-24T13:21:03Z",
+      "equity": "287789.80",
+      "cash": "10581.406698740946",
+      "updated_utc": "2026-12-24T14:21:03Z",
       "positions": [
         {
           "symbol": "LQDT",
@@ -5182,7 +5182,7 @@
           "symbol": "CRH7",
           "side": "short",
           "qty": "-58",
-          "avg_px": "12.466000000000001"
+          "avg_px": "12.476"
         }
       ],
       "history": [
@@ -11169,6 +11169,10 @@
         {
           "t": "2026-12-24T15:00:00",
           "equity": "288369.80"
+        },
+        {
+          "t": "2026-12-24T16:00:00",
+          "equity": "287789.80"
         }
       ],
       "note": "Бумага. «Юань 360», старт 300000 RUB. Паи LQDT и фьючерс юаня CR. Дисконт пая 0: пай в залог целиком. Фьючерс юаня по сигналу. На биржу ордера не идут.",
@@ -11177,7 +11181,7 @@
       "generation": "cny-journal-capital-v1",
       "start": "2026-10-23T08:00:00",
       "as_of": "2026-12-24",
-      "pct_return": -3.8767333333333376
+      "pct_return": -4.070066666666672
     },
     {
       "bot_id": "rf_bonds_rate_cycle",
@@ -11453,9 +11457,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1036262.69",
-      "cash": "1719.89",
-      "updated_utc": "2026-12-24T13:40:12Z",
+      "equity": "1037590.95",
+      "cash": "2011.35",
+      "updated_utc": "2026-12-24T14:22:12Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -11464,10 +11468,10 @@
           "side": "long",
           "qty": "1080",
           "signed_qty": 1080,
-          "value_rub": 1034542.8,
+          "value_rub": 1035579.6,
           "status": "ok",
-          "avg_px": "957.91",
-          "mark": "957.91"
+          "avg_px": "958.87",
+          "mark": "958.87"
         },
         {
           "symbol": "CRH7",
@@ -11476,11 +11480,11 @@
           "side": "short",
           "qty": "50",
           "signed_qty": -50,
-          "notional_rub": 623350,
+          "notional_rub": 623800,
           "go_rub": 62231,
           "status": "ok",
           "avg_px": "12.5879",
-          "mark": "12.467"
+          "mark": "12.476"
         },
         {
           "symbol": "IMOEXF",
@@ -11489,11 +11493,11 @@
           "side": "short",
           "qty": "17",
           "signed_qty": -17,
-          "notional_rub": 371875,
+          "notional_rub": 371705,
           "go_rub": 37326.73,
           "status": "ok",
           "avg_px": "2200.5",
-          "mark": "2187.5"
+          "mark": "2186.5"
         },
         {
           "symbol": "GLDRUBF",
@@ -11502,11 +11506,11 @@
           "side": "long",
           "qty": "25",
           "signed_qty": 25,
-          "notional_rub": 239830,
+          "notional_rub": 240275,
           "go_rub": 23829.25,
           "status": "ok",
           "avg_px": "9489.5",
-          "mark": "9593.2"
+          "mark": "9611"
         },
         {
           "symbol": "EHF7",
@@ -11515,11 +11519,11 @@
           "side": "short",
           "qty": "96",
           "signed_qty": -96,
-          "notional_rub": 125668.51,
+          "notional_rub": 125542.05,
           "go_rub": 48241.92,
           "status": "ok",
           "avg_px": "1547.9",
-          "mark": "1590"
+          "mark": "1588.4"
         }
       ],
       "history": [
@@ -12864,8 +12868,8 @@
           "equity": 1036770.29
         },
         {
-          "t": "2026-12-24T13:40:12Z",
-          "equity": 1036262.69
+          "t": "2026-12-24T14:00:00Z",
+          "equity": 1037590.95
         }
       ],
       "equity_curve": [
@@ -14210,20 +14214,20 @@
           "equity": "1036770.29"
         },
         {
-          "t": "2026-12-24T13:40:12Z",
-          "equity": "1036262.69"
+          "t": "2026-12-24T14:00:00Z",
+          "equity": "1037590.95"
         }
       ],
       "note": "Бумага. «Кватро-360 Ставка и Крипта» (CR, IMOEXF, GLDRUBF, EH под 100% залог ближних ОФЗ <= 1 г.), старт 1 000 000 RUB. На биржу ордера не идут.",
       "seed_capital": 1000000,
-      "cash_rub": 1719.89,
+      "cash_rub": 2011.35,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1080,
-      "ofz_value_rub": 1034542.8,
-      "pct_return": 3.6263,
+      "ofz_value_rub": 1035579.6,
+      "pct_return": 3.7591,
       "as_of": "2026-12-24",
       "go_used_rub": 171628.9,
-      "go_pct": 16.56,
+      "go_pct": 16.54,
       "collateral_coverage_x": 5.62
     },
     {
@@ -14234,9 +14238,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1022108.18",
-      "cash": "14861.31",
-      "updated_utc": "2026-12-24T13:42:11Z",
+      "equity": "1022621.08",
+      "cash": "14848.71",
+      "updated_utc": "2026-12-24T14:24:10Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -14245,10 +14249,10 @@
           "side": "long",
           "qty": "1051",
           "signed_qty": 1051,
-          "value_rub": 1007246.87,
+          "value_rub": 1007772.37,
           "status": "ok",
-          "avg_px": "958.37",
-          "mark": "958.37"
+          "avg_px": "958.87",
+          "mark": "958.87"
         },
         {
           "symbol": "CRH7",
@@ -14257,11 +14261,11 @@
           "side": "short",
           "qty": "46",
           "signed_qty": -46,
-          "notional_rub": 573482,
+          "notional_rub": 573896,
           "go_rub": 57252.52,
           "status": "ok",
           "avg_px": "12.5872",
-          "mark": "12.467"
+          "mark": "12.476"
         },
         {
           "symbol": "MMH7",
@@ -14270,11 +14274,11 @@
           "side": "short",
           "qty": "16",
           "signed_qty": -16,
-          "notional_rub": 358768,
+          "notional_rub": 358776,
           "go_rub": 42949.92,
           "status": "ok",
           "avg_px": "2254.7611",
-          "mark": "2242.3"
+          "mark": "2242.35"
         },
         {
           "symbol": "GLDRUBF",
@@ -14283,11 +14287,11 @@
           "side": "long",
           "qty": "23",
           "signed_qty": 23,
-          "notional_rub": 220643.6,
+          "notional_rub": 221053,
           "go_rub": 21922.91,
           "status": "ok",
           "avg_px": "9489.5",
-          "mark": "9593.2"
+          "mark": "9611"
         }
       ],
       "history": [
@@ -15632,8 +15636,8 @@
           "equity": 1022118.69
         },
         {
-          "t": "2026-12-24T13:42:11Z",
-          "equity": 1022108.18
+          "t": "2026-12-24T14:00:00Z",
+          "equity": 1022621.08
         }
       ],
       "equity_curve": [
@@ -16978,21 +16982,21 @@
           "equity": "1022118.69"
         },
         {
-          "t": "2026-12-24T13:42:11Z",
-          "equity": "1022108.18"
+          "t": "2026-12-24T14:00:00Z",
+          "equity": "1022621.08"
         }
       ],
       "note": "Бумага. «Трио-360 · Всепогодный» (CR, MXI, GLDRUBF под 100% залог ближних ОФЗ <= 1 г., только MOEX), старт 1 000 000 RUB. На биржу ордера не идут.",
       "seed_capital": 1000000,
-      "cash_rub": 14861.31,
+      "cash_rub": 14848.71,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1051,
-      "ofz_value_rub": 1007246.87,
-      "pct_return": 2.2108,
+      "ofz_value_rub": 1007772.37,
+      "pct_return": 2.2621,
       "as_of": "2026-12-24",
       "go_used_rub": 122125.35,
-      "go_pct": 11.95,
-      "collateral_coverage_x": 7.79
+      "go_pct": 11.94,
+      "collateral_coverage_x": 7.8
     },
     {
       "bot_id": "moex_quad_360_oil_v1",
@@ -17002,9 +17006,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1005506.96",
-      "cash": "4010.31",
-      "updated_utc": "2026-12-24T13:44:24Z",
+      "equity": "1005796.18",
+      "cash": "3829.28",
+      "updated_utc": "2026-12-24T14:26:23Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -17013,10 +17017,10 @@
           "side": "long",
           "qty": "1045",
           "signed_qty": 1045,
-          "value_rub": 1001496.65,
+          "value_rub": 1001966.9,
           "status": "ok",
-          "avg_px": "958.37",
-          "mark": "958.37"
+          "avg_px": "958.82",
+          "mark": "958.82"
         },
         {
           "symbol": "CRH7",
@@ -17025,11 +17029,11 @@
           "side": "short",
           "qty": "46",
           "signed_qty": -46,
-          "notional_rub": 573482,
+          "notional_rub": 573896,
           "go_rub": 57252.52,
           "status": "ok",
           "avg_px": "12.586",
-          "mark": "12.467"
+          "mark": "12.476"
         },
         {
           "symbol": "IMOEXF",
@@ -17038,11 +17042,11 @@
           "side": "short",
           "qty": "17",
           "signed_qty": -17,
-          "notional_rub": 371875,
+          "notional_rub": 371705,
           "go_rub": 37326.73,
           "status": "ok",
           "avg_px": "2229.7222",
-          "mark": "2187.5"
+          "mark": "2186.5"
         },
         {
           "symbol": "GLDRUBF",
@@ -17051,11 +17055,11 @@
           "side": "long",
           "qty": "24",
           "signed_qty": 24,
-          "notional_rub": 230236.8,
+          "notional_rub": 230664,
           "go_rub": 22876.08,
           "status": "ok",
           "avg_px": "9489.5",
-          "mark": "9593.2"
+          "mark": "9611"
         },
         {
           "symbol": "EHF7",
@@ -17064,11 +17068,11 @@
           "side": "short",
           "qty": "101",
           "signed_qty": -101,
-          "notional_rub": 132213.75,
+          "notional_rub": 132080.7,
           "go_rub": 50754.52,
           "status": "ok",
           "avg_px": "1547.9",
-          "mark": "1590"
+          "mark": "1588.4"
         },
         {
           "symbol": "BRF7",
@@ -17077,11 +17081,11 @@
           "side": "long",
           "qty": "3",
           "signed_qty": 3,
-          "notional_rub": 223332.7,
+          "notional_rub": 222492.92,
           "go_rub": 47293.23,
           "status": "ok",
           "avg_px": "89.2244",
-          "mark": "90.42"
+          "mark": "90.08"
         },
         {
           "symbol": "GNH7",
@@ -17090,11 +17094,11 @@
           "side": "long",
           "qty": "8",
           "signed_qty": 8,
-          "notional_rub": 244091.33,
+          "notional_rub": 244433.83,
           "go_rub": 18984.64,
           "status": "ok",
           "avg_px": "3761.5",
-          "mark": "3705.9"
+          "mark": "3711.1"
         }
       ],
       "history": [
@@ -17719,8 +17723,8 @@
           "equity": 1005517.41
         },
         {
-          "t": "2026-12-24T13:44:24Z",
-          "equity": 1005506.96
+          "t": "2026-12-24T14:00:00Z",
+          "equity": 1005796.18
         }
       ],
       "equity_curve": [
@@ -18345,20 +18349,20 @@
           "equity": "1005517.41"
         },
         {
-          "t": "2026-12-24T13:44:24Z",
-          "equity": "1005506.96"
+          "t": "2026-12-24T14:00:00Z",
+          "equity": "1005796.18"
         }
       ],
       "note": "Бумага. «Кватро-360 + Нефть + Золото BFLY» (CR, IMOEXF, GLDRUBF, EH + BR BFLY+VIX20 + GOLDM BFLY под 100% залог ближних ОФЗ <= 1 г.), старт 1 000 000 RUB. На биржу ордера не идут.",
       "seed_capital": 1000000,
-      "cash_rub": 4010.31,
+      "cash_rub": 3829.28,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1045,
-      "ofz_value_rub": 1001496.65,
-      "pct_return": 0.5507,
+      "ofz_value_rub": 1001966.9,
+      "pct_return": 0.5796,
       "as_of": "2026-12-24",
       "go_used_rub": 234487.72,
-      "go_pct": 23.32,
+      "go_pct": 23.31,
       "collateral_coverage_x": 3.99
     },
     {
@@ -18369,9 +18373,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "993591.28",
-      "cash": "3584.74",
-      "updated_utc": "2026-12-24T13:46:53Z",
+      "equity": "993571.16",
+      "cash": "3110.10",
+      "updated_utc": "2026-12-24T14:28:52Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -18381,10 +18385,10 @@
           "qty": "1033",
           "signed_qty": 1033,
           "status": "ok",
-          "notional_rub": 990006.54,
+          "notional_rub": 990461.06,
           "go_rub": 0,
-          "avg_px": "958.38",
-          "mark": "958.38"
+          "avg_px": "958.82",
+          "mark": "958.82"
         },
         {
           "symbol": "NRZ6",
@@ -18394,10 +18398,10 @@
           "qty": "533",
           "signed_qty": 533,
           "status": "ok",
-          "notional_rub": 151568.05,
+          "notional_rub": 151348.64,
           "go_rub": 36137.4,
           "avg_px": "3.5972",
-          "mark": "3.454"
+          "mark": "3.449"
         },
         {
           "symbol": "GNH7",
@@ -18407,10 +18411,10 @@
           "qty": "10",
           "signed_qty": 10,
           "status": "ok",
-          "notional_rub": 305114.16,
+          "notional_rub": 305542.29,
           "go_rub": 23730.8,
           "avg_px": "3744.89",
-          "mark": "3705.9"
+          "mark": "3711.1"
         },
         {
           "symbol": "LKH7",
@@ -18420,10 +18424,10 @@
           "qty": "2",
           "signed_qty": -2,
           "status": "ok",
-          "notional_rub": 108330,
+          "notional_rub": 108596,
           "go_rub": 20186.6,
           "avg_px": "56428",
-          "mark": "54165"
+          "mark": "54298"
         },
         {
           "symbol": "ONH7",
@@ -18433,10 +18437,10 @@
           "qty": "38",
           "signed_qty": 38,
           "status": "ok",
-          "notional_rub": 127072,
+          "notional_rub": 126882,
           "go_rub": 34940.24,
           "avg_px": "3359.4884",
-          "mark": "3344"
+          "mark": "3339"
         },
         {
           "symbol": "PXH7",
@@ -18446,10 +18450,10 @@
           "qty": "16",
           "signed_qty": -16,
           "status": "ok",
-          "notional_rub": 131872,
+          "notional_rub": 131744,
           "go_rub": 25572.96,
           "avg_px": "9038.625",
-          "mark": "8242"
+          "mark": "8234"
         },
         {
           "symbol": "RNH7",
@@ -18459,10 +18463,10 @@
           "qty": "4",
           "signed_qty": 4,
           "status": "ok",
-          "notional_rub": 125924,
+          "notional_rub": 125596,
           "go_rub": 27882.48,
           "avg_px": "32551",
-          "mark": "31481"
+          "mark": "31399"
         },
         {
           "symbol": "TTH7",
@@ -18472,10 +18476,10 @@
           "qty": "2",
           "signed_qty": 2,
           "status": "ok",
-          "notional_rub": 109094,
+          "notional_rub": 109208,
           "go_rub": 21008.78,
           "avg_px": "53870",
-          "mark": "54547"
+          "mark": "54604"
         },
         {
           "symbol": "VBH7",
@@ -18485,10 +18489,10 @@
           "qty": "26",
           "signed_qty": -26,
           "status": "ok",
-          "notional_rub": 140322,
+          "notional_rub": 140218,
           "go_rub": 26071.24,
           "avg_px": "5573.8846",
-          "mark": "5397"
+          "mark": "5393"
         },
         {
           "symbol": "UCH7",
@@ -18498,20 +18502,20 @@
           "qty": "20",
           "signed_qty": 20,
           "status": "ok",
-          "notional_rub": 1633812.29,
+          "notional_rub": 1633566.93,
           "go_rub": 165831,
           "avg_px": "6.7173",
-          "mark": "6.659"
+          "mark": "6.658"
         }
       ],
       "history": [],
       "equity_curve": [],
       "note": "РФ, бумага, старт 1 000 000 RUB. «MOEX Кривые и Кэрри» (SAT-A): 100% залог в ближних ОФЗ-ПД <= 1 г., 4 рукава — NGM carry, GOLDM butterfly (GD*), RF_CS_DIV 3L/3S из 16 акций, UCNY carry×DXY60; Inverse-Vol + VT 15%, ГО <= 45%. На биржу ордера не идут.",
       "seed_capital": 1000000,
-      "cash_rub": 3584.74,
+      "cash_rub": 3110.1,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1033,
-      "ofz_value_rub": 990006.54,
+      "ofz_value_rub": 990461.06,
       "go_used_rub": 381361.5,
       "go_pct": 38.38,
       "collateral_coverage_x": 2.42,
@@ -18544,7 +18548,7 @@
           "status": "ok"
         }
       ],
-      "pct_return": -0.6409
+      "pct_return": -0.6429
     },
     {
       "bot_id": "moex_crypto_wave",
