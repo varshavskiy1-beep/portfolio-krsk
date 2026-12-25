@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-25T05:10:44Z",
+  "generated_at": "2026-12-25T05:32:00Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -5206,21 +5206,21 @@
       "account_id": "cny_mom_h360",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "285958.43",
-      "cash": "8455.570521741001",
-      "updated_utc": "2026-12-25T04:21:01Z",
+      "equity": "285857.23",
+      "cash": "8341.570521740963",
+      "updated_utc": "2026-12-25T05:21:01Z",
       "positions": [
         {
           "symbol": "LQDT",
           "side": "long",
           "qty": "128029",
-          "avg_px": "2.1675"
+          "avg_px": "2.1676"
         },
         {
           "symbol": "CRH7",
           "side": "short",
           "qty": "-57",
-          "avg_px": "12.513"
+          "avg_px": "12.515"
         }
       ],
       "history": [
@@ -11267,6 +11267,10 @@
         {
           "t": "2026-12-25T06:00:00",
           "equity": "285958.43"
+        },
+        {
+          "t": "2026-12-25T07:00:00",
+          "equity": "285857.23"
         }
       ],
       "note": "Бумага. «Юань 360», старт 300000 RUB. Паи LQDT и фьючерс юаня CR. Дисконт пая 0: пай в залог целиком. Фьючерс юаня по сигналу. На биржу ордера не идут.",
@@ -11275,7 +11279,7 @@
       "generation": "cny-journal-capital-v1",
       "start": "2026-10-23T08:00:00",
       "as_of": "2026-12-25",
-      "pct_return": -4.680523333333331
+      "pct_return": -4.714256666666672
     },
     {
       "bot_id": "rf_bonds_rate_cycle",
@@ -19329,53 +19333,46 @@
       "currency": "RUB",
       "seed": "1000000",
       "initial_equity": "1000000",
-      "equity": "1000155.70",
-      "nav_pure_rub": "999751.70",
-      "nav_lqdt_rub": "1000155.70",
+      "equity": "987995.15",
+      "nav_pure_rub": "987183.53",
+      "nav_lqdt_rub": "987995.15",
       "cash": null,
-      "updated_utc": "2026-12-23T09:21:33Z",
+      "updated_utc": "2026-12-25T05:24:04Z",
       "positions": [
         {
           "symbol": "USDRUBF",
           "side": "long",
-          "qty": "2",
-          "mark": "82.62",
-          "avg_px": "82.62"
+          "qty": "1",
+          "mark": "82.19",
+          "avg_px": "82.19"
         },
         {
           "symbol": "IMOEXF",
           "side": "short",
           "qty": "9",
-          "mark": "2153",
-          "avg_px": "2153"
+          "mark": "2192.5",
+          "avg_px": "2192.5"
         },
         {
           "symbol": "RGBIF",
           "side": "short",
           "qty": "20",
-          "mark": "108.02",
-          "avg_px": "108.02"
+          "mark": "108.59",
+          "avg_px": "108.59"
         },
         {
           "symbol": "SRH7",
           "side": "short",
           "qty": "6",
-          "mark": "28012",
-          "avg_px": "28012"
-        },
-        {
-          "symbol": "GZH7",
-          "side": "short",
-          "qty": "8",
-          "mark": "9316",
-          "avg_px": "9316"
+          "mark": "28595",
+          "avg_px": "28595"
         },
         {
           "symbol": "VBH7",
           "side": "short",
           "qty": "10",
-          "mark": "5303",
-          "avg_px": "5303"
+          "mark": "5427",
+          "avg_px": "5427"
         }
       ],
       "history": [
@@ -19388,6 +19385,11 @@
           "t": "2026-12-23T09:21:33Z",
           "equity": "1000155.70",
           "nav_lqdt_rub": "1000155.70"
+        },
+        {
+          "t": "2026-12-25T05:24:04Z",
+          "equity": "987995.15",
+          "nav_lqdt_rub": "987995.15"
         }
       ],
       "equity_curve": [
@@ -19402,10 +19404,16 @@
           "equity": "1000155.70",
           "nav_lqdt_rub": "1000155.70",
           "nav_pure_rub": "999751.70"
+        },
+        {
+          "t": "2026-12-25T05:24:04Z",
+          "equity": "987995.15",
+          "nav_lqdt_rub": "987995.15",
+          "nav_pure_rub": "987183.53"
         }
       ],
       "note": "Бумага. «Комон Ансамбль трендов 1× (неквал)», плечо 1.0×, старт 1 000 000 RUB. Слот 11:00 МСК. Главное эквити — NAV с LQDT. AUM 100 млн ₽ — режим ёмкости Comon, не банк карточки. На биржу ордера не идут.",
-      "as_of": "2026-12-23"
+      "as_of": "2026-12-25"
     },
     {
       "bot_id": "moex_comon_p3",
@@ -19414,53 +19422,53 @@
       "currency": "RUB",
       "seed": "1000000",
       "initial_equity": "1000000",
-      "equity": "999783.27",
-      "nav_pure_rub": "999783.27",
-      "nav_lqdt_rub": "999783.27",
+      "equity": "988541.24",
+      "nav_pure_rub": "987902.10",
+      "nav_lqdt_rub": "988541.24",
       "cash": null,
-      "updated_utc": "2026-12-23T09:22:06Z",
+      "updated_utc": "2026-12-25T05:24:37Z",
       "positions": [
         {
           "symbol": "USDRUBF",
           "side": "long",
-          "qty": "1",
-          "mark": "82.62",
-          "avg_px": "82.62"
+          "qty": "2",
+          "mark": "82.09",
+          "avg_px": "82.09"
         },
         {
           "symbol": "IMOEXF",
           "side": "short",
-          "qty": "9",
-          "mark": "2153",
-          "avg_px": "2153"
+          "qty": "17",
+          "mark": "2187",
+          "avg_px": "2187"
         },
         {
           "symbol": "RGBIF",
           "side": "short",
-          "qty": "16",
-          "mark": "108.02",
-          "avg_px": "108.02"
+          "qty": "31",
+          "mark": "108.89",
+          "avg_px": "108.89"
         },
         {
           "symbol": "SRH7",
           "side": "short",
-          "qty": "6",
-          "mark": "28012",
-          "avg_px": "28012"
+          "qty": "11",
+          "mark": "28650",
+          "avg_px": "28650"
         },
         {
           "symbol": "GZH7",
           "side": "short",
-          "qty": "7",
-          "mark": "9316",
-          "avg_px": "9316"
+          "qty": "14",
+          "mark": "9473",
+          "avg_px": "9473"
         },
         {
           "symbol": "VBH7",
           "side": "short",
-          "qty": "9",
-          "mark": "5303",
-          "avg_px": "5303"
+          "qty": "18",
+          "mark": "5393",
+          "avg_px": "5393"
         }
       ],
       "history": [
@@ -19473,6 +19481,21 @@
           "t": "2026-12-23T09:22:06Z",
           "equity": "999783.27",
           "nav_lqdt_rub": "999783.27"
+        },
+        {
+          "t": "2026-12-25T05:23:46Z",
+          "equity": "989517.69",
+          "nav_lqdt_rub": "989517.69"
+        },
+        {
+          "t": "2026-12-25T05:24:18Z",
+          "equity": "987808.62",
+          "nav_lqdt_rub": "987808.62"
+        },
+        {
+          "t": "2026-12-25T05:24:37Z",
+          "equity": "988541.24",
+          "nav_lqdt_rub": "988541.24"
         }
       ],
       "equity_curve": [
@@ -19487,10 +19510,28 @@
           "equity": "999783.27",
           "nav_lqdt_rub": "999783.27",
           "nav_pure_rub": "999783.27"
+        },
+        {
+          "t": "2026-12-25T05:23:46Z",
+          "equity": "989517.69",
+          "nav_lqdt_rub": "989517.69",
+          "nav_pure_rub": "989195.99"
+        },
+        {
+          "t": "2026-12-25T05:24:18Z",
+          "equity": "987808.62",
+          "nav_lqdt_rub": "987808.62",
+          "nav_pure_rub": "987487.47"
+        },
+        {
+          "t": "2026-12-25T05:24:37Z",
+          "equity": "988541.24",
+          "nav_lqdt_rub": "988541.24",
+          "nav_pure_rub": "987902.10"
         }
       ],
       "note": "Бумага. «Комон Ансамбль трендов 1.5× (квал)», плечо 1.5×, старт 1 000 000 RUB. Слоты 11:00 и 17:00 МСК, утро — только первый транш TWAP. Главное эквити — NAV с LQDT. AUM 300 млн ₽ — режим ёмкости Comon, не банк карточки. На биржу ордера не идут.",
-      "as_of": "2026-12-23"
+      "as_of": "2026-12-25"
     }
   ],
   "manifest": [
