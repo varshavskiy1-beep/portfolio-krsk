@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-25T07:41:01Z",
+  "generated_at": "2026-12-25T07:59:07Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -28,7 +28,16 @@
       "currency": "RUB",
       "equity": "902296.4501464803",
       "updated_utc": "2026-12-25T00:00:03.487762Z",
-      "positions": [],
+      "positions": [
+        {
+          "position_id": "p_8b328c0d550f",
+          "symbol": "LKOH",
+          "side": "short",
+          "qty": "42.0",
+          "avg_px": "5257.37",
+          "stop_px": "5273.65125"
+        }
+      ],
       "seed": "1000000"
     },
     {
@@ -14469,9 +14478,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1021890.16",
+      "equity": "1021753.53",
       "cash": "12593.84",
-      "updated_utc": "2026-12-25T07:24:12Z",
+      "updated_utc": "2026-12-25T07:42:08Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -14480,10 +14489,10 @@
           "side": "long",
           "qty": "1051",
           "signed_qty": 1051,
-          "value_rub": 1009296.32,
+          "value_rub": 1009159.69,
           "status": "ok",
-          "avg_px": "960.32",
-          "mark": "960.32"
+          "avg_px": "960.19",
+          "mark": "960.19"
         },
         {
           "symbol": "CRH7",
@@ -15913,6 +15922,10 @@
         {
           "t": "2026-12-25T07:00:00Z",
           "equity": 1021890.16
+        },
+        {
+          "t": "2026-12-25T07:42:08Z",
+          "equity": 1021753.53
         }
       ],
       "equity_curve": [
@@ -17303,6 +17316,10 @@
         {
           "t": "2026-12-25T07:00:00Z",
           "equity": "1021890.16"
+        },
+        {
+          "t": "2026-12-25T07:42:08Z",
+          "equity": "1021753.53"
         }
       ],
       "note": "Бумага. «Трио-360 · Всепогодный» (CR, MXI, GLDRUBF под 100% залог ближних ОФЗ <= 1 г., только MOEX), старт 1 000 000 RUB. На биржу ордера не идут.",
@@ -17310,11 +17327,11 @@
       "cash_rub": 12593.84,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1051,
-      "ofz_value_rub": 1009296.32,
-      "pct_return": 2.189,
+      "ofz_value_rub": 1009159.69,
+      "pct_return": 2.1754,
       "as_of": "2026-12-25",
       "go_used_rub": 136776.23,
-      "go_pct": 13.38,
+      "go_pct": 13.39,
       "collateral_coverage_x": 6.95
     },
     {
@@ -17325,9 +17342,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1005464.46",
+      "equity": "1005328.61",
       "cash": "1930.06",
-      "updated_utc": "2026-12-25T07:26:21Z",
+      "updated_utc": "2026-12-25T07:44:21Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -17336,10 +17353,10 @@
           "side": "long",
           "qty": "1045",
           "signed_qty": 1045,
-          "value_rub": 1003534.4,
+          "value_rub": 1003398.55,
           "status": "ok",
-          "avg_px": "960.32",
-          "mark": "960.32"
+          "avg_px": "960.19",
+          "mark": "960.19"
         },
         {
           "symbol": "CRH7",
@@ -18088,6 +18105,10 @@
         {
           "t": "2026-12-25T07:00:00Z",
           "equity": 1005464.46
+        },
+        {
+          "t": "2026-12-25T07:44:21Z",
+          "equity": 1005328.61
         }
       ],
       "equity_curve": [
@@ -18758,6 +18779,10 @@
         {
           "t": "2026-12-25T07:00:00Z",
           "equity": "1005464.46"
+        },
+        {
+          "t": "2026-12-25T07:44:21Z",
+          "equity": "1005328.61"
         }
       ],
       "note": "Бумага. «Кватро-360 + Нефть + Золото BFLY» (CR, IMOEXF, GLDRUBF, EH + BR BFLY+VIX20 + GOLDM BFLY под 100% залог ближних ОФЗ <= 1 г.), старт 1 000 000 RUB. На биржу ордера не идут.",
@@ -18765,11 +18790,11 @@
       "cash_rub": 1930.06,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1045,
-      "ofz_value_rub": 1003534.4,
-      "pct_return": 0.5464,
+      "ofz_value_rub": 1003398.55,
+      "pct_return": 0.5329,
       "as_of": "2026-12-25",
       "go_used_rub": 238926.77,
-      "go_pct": 23.76,
+      "go_pct": 23.77,
       "collateral_coverage_x": 3.91
     },
     {
@@ -18780,22 +18805,22 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "988125.28",
-      "cash": "-1923.40",
-      "updated_utc": "2026-12-25T07:28:46Z",
+      "equity": "988050.46",
+      "cash": "954.58",
+      "updated_utc": "2026-12-25T07:47:17Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
           "secid": "SU26232RMFS7",
           "code": "OFZ",
           "side": "long",
-          "qty": "1031",
-          "signed_qty": 1031,
+          "qty": "1028",
+          "signed_qty": 1028,
           "status": "ok",
-          "notional_rub": 990048.68,
+          "notional_rub": 987095.88,
           "go_rub": 0,
-          "avg_px": "960.28",
-          "mark": "960.28"
+          "avg_px": "960.21",
+          "mark": "960.21"
         },
         {
           "symbol": "NRF7",
@@ -18919,12 +18944,12 @@
       "equity_curve": [],
       "note": "РФ, бумага, старт 1 000 000 RUB. «MOEX Кривые и Кэрри» (SAT-A): 100% залог в ближних ОФЗ-ПД <= 1 г., 4 рукава — NGM carry, GOLDM butterfly (GD*), RF_CS_DIV 3L/3S из 16 акций, UCNY carry×DXY60; Inverse-Vol + VT 15%, ГО <= 45%. На биржу ордера не идут.",
       "seed_capital": 1000000,
-      "cash_rub": -1923.4,
+      "cash_rub": 954.58,
       "ofz_secid": "SU26232RMFS7",
-      "ofz_qty": 1031,
-      "ofz_value_rub": 990048.68,
+      "ofz_qty": 1028,
+      "ofz_value_rub": 987095.88,
       "go_used_rub": 384700.41,
-      "go_pct": 38.93,
+      "go_pct": 38.94,
       "collateral_coverage_x": 2.39,
       "as_of": "2026-12-25",
       "sleeves_summary": [
@@ -18955,7 +18980,7 @@
           "status": "ok"
         }
       ],
-      "pct_return": -1.1875
+      "pct_return": -1.195
     },
     {
       "bot_id": "moex_crypto_wave",
