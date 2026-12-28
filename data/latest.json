@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-28T07:27:40Z",
+  "generated_at": "2026-12-28T07:41:45Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -12188,9 +12188,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1041054.05",
-      "cash": "8370.83",
-      "updated_utc": "2026-12-28T06:40:06Z",
+      "equity": "1040591.25",
+      "cash": "7908.03",
+      "updated_utc": "2026-12-28T07:39:32Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -12213,7 +12213,7 @@
           "signed_qty": -50,
           "notional_rub": 623150,
           "go_rub": 61890.5,
-          "status": "ok",
+          "status": "degraded_hold",
           "avg_px": "12.5879",
           "mark": "12.463"
         },
@@ -12226,7 +12226,7 @@
           "signed_qty": -17,
           "notional_rub": 375275,
           "go_rub": 37596.52,
-          "status": "ok",
+          "status": "degraded_hold",
           "avg_px": "2200.5",
           "mark": "2207.5"
         },
@@ -12237,11 +12237,11 @@
           "side": "short",
           "qty": "26",
           "signed_qty": -26,
-          "notional_rub": 247325,
+          "notional_rub": 247787.8,
           "go_rub": 25099.1,
           "status": "ok",
           "avg_px": "9603",
-          "mark": "9512.5"
+          "mark": "9530.3"
         },
         {
           "symbol": "EHF7",
@@ -12252,7 +12252,7 @@
           "signed_qty": -94,
           "notional_rub": 121337.63,
           "go_rub": 49606.62,
-          "status": "ok",
+          "status": "degraded_hold",
           "avg_px": "1547.9",
           "mark": "1576.1"
         }
@@ -13713,6 +13713,10 @@
         {
           "t": "2026-12-28T06:00:00Z",
           "equity": 1041054.05
+        },
+        {
+          "t": "2026-12-28T07:00:00Z",
+          "equity": 1040591.25
         }
       ],
       "equity_curve": [
@@ -15171,18 +15175,22 @@
         {
           "t": "2026-12-28T06:00:00Z",
           "equity": "1041054.05"
+        },
+        {
+          "t": "2026-12-28T07:00:00Z",
+          "equity": "1040591.25"
         }
       ],
       "note": "Бумага. «Кватро-360 Ставка и Крипта» (CR, IMOEXF, GLDRUBF, EH под 100% залог ближних ОФЗ <= 1 г.), старт 1 000 000 RUB. На биржу ордера не идут.",
       "seed_capital": 1000000,
-      "cash_rub": 8370.83,
+      "cash_rub": 7908.03,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1074,
       "ofz_value_rub": 1032683.22,
-      "pct_return": 4.1054,
+      "pct_return": 4.0591,
       "as_of": "2026-12-28",
       "go_used_rub": 174192.74,
-      "go_pct": 16.73,
+      "go_pct": 16.74,
       "collateral_coverage_x": 5.56
     },
     {
@@ -20335,9 +20343,9 @@
       "currency": "RUB",
       "seed": "300000",
       "initial_equity": "300000",
-      "equity": "285023.20",
-      "cash": "294203.20",
-      "updated_utc": "2026-12-25T21:02:06Z",
+      "equity": "285553.75",
+      "cash": "293953.75",
+      "updated_utc": "2026-12-28T07:29:49Z",
       "positions": [
         {
           "symbol": "CNYRUBF",
@@ -20345,7 +20353,7 @@
           "qty": "60",
           "avg_px": "12.417",
           "entry_price": "12.417",
-          "mark": "12.264"
+          "mark": "12.277"
         }
       ],
       "history": [
@@ -20424,6 +20432,10 @@
         {
           "t": "2026-12-25",
           "equity": 285023.2
+        },
+        {
+          "t": "2026-12-28",
+          "equity": 285553.75
         }
       ],
       "equity_curve": [
@@ -20502,11 +20514,15 @@
         {
           "t": "2026-12-25T00:00:00Z",
           "equity": 285023.2
+        },
+        {
+          "t": "2026-12-28T00:00:00Z",
+          "equity": 285553.75
         }
       ],
       "note": "Бумага. «DC Lab CNYRUBF» (DC_LAB_H1_CNYRUBF_D20_L25), старт 300000 RUB. H1 сигнал / D1 канал Donchian20, плечо ~2,5×, FORTS CNYRUBF. На биржу ордера не идут.",
-      "book_equity_rub": "294203.20",
-      "as_of": "2026-12-25",
+      "book_equity_rub": "293953.75",
+      "as_of": "2026-12-28",
       "regime": "LONG"
     },
     {
