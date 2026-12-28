@@ -18,14 +18,33 @@ export const FORTS_ADR_STATIC_BOT_ID = "forts_adr_static";
 export const FORTS_ADR_STATIC_ACCOUNT_ID = "forts_adr_static";
 export const FORTS_ADR_STATIC_SERIES_KEY = `${FORTS_ADR_STATIC_BOT_ID}::${FORTS_ADR_STATIC_ACCOUNT_ID}`;
 
-/** Снятый Who-Pays paper_us_eq: owner KILL S5×US_EQ 2026-11-20 (аудит ce393d9c). */
+/** Retired who_pays family: owner KILL after audit AUD05. */
 export const WHO_PAYS_BOT_ID = "who_pays";
 export const WHO_PAYS_US_EQ_ACCOUNT_ID = "paper_us_eq";
 export const WHO_PAYS_US_EQ_SERIES_KEY = `${WHO_PAYS_BOT_ID}::${WHO_PAYS_US_EQ_ACCOUNT_ID}`;
-
-/** Снятый Who-Pays paper_crypto_spot: owner KILL CRYPTO_SPOT 2026-11-30 (mid- even without fees). */
 export const WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID = "paper_crypto_spot";
 export const WHO_PAYS_CRYPTO_SPOT_SERIES_KEY = `${WHO_PAYS_BOT_ID}::${WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID}`;
+export const WHO_PAYS_RU_EQ_ACCOUNT_ID = "paper_ru_eq";
+export const WHO_PAYS_FORTS_ACCOUNT_ID = "paper_forts";
+export const WHO_PAYS_CRYPTO_PERP_ACCOUNT_ID = "paper_crypto_perp";
+export const WHO_PAYS_RU_EQ_SERIES_KEY = `${WHO_PAYS_BOT_ID}::${WHO_PAYS_RU_EQ_ACCOUNT_ID}`;
+export const WHO_PAYS_FORTS_SERIES_KEY = `${WHO_PAYS_BOT_ID}::${WHO_PAYS_FORTS_ACCOUNT_ID}`;
+export const WHO_PAYS_CRYPTO_PERP_SERIES_KEY = `${WHO_PAYS_BOT_ID}::${WHO_PAYS_CRYPTO_PERP_ACCOUNT_ID}`;
+/** Hash/feed aliases that must not resurrect the card. */
+export const WHO_PAYS_ALIASES = [
+  "who-pays",
+  "who_pays_paper",
+  "who-pays-paper",
+  "who_pays_sensors",
+  "who-pays-sensors",
+];
+export const WHO_PAYS_ACCOUNT_IDS = [
+  WHO_PAYS_US_EQ_ACCOUNT_ID,
+  WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID,
+  WHO_PAYS_RU_EQ_ACCOUNT_ID,
+  WHO_PAYS_FORTS_ACCOUNT_ID,
+  WHO_PAYS_CRYPTO_PERP_ACCOUNT_ID,
+];
 
 /** Снятый v6b1: tester KILL paper-log honest retest 2026-11-23 (SHA 4c4f529…). */
 export const V6B1_BOT_ID = "v6b1";
@@ -285,8 +304,9 @@ export const HIDDEN_PORTAL_IDS = new Set([
   PUMP_RADAR_ACCOUNT_ID,
   FORTS_ADR_STATIC_BOT_ID,
   FORTS_ADR_STATIC_ACCOUNT_ID,
-  WHO_PAYS_US_EQ_ACCOUNT_ID,
-  WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID,
+  WHO_PAYS_BOT_ID,
+  ...WHO_PAYS_ALIASES,
+  ...WHO_PAYS_ACCOUNT_IDS,
   V6B1_BOT_ID,
   V6B1_ACCOUNT_ID,
   YOUNG_BOUNCE_BOT_ID,

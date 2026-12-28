@@ -470,7 +470,11 @@ test("neighbor RUB cards stay separate; retired ids stay hidden", () => {
   for (const id of [
     V6B1_BOT_ID,
     WHO_PAYS_US_EQ_ACCOUNT_ID,
+    "who_pays",
     "paper_crypto_spot",
+    "paper_ru_eq",
+    "paper_forts",
+    "paper_crypto_perp",
     PUMP_RADAR_BOT_ID,
     FORTS_ADR_ADAPTIVE_BOT_ID,
     FORTS_ADR_STATIC_BOT_ID,

@@ -1,7 +1,7 @@
 /**
  * Десятка Earn paper seed reset (2026-12-02):
  * drop the old ~8878.9825 USD book (today's morning tail) and start from
- * 10 000 USD. who_pays ru/forts/perp keep their own cutoffs. Retired ids stay hidden.
+ * 10 000 USD. Retired ids, including who_pays, stay hidden.
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -27,13 +27,6 @@ import {
   DESYATKA_EARN_RESET_LINE,
   DESYATKA_EARN_SERIES_KEY,
   HISTORY_RESETS,
-  WHO_PAYS_CRYPTO_PERP_SERIES_KEY,
-  WHO_PAYS_FIX1_RESET_EQUITY,
-  WHO_PAYS_FIX1_RESET_FROM,
-  WHO_PAYS_FORTS_SERIES_KEY,
-  WHO_PAYS_PERP_FIX1_RESET_EQUITY,
-  WHO_PAYS_PERP_FIX1_RESET_FROM,
-  WHO_PAYS_RU_EQ_SERIES_KEY,
   applyFeedResets,
   applyHistoryResets,
   filterResetPoints,
@@ -57,9 +50,6 @@ import { canonicalCurrency } from "./cashCurrency.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DES = DESYATKA_EARN_SERIES_KEY;
-const RU = WHO_PAYS_RU_EQ_SERIES_KEY;
-const FORTS = WHO_PAYS_FORTS_SERIES_KEY;
-const PERP = WHO_PAYS_CRYPTO_PERP_SERIES_KEY;
 const LAST_OLD = "2026-12-02T03:05:01Z";
 const FIRST_NEW = "2026-12-02T07:16:06Z";
 const OLD_EQUITY = 8878.9825;
@@ -90,24 +80,6 @@ function staleLatest() {
         equity: "1000000.0",
         seed: "1000000",
         updated_utc: "2026-11-30T12:11:29.114805Z",
-      },
-      {
-        bot_id: WHO_PAYS_BOT_ID,
-        account_id: "paper_forts",
-        venue: "FORTS",
-        currency: "RUB",
-        equity: "1000000.0",
-        seed: "1000000",
-        updated_utc: "2026-11-30T12:11:29.117150Z",
-      },
-      {
-        bot_id: WHO_PAYS_BOT_ID,
-        account_id: "paper_crypto_perp",
-        venue: "CRYPTO_PERP",
-        currency: "USDT",
-        equity: "10000.0",
-        seed: "10000",
-        updated_utc: "2026-11-30T12:11:29.120059Z",
       },
       {
         bot_id: WHO_PAYS_BOT_ID,
@@ -154,26 +126,12 @@ function staleHistory() {
           { t: LAST_OLD, equity: OLD_EQUITY },
         ],
       },
-      [RU]: {
+      "who_pays::paper_ru_eq": {
         bot_id: WHO_PAYS_BOT_ID,
         account_id: "paper_ru_eq",
         currency: "RUB",
         seed: 1_000_000,
-        points: [{ t: WHO_PAYS_FIX1_RESET_FROM, equity: 1_000_000 }],
-      },
-      [FORTS]: {
-        bot_id: WHO_PAYS_BOT_ID,
-        account_id: "paper_forts",
-        currency: "RUB",
-        seed: 1_000_000,
-        points: [{ t: WHO_PAYS_FIX1_RESET_FROM, equity: 1_000_000 }],
-      },
-      [PERP]: {
-        bot_id: WHO_PAYS_BOT_ID,
-        account_id: "paper_crypto_perp",
-        currency: "USDT",
-        seed: 10_000,
-        points: [{ t: WHO_PAYS_PERP_FIX1_RESET_FROM, equity: 10_000 }],
+        points: [{ t: "2026-11-30T09:38:00Z", equity: 1_000_000 }],
       },
     },
   };
@@ -203,24 +161,6 @@ function livePagesLatest() {
         seed: "1000000",
         updated_utc: "2026-11-30T12:11:29.114805Z",
       },
-      {
-        bot_id: WHO_PAYS_BOT_ID,
-        account_id: "paper_forts",
-        venue: "FORTS",
-        currency: "RUB",
-        equity: "1000000.0",
-        seed: "1000000",
-        updated_utc: "2026-11-30T12:11:29.117150Z",
-      },
-      {
-        bot_id: WHO_PAYS_BOT_ID,
-        account_id: "paper_crypto_perp",
-        venue: "CRYPTO_PERP",
-        currency: "USDT",
-        equity: "10000.0",
-        seed: "10000",
-        updated_utc: "2026-11-30T12:11:29.120059Z",
-      },
     ],
   };
 }
@@ -241,27 +181,6 @@ function livePagesHistory() {
           { t: LAST_OLD, equity: OLD_EQUITY },
           { t: FIRST_NEW, equity: 10000 },
         ],
-      },
-      [RU]: {
-        bot_id: WHO_PAYS_BOT_ID,
-        account_id: "paper_ru_eq",
-        currency: "RUB",
-        seed: 1_000_000,
-        points: [{ t: WHO_PAYS_FIX1_RESET_FROM, equity: 1_000_000 }],
-      },
-      [FORTS]: {
-        bot_id: WHO_PAYS_BOT_ID,
-        account_id: "paper_forts",
-        currency: "RUB",
-        seed: 1_000_000,
-        points: [{ t: WHO_PAYS_FIX1_RESET_FROM, equity: 1_000_000 }],
-      },
-      [PERP]: {
-        bot_id: WHO_PAYS_BOT_ID,
-        account_id: "paper_crypto_perp",
-        currency: "USDT",
-        seed: 10_000,
-        points: [{ t: WHO_PAYS_PERP_FIX1_RESET_FROM, equity: 10_000 }],
       },
     },
   };
@@ -288,19 +207,14 @@ test("desyatka cutoff is after the last 8878 print and is not midnight UTC", () 
   );
 });
 
-test("stale 8878 book is replaced by 10 000; who_pays and retired sleeves stay as they are", () => {
+test("stale 8878 book is replaced by 10 000; retired sleeves stay hidden", () => {
   const latest = staleLatest();
   const hist = staleHistory();
-  const ruBefore = JSON.stringify(hist.series[RU]);
-  const fortsBefore = JSON.stringify(hist.series[FORTS]);
-  const perpBefore = JSON.stringify(hist.series[PERP]);
   sanitizeCabinetSnapshot(latest, hist);
 
   const cards = mergePortalAccounts(latest.accounts);
   assert.equal(cards.some((a) => a.bot_id === DESYATKA_EARN_BOT_ID), true);
-  assert.equal(cards.some((a) => a.account_id === "paper_crypto_perp"), true);
-  assert.equal(cards.some((a) => a.account_id === "paper_ru_eq"), true);
-  assert.equal(cards.some((a) => a.account_id === "paper_forts"), true);
+  assert.equal(cards.some((a) => a.bot_id === WHO_PAYS_BOT_ID), false);
   assert.equal(cards.some((a) => a.account_id === WHO_PAYS_US_EQ_ACCOUNT_ID), false);
   assert.equal(cards.some((a) => a.account_id === WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID), false);
   assert.equal(cards.some((a) => a.bot_id === OAC_PAPER_BOT_ID), false);
@@ -308,9 +222,6 @@ test("stale 8878 book is replaced by 10 000; who_pays and retired sleeves stay a
   assert.equal(cards.some((a) => a.bot_id === V6B1_BOT_ID), false);
 
   const des = latest.accounts.find((a) => a.bot_id === DESYATKA_EARN_BOT_ID);
-  const ru = latest.accounts.find((a) => a.account_id === "paper_ru_eq");
-  const forts = latest.accounts.find((a) => a.account_id === "paper_forts");
-  const perp = latest.accounts.find((a) => a.account_id === "paper_crypto_perp");
   assert.equal(des.bot_id, DESYATKA_EARN_BOT_ID);
   assert.equal(des.account_id, DESYATKA_EARN_ACCOUNT_ID);
   assert.equal(canonicalCurrency(des), "USD");
@@ -319,12 +230,6 @@ test("stale 8878 book is replaced by 10 000; who_pays and retired sleeves stay a
   assert.equal(Number(des.equity), 10_000);
   assert.deepEqual(des.positions, []);
   assert.equal(lastEquityValue(des), 10_000);
-  assert.equal(Number(ru.equity), 1_000_000);
-  assert.equal(Number(ru.seed), 1_000_000);
-  assert.equal(Number(forts.equity), 1_000_000);
-  assert.equal(Number(forts.seed), 1_000_000);
-  assert.equal(Number(perp.equity), 10_000);
-  assert.equal(Number(perp.seed), 10_000);
 
   assert.deepEqual(hist.series[DES].points, [
     { t: DESYATKA_EARN_RESET_FROM, equity: 10_000 },
@@ -341,9 +246,7 @@ test("stale 8878 book is replaced by 10 000; who_pays and retired sleeves stay a
     ),
     false,
   );
-  assert.equal(JSON.stringify(hist.series[RU]), ruBefore);
-  assert.equal(JSON.stringify(hist.series[FORTS]), fortsBefore);
-  assert.equal(JSON.stringify(hist.series[PERP]), perpBefore);
+  assert.equal(hist.series["who_pays::paper_ru_eq"], undefined);
 });
 
 test("live Pages 10k latest + old 8878 history: unsanitized chart is -11%; sanitize hides it", () => {
@@ -361,18 +264,10 @@ test("live Pages 10k latest + old 8878 history: unsanitized chart is -11%; sanit
   const hist = livePagesHistory();
   sanitizeCabinetSnapshot(latest, hist);
   const des = latest.accounts.find((a) => a.bot_id === DESYATKA_EARN_BOT_ID);
-  const ru = latest.accounts.find((a) => a.account_id === "paper_ru_eq");
-  const forts = latest.accounts.find((a) => a.account_id === "paper_forts");
-  const perp = latest.accounts.find((a) => a.account_id === "paper_crypto_perp");
   assert.equal(Number(des.seed), 10_000);
   assert.equal(Number(des.equity), 10_000);
   assert.equal(canonicalCurrency(des), "USD");
-  assert.equal(Number(ru.seed), 1_000_000);
-  assert.equal(Number(ru.equity), 1_000_000);
-  assert.equal(Number(forts.seed), 1_000_000);
-  assert.equal(Number(forts.equity), 1_000_000);
-  assert.equal(Number(perp.seed), 10_000);
-  assert.equal(Number(perp.equity), 10_000);
+  assert.equal(latest.accounts.some((a) => a.bot_id === WHO_PAYS_BOT_ID), false);
 
   const pts = resolveEquityPoints(des, hist);
   assert.equal(
@@ -429,14 +324,7 @@ test("sync cannot re-append pre-cutoff 8878 prints; post-reset 10k is kept", () 
   assert.deepEqual(hist.series[DES].points, [
     { t: DESYATKA_EARN_RESET_FROM, equity: 10_000 },
   ]);
-  assert.deepEqual(hist.series[RU].points[0], {
-    t: WHO_PAYS_FIX1_RESET_FROM,
-    equity: WHO_PAYS_FIX1_RESET_EQUITY,
-  });
-  assert.deepEqual(hist.series[PERP].points[0], {
-    t: WHO_PAYS_PERP_FIX1_RESET_FROM,
-    equity: WHO_PAYS_PERP_FIX1_RESET_EQUITY,
-  });
+  assert.equal(hist.series["who_pays::paper_ru_eq"], undefined);
 
   const live10k = {
     generated_at: "2026-12-02T08:00:00Z",
@@ -470,9 +358,10 @@ test("sync cannot re-append pre-cutoff 8878 prints; post-reset 10k is kept", () 
     hist.series[DES].points.some((p) => p.equity === OLD_EQUITY),
     false,
   );
+  assert.equal(hist.series["who_pays::paper_ru_eq"], undefined);
 });
 
-test("stale live JSON: fetchCabinetSnapshot shows 10k desyatka; who_pays stay; retired ids stay gone", async () => {
+test("stale live JSON: fetchCabinetSnapshot shows 10k desyatka; retired ids stay gone", async () => {
   const prev = globalThis.fetch;
   try {
     globalThis.fetch = async (url) => {
@@ -485,15 +374,13 @@ test("stale live JSON: fetchCabinetSnapshot shows 10k desyatka; who_pays stay; r
     };
     const snap = await fetchCabinetSnapshot();
     const des = snap.latest.accounts.find((a) => a.bot_id === DESYATKA_EARN_BOT_ID);
-    const ru = snap.latest.accounts.find((a) => a.account_id === "paper_ru_eq");
-    const forts = snap.latest.accounts.find((a) => a.account_id === "paper_forts");
-    const perp = snap.latest.accounts.find((a) => a.account_id === "paper_crypto_perp");
     assert.equal(Number(des.equity), 10_000);
     assert.equal(Number(des.seed), 10_000);
     assert.equal(canonicalCurrency(des), "USD");
-    assert.equal(Number(ru.equity), 1_000_000);
-    assert.equal(Number(forts.equity), 1_000_000);
-    assert.equal(Number(perp.equity), 10_000);
+    assert.equal(
+      snap.latest.accounts.some((a) => a.bot_id === WHO_PAYS_BOT_ID),
+      false,
+    );
     assert.equal(
       snap.latest.accounts.some((a) => a.account_id === WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID),
       false,
@@ -505,23 +392,18 @@ test("stale live JSON: fetchCabinetSnapshot shows 10k desyatka; who_pays stay; r
     assert.deepEqual(snap.history.series[DES].points, [
       { t: DESYATKA_EARN_RESET_FROM, equity: 10_000 },
     ]);
-    assert.equal(snap.history.series[RU].seed, 1_000_000);
+    assert.equal(snap.history.series["who_pays::paper_ru_eq"], undefined);
   } finally {
     globalThis.fetch = prev;
   }
 });
 
-test("tracked latest.json / history.json desyatka starts at 10 000; who_pays stay", () => {
+test("tracked latest.json / history.json desyatka starts at 10 000; who_pays is gone", () => {
   const latest = JSON.parse(readFileSync(join(root, "public/data/latest.json"), "utf8"));
   const history = JSON.parse(readFileSync(join(root, "public/data/history.json"), "utf8"));
   const des = latest.accounts.find((a) => a.bot_id === DESYATKA_EARN_BOT_ID);
-  const ru = latest.accounts.find((a) => a.account_id === "paper_ru_eq");
-  const forts = latest.accounts.find((a) => a.account_id === "paper_forts");
-  const perp = latest.accounts.find((a) => a.account_id === "paper_crypto_perp");
   assert.ok(des);
-  assert.ok(ru);
-  assert.ok(forts);
-  assert.ok(perp);
+  assert.equal(latest.accounts.some((a) => a.bot_id === WHO_PAYS_BOT_ID), false);
   assert.equal(des.bot_id, DESYATKA_EARN_BOT_ID);
   assert.equal(des.account_id, DESYATKA_EARN_ACCOUNT_ID);
   assert.equal(canonicalCurrency(des), "USD");
@@ -530,12 +412,6 @@ test("tracked latest.json / history.json desyatka starts at 10 000; who_pays sta
   assert.equal(Number(des.seed), 10_000);
   assert.deepEqual(des.positions, []);
   assert.equal(des.updated_utc, FIRST_NEW);
-  assert.equal(Number(ru.equity), 1_000_000);
-  assert.equal(Number(ru.seed), 1_000_000);
-  assert.equal(Number(forts.equity), 1_000_000);
-  assert.equal(Number(forts.seed), 1_000_000);
-  assert.equal(Number(perp.equity), 10_000);
-  assert.equal(Number(perp.seed), 10_000);
   assert.equal(
     latest.accounts.some((a) => a.account_id === WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID),
     false,
@@ -549,19 +425,10 @@ test("tracked latest.json / history.json desyatka starts at 10 000; who_pays sta
   ]);
   assert.equal(history.series[DES].seed, 10_000);
   assert.equal(history.series[DES].currency, "USD");
-  assert.deepEqual(history.series[RU].points, [
-    { t: WHO_PAYS_FIX1_RESET_FROM, equity: 1_000_000 },
-  ]);
-  assert.deepEqual(history.series[FORTS].points, [
-    { t: WHO_PAYS_FIX1_RESET_FROM, equity: 1_000_000 },
-  ]);
-  assert.deepEqual(history.series[PERP].points, [
-    { t: WHO_PAYS_PERP_FIX1_RESET_FROM, equity: 10_000 },
-  ]);
+  assert.equal(history.series["who_pays::paper_ru_eq"], undefined);
   applyHistoryResets(history);
   assert.equal(history.series[DES].points.length, 1);
-  assert.equal(history.series[RU].points.length, 1);
-  assert.equal(history.series[PERP].points.length, 1);
+  assert.equal(history.series["who_pays::paper_ru_eq"], undefined);
 });
 
 test("sync-equity still applies feed resets before the next Pages write", () => {
