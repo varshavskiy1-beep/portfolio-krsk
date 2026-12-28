@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-28T11:01:19Z",
+  "generated_at": "2026-12-28T11:15:28Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -28,7 +28,16 @@
       "currency": "RUB",
       "equity": "891545.2390107804",
       "updated_utc": "2026-12-28T10:42:39.845810Z",
-      "positions": [],
+      "positions": [
+        {
+          "position_id": "p_75b87ac5eccf",
+          "symbol": "GMKN",
+          "side": "short",
+          "qty": "2141.0",
+          "avg_px": "104.04795",
+          "stop_px": "104.350225"
+        }
+      ],
       "seed": "1000000"
     },
     {
@@ -903,21 +912,21 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "354875.7450539801",
-      "cash": "1.9062539800421519",
-      "updated_utc": "2026-12-28T10:02:06Z",
+      "equity": "355208.02765398",
+      "cash": "1.458253980037341",
+      "updated_utc": "2026-12-28T11:02:06Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
           "qty": "129",
-          "avg_px": "1559.1"
+          "avg_px": "1555.8"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "163657",
-          "avg_px": "2.1684"
+          "qty": "163818",
+          "avg_px": "2.1683"
         }
       ],
       "history": [
@@ -5532,6 +5541,10 @@
         {
           "t": "2026-12-28T12:00:00",
           "equity": "354875.75"
+        },
+        {
+          "t": "2026-12-28T13:00:00",
+          "equity": "355208.03"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан. На биржу ордера не идут.",
@@ -5540,7 +5553,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-28",
-      "pct_return": 18.291915017993365
+      "pct_return": 18.402675884660002
     },
     {
       "bot_id": "cny_mom_h360",
@@ -20475,9 +20488,9 @@
       "currency": "RUB",
       "seed": "300000",
       "initial_equity": "300000",
-      "equity": "285193.75",
+      "equity": "285793.75",
       "cash": "293953.75",
-      "updated_utc": "2026-12-28T10:02:16Z",
+      "updated_utc": "2026-12-28T11:02:10Z",
       "positions": [
         {
           "symbol": "CNYRUBF",
@@ -20485,7 +20498,7 @@
           "qty": "60",
           "avg_px": "12.417",
           "entry_price": "12.417",
-          "mark": "12.271"
+          "mark": "12.281"
         }
       ],
       "history": [
@@ -20567,7 +20580,7 @@
         },
         {
           "t": "2026-12-28",
-          "equity": 285193.75
+          "equity": 285793.75
         }
       ],
       "equity_curve": [
@@ -20649,7 +20662,7 @@
         },
         {
           "t": "2026-12-28T00:00:00Z",
-          "equity": 285193.75
+          "equity": 285793.75
         }
       ],
       "note": "Бумага. «DC Lab CNYRUBF» (DC_LAB_H1_CNYRUBF_D20_L25), старт 300000 RUB. H1 сигнал / D1 канал Donchian20, плечо ~2,5×, FORTS CNYRUBF. На биржу ордера не идут.",
