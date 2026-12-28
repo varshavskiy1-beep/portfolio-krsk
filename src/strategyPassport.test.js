@@ -22,7 +22,6 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const latest = JSON.parse(readFileSync(join(root, "public/data/latest.json"), "utf8"));
 
 const DISPLAYED = [
-  "who_pays",
   "desyatka_earn_paper",
   "cycle_6040_paper",
   "rf_conservative_comon",
@@ -339,11 +338,23 @@ test("retired paper_block2 / robot 2 has no passport, card or dashboard id", () 
   }
 });
 
-test("known facts stay tied to snapshot or pack, not invented numbers", () => {
-  const who = getPassport("who_pays");
-  assert.equal(who.parameters.find((r) => r.name === "Начальный капитал счетов").known, false);
-  assert.match(who.parameters.find((r) => r.name === "Условие допуска сделки").value, /S2–S5/);
+test("retired who_pays has no passport, card or dashboard id", () => {
+  assert.equal(hasAuthoredPassport("who_pays"), false);
+  assert.equal(authoredPassportIds().includes("who_pays"), false);
+  assert.equal(displayedBotIds(latest.accounts).includes("who_pays"), false);
+  assert.equal(isHiddenPortalId("who_pays"), true);
+  assert.equal(isHiddenPortalId("who-pays"), true);
+  const stub = getPassport("who_pays");
+  assert.equal(stub.authored, false);
+  assert.equal(stub.hidden, true);
+  assert.doesNotMatch(stub.title, /кошелька/);
+  for (const s of passportUiStrings("who_pays")) {
+    assert.doesNotMatch(s, /who_pays/);
+    assert.doesNotMatch(s, /Кто платит/);
+  }
+});
 
+test("known facts stay tied to snapshot or pack, not invented numbers", () => {
   const de = getPassport("desyatka_earn_paper");
   assert.equal(de.title, "Десятка Earn");
   assert.match(de.parameters.find((r) => r.name === "Начальный капитал").value, /10 000 USD/);
@@ -618,6 +629,8 @@ test("displayed passport UI has no Grail / grail_b20_3x copy", () => {
     assert.doesNotMatch(text, /Радар резких движений/, botId);
     assert.doesNotMatch(text, /oac_paper/, botId);
     assert.doesNotMatch(text, /Ядро внимания/, botId);
+    assert.doesNotMatch(text, /who_pays/, botId);
+    assert.doesNotMatch(text, /Кто платит/, botId);
   }
 });
 

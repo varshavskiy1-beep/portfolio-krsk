@@ -19,30 +19,6 @@ export const RATE_CYCLE_RESET_LINE =
   "Индексная точка до перевода книги в рубли скрыта; дальше учёт в рублях.";
 
 /**
- * Who-Pays RU_EQ / FORTS fix1: owner reset 2026-11-30, книга с 1 000 000 ₽.
- * Cutoff after the last old 2.0M / 1.5M killcheck print (2026-11-30T09:34:04Z).
- * Do not backdate the seed to Sep 19.
- */
-export const WHO_PAYS_RU_EQ_SERIES_KEY = "who_pays::paper_ru_eq";
-export const WHO_PAYS_FORTS_SERIES_KEY = "who_pays::paper_forts";
-export const WHO_PAYS_FIX1_RESET_FROM = "2026-11-30T09:38:00Z";
-export const WHO_PAYS_FIX1_RESET_EQUITY = 1_000_000;
-export const WHO_PAYS_FIX1_RESET_LINE =
-  "Счёт обнулён 30.11 (fix1), история с 1 000 000 ₽.";
-
-/**
- * Who-Pays CRYPTO_PERP fix1: owner reset 2026-11-30, книга с 10 000 USDT.
- * Cutoff after the last old 15 000 print (2026-11-30T11:56:57.655043Z)
- * and at/before the first host 10 000 print (2026-11-30T12:10:27.336777Z).
- * Do not backdate the seed to Sep 19. Do not keep today's 15 000 tail.
- */
-export const WHO_PAYS_CRYPTO_PERP_SERIES_KEY = "who_pays::paper_crypto_perp";
-export const WHO_PAYS_PERP_FIX1_RESET_FROM = "2026-11-30T12:10:00Z";
-export const WHO_PAYS_PERP_FIX1_RESET_EQUITY = 10_000;
-export const WHO_PAYS_PERP_FIX1_RESET_LINE =
-  "Счёт обнулён 30.11 (fix1), история с 10 000 USDT.";
-
-/**
  * Десятка Earn paper: owner seed reset 2026-12-02 after auditor CODE_GO
  * paper tip 21fcf523 (cash/restore, paper only). Cutoff after the last old
  * 8878.9825 print (2026-12-02T03:05:01Z) and before the first host 10000
@@ -65,27 +41,6 @@ export const HISTORY_RESETS = {
     resetFrom: RATE_CYCLE_RESET_FROM,
     seedPoint: { t: RATE_CYCLE_RESET_FROM, equity: RATE_CYCLE_RESET_EQUITY },
     caption: RATE_CYCLE_RESET_LINE,
-  },
-  [WHO_PAYS_RU_EQ_SERIES_KEY]: {
-    resetFrom: WHO_PAYS_FIX1_RESET_FROM,
-    seedPoint: { t: WHO_PAYS_FIX1_RESET_FROM, equity: WHO_PAYS_FIX1_RESET_EQUITY },
-    caption: WHO_PAYS_FIX1_RESET_LINE,
-    clampStaleEquity: true,
-    currency: "RUB",
-  },
-  [WHO_PAYS_FORTS_SERIES_KEY]: {
-    resetFrom: WHO_PAYS_FIX1_RESET_FROM,
-    seedPoint: { t: WHO_PAYS_FIX1_RESET_FROM, equity: WHO_PAYS_FIX1_RESET_EQUITY },
-    caption: WHO_PAYS_FIX1_RESET_LINE,
-    clampStaleEquity: true,
-    currency: "RUB",
-  },
-  [WHO_PAYS_CRYPTO_PERP_SERIES_KEY]: {
-    resetFrom: WHO_PAYS_PERP_FIX1_RESET_FROM,
-    seedPoint: { t: WHO_PAYS_PERP_FIX1_RESET_FROM, equity: WHO_PAYS_PERP_FIX1_RESET_EQUITY },
-    caption: WHO_PAYS_PERP_FIX1_RESET_LINE,
-    clampStaleEquity: true,
-    currency: "USDT",
   },
   [DESYATKA_EARN_SERIES_KEY]: {
     resetFrom: DESYATKA_EARN_RESET_FROM,

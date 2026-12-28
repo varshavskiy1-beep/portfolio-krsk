@@ -61,8 +61,8 @@ test("current-style data: high-pct USDT beats smaller USD and zero RUB", () => {
       acc({ bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USD", equity: 10508.47, seed: 10000 }),
       acc({ bot_id: "cycle_6040_paper", account_id: "cycle_6040_paper", currency: "RUB", equity: 1500000, seed: 1500000 }),
       acc({
-        bot_id: "who_pays",
-        account_id: "paper_crypto_perp",
+        bot_id: "young_bounce_combo",
+        account_id: "young_bounce_combo",
         currency: "USDT",
         equity: 15027.05,
         seed: null,
@@ -71,7 +71,7 @@ test("current-style data: high-pct USDT beats smaller USD and zero RUB", () => {
   };
   const history = {
     series: {
-      "who_pays::paper_crypto_perp": { seed: null, points: [{ equity: 15000 }, { equity: 15027.05 }] },
+      "young_bounce_combo::young_bounce_combo": { seed: null, points: [{ equity: 15000 }, { equity: 15027.05 }] },
     },
   };
   const winner = pickOgWinner(latest, history);
@@ -151,18 +151,30 @@ test("retired paper_block2 is skipped even with larger paper pnl", () => {
   assert.doesNotMatch(winner.key, /three_robots_okx_nasdaq_1h/);
 });
 
-test("who_pays without seed uses first history point", () => {
+test("account without seed uses first history point", () => {
   const latest = {
-    accounts: [acc({ bot_id: "who_pays", account_id: "paper_ru_eq", currency: "RUB", equity: 2000000, seed: null })],
+    accounts: [acc({ bot_id: "cycle_6040_paper", account_id: "cycle_6040_paper", currency: "RUB", equity: 2000000, seed: null })],
   };
   const history = {
     series: {
-      "who_pays::paper_ru_eq": { seed: null, points: [{ t: "a", equity: 2000000 }, { t: "b", equity: 2000000 }] },
+      "cycle_6040_paper::cycle_6040_paper": { seed: null, points: [{ t: "a", equity: 2000000 }, { t: "b", equity: 2000000 }] },
     },
   };
   const winner = pickOgWinner(latest, history);
   assert.equal(winner.seed, 2000000);
   assert.equal(winner.pnl, 0);
+});
+
+test("retired who_pays is skipped even with larger paper pnl", () => {
+  const latest = {
+    accounts: [
+      acc({ bot_id: "desyatka_earn_paper", account_id: "desyatka_earn_paper", currency: "USD", equity: 11359.56, seed: 10000 }),
+      acc({ bot_id: "who_pays", account_id: "paper_crypto_perp", currency: "USDT", equity: 24440.08, seed: 10000 }),
+    ],
+  };
+  const winner = pickOgWinner(latest, { series: {} });
+  assert.equal(winner.key, "desyatka_earn_paper::desyatka_earn_paper");
+  assert.doesNotMatch(winner.key, /who_pays/);
 });
 
 test("same-currency percent ranking still prefers the higher return", () => {

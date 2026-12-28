@@ -58,6 +58,7 @@ const PREVIOUSLY_RETIRED = [
   FORTS_ADR_STATIC_BOT_ID,
   FORTS_ADR_ADAPTIVE_BOT_ID,
   WHO_PAYS_US_EQ_ACCOUNT_ID,
+  WHO_PAYS_BOT_ID,
   V6B1_BOT_ID,
   WHO_PAYS_CRYPTO_SPOT_ACCOUNT_ID,
   "oac_paper",
@@ -222,9 +223,10 @@ test("stale feed + history: young bounce card/OG/passport gone; neighbors stay",
   assert.equal(displayedBotIds(latest.accounts).includes(TARGET), false);
   assert.ok(cards.some((a) => a.bot_id === "desyatka_earn_paper"));
   assert.ok(cards.some((a) => a.bot_id === "eth_okx_moex"));
-  assert.ok(cards.some((a) => a.bot_id === WHO_PAYS_BOT_ID && a.account_id === "paper_ru_eq"));
-  assert.ok(cards.some((a) => a.bot_id === WHO_PAYS_BOT_ID && a.account_id === "paper_forts"));
-  assert.ok(cards.some((a) => a.bot_id === WHO_PAYS_BOT_ID && a.account_id === "paper_crypto_perp"));
+  assert.equal(cards.some((a) => a.bot_id === WHO_PAYS_BOT_ID), false);
+  assert.equal(hist.series[RU], undefined);
+  assert.equal(hist.series[FORTS], undefined);
+  assert.equal(hist.series[PERP], undefined);
   assert.equal(hist.series[YB], undefined);
   assert.equal(hist.series[ETH].points[0].equity, ethFirst);
   assert.equal(hist.series[OAC].points[0].equity, oacFirst);
@@ -259,8 +261,8 @@ test("incoming bot_id on a later sync still cannot recreate the series", () => {
   assert.equal(hist.series[YB], undefined);
   assert.ok(hist.series[ETH]);
   assert.ok(hist.series[OAC]);
-  assert.ok(hist.series[RU]);
-  assert.ok(hist.series[PERP]);
+  assert.equal(hist.series[RU], undefined);
+  assert.equal(hist.series[PERP], undefined);
 });
 
 test("publisher sanitize drops young bounce from gh-pages payloads and keeps neighbors", () => {
@@ -313,19 +315,14 @@ test("tracked latest.json / history.json / backtests.json have no young bounce; 
   const history = JSON.parse(historyText);
   assert.ok(latest.accounts.some((a) => a.bot_id === "eth_okx_moex"));
   assert.ok(latest.accounts.some((a) => a.bot_id === "desyatka_earn_paper"));
-  assert.ok(latest.accounts.some((a) => a.bot_id === WHO_PAYS_BOT_ID && a.account_id === "paper_ru_eq"));
-  assert.ok(latest.accounts.some((a) => a.bot_id === WHO_PAYS_BOT_ID && a.account_id === "paper_forts"));
-  assert.ok(latest.accounts.some((a) => a.bot_id === WHO_PAYS_BOT_ID && a.account_id === "paper_crypto_perp"));
+  assert.equal(latest.accounts.some((a) => a.bot_id === WHO_PAYS_BOT_ID), false);
   assert.ok(history.series[ETH]);
   assert.ok(history.series[OAC]);
   assert.ok(history.series[CNY]);
   assert.equal(history.series[YB], undefined);
-  assert.equal(history.series[RU].points[0].t, "2026-11-30T09:38:00Z");
-  assert.equal(history.series[RU].points[0].equity, 1_000_000);
-  assert.equal(history.series[FORTS].points[0].t, "2026-11-30T09:38:00Z");
-  assert.equal(history.series[FORTS].points[0].equity, 1_000_000);
-  assert.equal(history.series[PERP].points[0].t, "2026-11-30T12:10:00Z");
-  assert.equal(history.series[PERP].points[0].equity, 10_000);
+  assert.equal(history.series[RU], undefined);
+  assert.equal(history.series[FORTS], undefined);
+  assert.equal(history.series[PERP], undefined);
   assert.equal(history.series[CNY].points[0].t, "2026-10-12T11:07:00Z");
   assert.equal(history.series[CNY].points[0].equity, 300000);
   dropHiddenFeedRows(latest);

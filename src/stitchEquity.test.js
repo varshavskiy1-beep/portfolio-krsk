@@ -30,7 +30,6 @@ import {
   emaSeries,
   extraHonestyLine,
   kindHonestyLine,
-  NO_TAPE_BACKTEST_LINE,
   noTapeHonestyLine,
   seriesKey,
   stitchCaption,
@@ -56,7 +55,6 @@ const SERIES_KEYS = [
   "rf_bonds_rate_cycle::rf_bonds_rate_cycle",
   "eth_okx_moex::eth_okx_moex",
   "cny_mom_h360::cny_mom_h360",
-  "who_pays::paper_crypto_perp",
   "mayak_imoex_lowvol10::mayak_imoex_lowvol10",
   "mayak_imoex_mom10::mayak_imoex_mom10",
   "mayak_imoex_mom10_lev15::mayak_imoex_mom10_lev15",
@@ -104,7 +102,6 @@ const NEW_SERIES_PAPER_START = {
 const MOEX_MULTI_360_PAPER_START = [{ t: "2026-11-27", equity: 1000000 }];
 /** Archived backtest curve still present in stitchEquity.js; portal card retired. */
 const V6B1 = { bot_id: "v6b1", account_id: "v6b1" };
-const WHO_PERP = { bot_id: "who_pays", account_id: "paper_crypto_perp" };
 const IN_SAMPLE_ONLY = "Бэктест: только на тех же данных, где подбирались правила.";
 const IN_SAMPLE_UNTIL_SEP = "Бэктест: на тех же данных, где подбирались правила, до 08.09.2026, дальше вне выборки.";
 const IN_SAMPLE_UNTIL_JUN = "Бэктест: на тех же данных, где подбирались правила, до 30.06.2026, дальше вне выборки.";
@@ -223,13 +220,6 @@ test("backtests.json has the live tester series — no invented keys", () => {
   assert.equal(v6[0].t, "2020-02-04");
   assert.equal(v6.at(-1).t, "2026-10-14");
   assert.equal(backtestRowFor(backtests, V6B1).kind, "backtest_causal_gate_reimplementation");
-  const who = backtestPointsFor(backtests, WHO_PERP);
-  assert.equal(who.length, 32);
-  assert.equal(who[0].t, "2026-08-19");
-  assert.equal(who.at(-1).t, "2026-09-19");
-  assert.equal(backtestRowFor(backtests, WHO_PERP).kind, "backtest_in_sample");
-  assert.equal(backtestRowFor(backtests, WHO_PERP).currency, "USDT");
-  assert.equal(backtestRowFor(backtests, WHO_PERP).initial_equity, 15000);
   const quadAcc = { bot_id: "moex_quad_360_carry_v1", account_id: "paper_moex_quad_360_carry_v1" };
   const trioAcc = { bot_id: "moex_trio_360_clean_v1", account_id: "paper_moex_trio_360_clean_v1" };
   const quad = backtestPointsFor(backtests, quadAcc);
@@ -335,11 +325,6 @@ test("kindHonestyLine maps known kinds and hides unknown", () => {
     ),
     true,
   );
-  const whoLines = backtestHonestyLines(backtestRowFor(backtests, WHO_PERP), WHO_PERP);
-  assert.equal(whoLines[0], IN_SAMPLE_ONLY);
-  assert.equal(whoLines.includes(EXTRA_HONESTY_BY_KEY[seriesKey(WHO_PERP)]), true);
-  assert.match(EXTRA_HONESTY_BY_KEY[seriesKey(WHO_PERP)], /Проверки вне выборки не было\./);
-  assert.doesNotMatch(EXTRA_HONESTY_BY_KEY[seriesKey(WHO_PERP)], /Только in-sample/);
   assert.equal(backtestHonestyLines({ kind: "nope" }).length, 0);
 });
 
@@ -375,10 +360,7 @@ test("stitch card source and costs are Russian — no tester jargon, paths or sh
     }
     assert.doesNotMatch(src, /docs\/reports|quant\/|\.csv|\.py|sha256|blob /i);
   }
-  const csvSha = createHash("sha256")
-    .update(readFileSync(join(root, "docs/backtests/who_pays__paper_crypto_perp.csv")))
-    .digest("hex");
-  assert.equal(csvSha.slice(0, 8), "10253a3d");
+  assert.equal(backtests.series["who_pays::paper_crypto_perp"], undefined);
 });
 
 test("accounts without a series stay Склейки нет: …", () => {
@@ -412,20 +394,6 @@ test("rf_bonds_rate_cycle: wealth-index 2.44 would explode stitch; reset keeps R
   assert.ok(st.daily.every((row) => row.eq > 1e5));
 });
 
-test("who_pays paper_crypto_perp: after 10k fix1 reset, old 15k backtest is not glued", () => {
-  const paper = stitchPaperPoints(WHO_PERP, null, history);
-  assert.equal(paper[0].t.startsWith("2026-11-30"), true);
-  assert.equal(
-    paper.some((p) => p.t.startsWith("2026-09") || Number(p.equity) === 15_000),
-    false,
-  );
-  const st = stitchEquity(backtestPointsFor(backtests, WHO_PERP), paper);
-  assert.equal(st.ok, false);
-  assert.equal(st.reason, "gap");
-  assert.equal(st.paperStart, "2026-11-30");
-  assert.match(stitchCaption(st), /Склейки нет/);
-});
-
 test("desyatka_earn_paper: after 10k seed reset, rebuilt backtest stitches within GAP_DAYS", () => {
   const paper = stitchPaperPoints(DESYATKA, null, history);
   assert.equal(paper[0].t.startsWith("2026-12-02"), true);
@@ -446,24 +414,14 @@ test("desyatka_earn_paper: after 10k seed reset, rebuilt backtest stitches withi
   assert.equal(st.joinDay, "2026-12-01");
 });
 
-test("who_pays ru/forts have no tape backtest — one gray line", () => {
-  assert.equal(WHO_PAYS_NO_TAPE_KEYS.length, 2);
-  assert.ok(!WHO_PAYS_NO_TAPE_KEYS.includes("who_pays::paper_us_eq"));
-  assert.ok(!WHO_PAYS_NO_TAPE_KEYS.includes("who_pays::paper_crypto_spot"));
-  const paper = [{ t: "2026-09-19T06:34:49Z", equity: 15000 }];
-  for (const key of WHO_PAYS_NO_TAPE_KEYS) {
-    const [bot_id, account_id] = key.split("::");
-    const acc = { bot_id, account_id };
-    const st = stitchEquity(backtestPointsFor(backtests, acc), paper);
-    assert.equal(st.ok, false, key);
-    assert.equal(st.reason, "no_backtest", key);
-    assert.equal(noTapeHonestyLine(acc), NO_TAPE_BACKTEST_LINE, key);
-    assert.equal(noTapeHonestyLine(WHO_PERP), "");
-  }
+test("retired who_pays has no tape-honesty line on the portal", () => {
+  assert.equal(WHO_PAYS_NO_TAPE_KEYS.length, 0);
+  assert.equal(noTapeHonestyLine({ bot_id: "who_pays", account_id: "paper_ru_eq" }), "");
+  assert.equal(noTapeHonestyLine({ bot_id: "who_pays", account_id: "paper_crypto_perp" }), "");
 });
 
 test("all remaining tester series stitch with history.json within GAP_DAYS", () => {
-  const accounts = SERIES_KEYS.filter((k) => k !== "who_pays::paper_crypto_perp").map((k) => {
+  const accounts = SERIES_KEYS.map((k) => {
     const [bot_id, account_id] = k.split("::");
     return { bot_id, account_id };
   });
@@ -503,9 +461,6 @@ test("reset_from and chart v2 defaults are untouched", () => {
       RATE_CYCLE_SERIES_KEY,
       V6B1_SERIES_KEY,
       "desyatka_earn_paper::desyatka_earn_paper",
-      "who_pays::paper_ru_eq",
-      "who_pays::paper_forts",
-      "who_pays::paper_crypto_perp",
     ].sort(),
   );
   assert.equal(DEFAULT_CHART_MODE, "pct");
@@ -792,12 +747,10 @@ test("audited 2026-12-20 series: CSV sha, window and stitch before live paper", 
   assert.equal(GAP_DAYS, 7);
 });
 
-test("who_pays paper_ru_eq and paper_forts still have no published backtest series", () => {
+test("retired who_pays has no published backtest series", () => {
   assert.equal(backtests.series["who_pays::paper_ru_eq"], undefined);
   assert.equal(backtests.series["who_pays::paper_forts"], undefined);
-  const who = backtestPointsFor(backtests, WHO_PERP);
-  assert.equal(who.length, 32);
-  assert.equal(who.at(-1).t, "2026-09-19");
+  assert.equal(backtests.series["who_pays::paper_crypto_perp"], undefined);
 });
 
 test("stitchPaperPoints on live feed: ETH series is present and not empty", () => {

@@ -71,7 +71,7 @@ export const FORCE_CURRENCY = {
   mayak_imoex_mom10_lev2: "RUB",
 };
 
-/** who_pays и прочие счета, если venue в снимке нет. */
+/** Fallback account_id → currency when venue is missing from the snapshot. */
 export const ACCOUNT_CURRENCY = {
   paper_us_eq: "USD",
   paper_ru_eq: "RUB",
