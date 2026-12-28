@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-28T07:11:34Z",
+  "generated_at": "2026-12-28T07:27:40Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -5531,9 +5531,9 @@
       "account_id": "cny_mom_h360",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "288672.65",
-      "cash": "11054.568769741145",
-      "updated_utc": "2026-12-28T06:21:02Z",
+      "equity": "286698.82",
+      "cash": "9080.731710741105",
+      "updated_utc": "2026-12-28T07:22:14Z",
       "positions": [
         {
           "symbol": "LQDT",
@@ -5544,8 +5544,8 @@
         {
           "symbol": "CRH7",
           "side": "short",
-          "qty": "-58",
-          "avg_px": "12.463"
+          "qty": "-57",
+          "avg_px": "12.497"
         }
       ],
       "history": [
@@ -11888,6 +11888,10 @@
         {
           "t": "2026-12-28T08:00:00",
           "equity": "288672.65"
+        },
+        {
+          "t": "2026-12-28T09:00:00",
+          "equity": "286698.82"
         }
       ],
       "note": "Бумага. «Юань 360», старт 300000 RUB. Паи LQDT и фьючерс юаня CR. Дисконт пая 0: пай в залог целиком. Фьючерс юаня по сигналу. На биржу ордера не идут.",
@@ -11896,7 +11900,7 @@
       "generation": "cny-journal-capital-v1",
       "start": "2026-10-23T08:00:00",
       "as_of": "2026-12-28",
-      "pct_return": -3.775783333333327
+      "pct_return": -4.43372666666666
     },
     {
       "bot_id": "rf_bonds_rate_cycle",
@@ -15191,7 +15195,7 @@
       "seed": "1000000",
       "equity": "1024857.98",
       "cash": "14289.95",
-      "updated_utc": "2026-12-28T06:42:08Z",
+      "updated_utc": "2026-12-28T07:24:45Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -15214,7 +15218,7 @@
           "signed_qty": -51,
           "notional_rub": 635613,
           "go_rub": 63128.31,
-          "status": "ok",
+          "status": "degraded_hold",
           "avg_px": "12.5777",
           "mark": "12.463"
         },
@@ -15227,7 +15231,7 @@
           "signed_qty": -18,
           "notional_rub": 407061,
           "go_rub": 48655.8,
-          "status": "ok",
+          "status": "degraded_hold",
           "avg_px": "2254.021",
           "mark": "2261.45"
         },
@@ -15240,7 +15244,7 @@
           "signed_qty": -26,
           "notional_rub": 247325,
           "go_rub": 25099.1,
-          "status": "ok",
+          "status": "degraded_hold",
           "avg_px": "9603",
           "mark": "9512.5"
         }
@@ -16703,7 +16707,7 @@
           "equity": 1024826.45
         },
         {
-          "t": "2026-12-28T06:42:08Z",
+          "t": "2026-12-28T07:24:45Z",
           "equity": 1024857.98
         }
       ],
@@ -18165,7 +18169,7 @@
           "equity": "1024826.45"
         },
         {
-          "t": "2026-12-28T06:42:08Z",
+          "t": "2026-12-28T07:24:45Z",
           "equity": "1024857.98"
         }
       ],
@@ -19971,16 +19975,16 @@
       "canonical_id": "MOEX_CRYPTO_PERP_TS1_LO_v1",
       "currency": "RUB",
       "seed": "500000",
-      "equity": "504513.77",
+      "equity": "504696.28",
       "cash": "10001.84",
-      "updated_utc": "2026-12-25T17:30:05Z",
+      "updated_utc": "2026-12-28T07:25:45Z",
       "positions": [
         {
           "symbol": "LQDT",
           "side": "long",
           "qty": "228138",
-          "avg_px": "2.1676",
-          "mark": "2.1676"
+          "avg_px": "2.1684",
+          "mark": "2.1684"
         }
       ],
       "history": [
@@ -20055,10 +20059,14 @@
         {
           "t": "2026-12-25",
           "equity": 504513.77
+        },
+        {
+          "t": "2026-12-28",
+          "equity": 504696.28
         }
       ],
       "note": "Бумага. «Крипто-Волна MOEX» (4 вечных крипто-фьючерса *USDF, Long-Only, 3 транша, 0,50× + VolTarget, залог в LQDT), старт 500 000 RUB. На биржу ордера не идут.",
-      "as_of": "2026-12-25",
+      "as_of": "2026-12-28",
       "regime": "LQDT_PARK"
     },
     {
@@ -20067,16 +20075,16 @@
       "canonical_id": "FORTS_TS1_ADAPTIVE_RADAR_15",
       "currency": "RUB",
       "seed": "3000000",
-      "equity": "3053356.97",
-      "cash": "330769.95",
-      "updated_utc": "2026-12-25T21:20:13Z",
+      "equity": "3053337.65",
+      "cash": "330392.44",
+      "updated_utc": "2026-12-28T07:23:32Z",
       "positions": [
         {
           "symbol": "LQDT",
           "side": "long",
           "qty": "1256623",
-          "avg_px": "2.1676",
-          "mark": "2.1676"
+          "avg_px": "2.1684",
+          "mark": "2.1684"
         },
         {
           "symbol": "CCG7",
@@ -20102,7 +20110,7 @@
         {
           "symbol": "MCH7",
           "side": "short",
-          "qty": "58",
+          "qty": "29",
           "avg_px": "3527",
           "mark": "3380"
         },
@@ -20198,12 +20206,12 @@
           "equity": 3054975.16
         },
         {
-          "t": "2026-12-26",
-          "equity": 3053356.97
+          "t": "2026-12-28",
+          "equity": 3053337.65
         }
       ],
       "note": "Бумага. «Радар FORTS-15» (15 фьючерсов MOEX FORTS по ежемесячному физическому радару, 4h Long+Short TS1, 3 транша + TP 5/10/20%, масштаб 1,5×, залог в LQDT), старт 3 000 000 RUB. На биржу ордера не идут.",
-      "as_of": "2026-12-26",
+      "as_of": "2026-12-28",
       "regime": "FORTS_ACTIVE"
     },
     {
