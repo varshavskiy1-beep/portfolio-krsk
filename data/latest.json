@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-29T14:02:08Z",
+  "generated_at": "2026-12-29T14:23:44Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -28,7 +28,7 @@
       "seed": "10000",
       "equity": "10142.463408815025",
       "cash": "57.46867680129253",
-      "updated_utc": "2026-12-29T14:00:01Z",
+      "updated_utc": "2026-12-29T14:20:01Z",
       "positions": [
         {
           "symbol": "AAPL",
@@ -868,20 +868,20 @@
       "account_id": "eth_okx_moex",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "353577.39076602407",
-      "cash": "2.129166024032912",
-      "updated_utc": "2026-12-29T13:02:51Z",
+      "equity": "353650.262096024",
+      "cash": "1.2476960240376371",
+      "updated_utc": "2026-12-29T14:02:50Z",
       "positions": [
         {
           "symbol": "EHF7",
           "side": "short",
           "qty": "127",
-          "avg_px": "1572.0"
+          "avg_px": "1571.3"
         },
         {
           "symbol": "LQDT",
           "side": "long",
-          "qty": "162998",
+          "qty": "163032",
           "avg_px": "2.1692"
         }
       ],
@@ -5605,6 +5605,10 @@
         {
           "t": "2026-12-29T15:00:00",
           "equity": "353577.39"
+        },
+        {
+          "t": "2026-12-29T16:00:00",
+          "equity": "353650.26"
         }
       ],
       "note": "Бумага. «ETH по сигналу OKX, фьючерс Мосбиржи», старт 300000 RUB. Новый forward с фактического seed; история replace, без ряда с 13.10. Дисконт пая не задан. На биржу ордера не идут.",
@@ -5613,7 +5617,7 @@
       "generation": "20261110T091054Z",
       "start": "2026-11-10T09:10:55Z",
       "as_of": "2026-12-29",
-      "pct_return": 17.85913025534136
+      "pct_return": 17.883420698674655
     },
     {
       "bot_id": "cny_mom_h360",
@@ -5622,7 +5626,7 @@
       "seed": "300000",
       "equity": "284112.57",
       "cash": "6392.060826741074",
-      "updated_utc": "2026-12-29T13:21:04Z",
+      "updated_utc": "2026-12-29T14:21:04Z",
       "positions": [
         {
           "symbol": "LQDT",
@@ -12101,6 +12105,10 @@
         {
           "t": "2026-12-29T15:00:00",
           "equity": "284112.57"
+        },
+        {
+          "t": "2026-12-29T16:00:00",
+          "equity": "284112.57"
         }
       ],
       "note": "Бумага. «Юань 360», старт 300000 RUB. Паи LQDT и фьючерс юаня CR. Дисконт пая 0: пай в залог целиком. Фьючерс юаня по сигналу. На биржу ордера не идут.",
@@ -12401,9 +12409,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1042747.99",
-      "cash": "869.38",
-      "updated_utc": "2026-12-29T13:40:07Z",
+      "equity": "1043877.28",
+      "cash": "2020.29",
+      "updated_utc": "2026-12-29T14:22:08Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -12412,10 +12420,10 @@
           "side": "long",
           "qty": "1081",
           "signed_qty": 1081,
-          "value_rub": 1041878.61,
+          "value_rub": 1041856.99,
           "status": "ok",
-          "avg_px": "963.81",
-          "mark": "963.81"
+          "avg_px": "963.79",
+          "mark": "963.79"
         },
         {
           "symbol": "CRH7",
@@ -12437,11 +12445,11 @@
           "side": "short",
           "qty": "17",
           "signed_qty": -17,
-          "notional_rub": 371535,
+          "notional_rub": 370345,
           "go_rub": 36946.78,
           "status": "ok",
           "avg_px": "2198.4118",
-          "mark": "2185.5"
+          "mark": "2178.5"
         },
         {
           "symbol": "GLDRUBF",
@@ -12450,11 +12458,11 @@
           "side": "short",
           "qty": "26",
           "signed_qty": -26,
-          "notional_rub": 248073.8,
+          "notional_rub": 248167.4,
           "go_rub": 24695.58,
           "status": "ok",
           "avg_px": "9603",
-          "mark": "9541.3"
+          "mark": "9544.9"
         },
         {
           "symbol": "EHF7",
@@ -12463,11 +12471,11 @@
           "side": "short",
           "qty": "95",
           "signed_qty": -95,
-          "notional_rub": 122414,
+          "notional_rub": 122359.49,
           "go_rub": 49469.35,
           "status": "ok",
           "avg_px": "1548.3521",
-          "mark": "1572"
+          "mark": "1571.3"
         }
       ],
       "history": [
@@ -14030,6 +14038,10 @@
         {
           "t": "2026-12-29T13:00:00Z",
           "equity": 1042747.99
+        },
+        {
+          "t": "2026-12-29T14:00:00Z",
+          "equity": 1043877.28
         }
       ],
       "equity_curve": [
@@ -15592,19 +15604,23 @@
         {
           "t": "2026-12-29T13:00:00Z",
           "equity": "1042747.99"
+        },
+        {
+          "t": "2026-12-29T14:00:00Z",
+          "equity": "1043877.28"
         }
       ],
       "note": "Бумага. «Кватро-360 Ставка и Крипта» (CR, IMOEXF, GLDRUBF, EH под 100% залог ближних ОФЗ <= 1 г.), старт 1 000 000 RUB. На биржу ордера не идут.",
       "seed_capital": 1000000,
-      "cash_rub": 869.38,
+      "cash_rub": 2020.29,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1081,
-      "ofz_value_rub": 1041878.61,
-      "pct_return": 4.2748,
+      "ofz_value_rub": 1041856.99,
+      "pct_return": 4.3877,
       "as_of": "2026-12-29",
       "go_used_rub": 180439.15,
-      "go_pct": 17.3,
-      "collateral_coverage_x": 5.37
+      "go_pct": 17.29,
+      "collateral_coverage_x": 5.38
     },
     {
       "bot_id": "moex_trio_360_clean_v1",
