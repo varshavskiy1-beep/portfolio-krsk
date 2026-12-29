@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-29T18:33:16Z",
+  "generated_at": "2026-12-29T18:43:31Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -28,7 +28,7 @@
       "seed": "10000",
       "equity": "10142.463408815025",
       "cash": "57.46867680129253",
-      "updated_utc": "2026-12-29T18:30:01Z",
+      "updated_utc": "2026-12-29T18:40:01Z",
       "positions": [
         {
           "symbol": "AAPL",
@@ -12445,9 +12445,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1050591.08",
+      "equity": "1049661.42",
       "cash": "7501.75",
-      "updated_utc": "2026-12-29T18:22:05Z",
+      "updated_utc": "2026-12-29T18:40:10Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -12456,10 +12456,10 @@
           "side": "long",
           "qty": "1081",
           "signed_qty": 1081,
-          "value_rub": 1043089.33,
+          "value_rub": 1042159.67,
           "status": "ok",
-          "avg_px": "964.93",
-          "mark": "964.93"
+          "avg_px": "964.07",
+          "mark": "964.07"
         },
         {
           "symbol": "CRH7",
@@ -14094,6 +14094,10 @@
         {
           "t": "2026-12-29T18:00:00Z",
           "equity": 1050591.08
+        },
+        {
+          "t": "2026-12-29T18:40:10Z",
+          "equity": 1049661.42
         }
       ],
       "equity_curve": [
@@ -15676,6 +15680,10 @@
         {
           "t": "2026-12-29T18:00:00Z",
           "equity": "1050591.08"
+        },
+        {
+          "t": "2026-12-29T18:40:10Z",
+          "equity": "1049661.42"
         }
       ],
       "note": "Бумага. «Кватро-360 Ставка и Крипта» (CR, IMOEXF, GLDRUBF, EH под 100% залог ближних ОФЗ <= 1 г.), старт 1 000 000 RUB. На биржу ордера не идут.",
@@ -15683,12 +15691,12 @@
       "cash_rub": 7501.75,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1081,
-      "ofz_value_rub": 1043089.33,
-      "pct_return": 5.0591,
+      "ofz_value_rub": 1042159.67,
+      "pct_return": 4.9661,
       "as_of": "2026-12-29",
       "go_used_rub": 180439.15,
-      "go_pct": 17.18,
-      "collateral_coverage_x": 5.42
+      "go_pct": 17.19,
+      "collateral_coverage_x": 5.41
     },
     {
       "bot_id": "moex_trio_360_clean_v1",
@@ -15698,9 +15706,9 @@
       "mode": "paper",
       "currency": "RUB",
       "seed": "1000000",
-      "equity": "1034430.62",
+      "equity": "1033589.27",
       "cash": "6780.17",
-      "updated_utc": "2026-12-29T18:24:03Z",
+      "updated_utc": "2026-12-29T18:42:04Z",
       "positions": [
         {
           "symbol": "SU26232RMFS7",
@@ -15709,10 +15717,10 @@
           "side": "long",
           "qty": "1065",
           "signed_qty": 1065,
-          "value_rub": 1027650.45,
+          "value_rub": 1026809.1,
           "status": "ok",
-          "avg_px": "964.93",
-          "mark": "964.93"
+          "avg_px": "964.14",
+          "mark": "964.14"
         },
         {
           "symbol": "CRH7",
@@ -17330,6 +17338,10 @@
         {
           "t": "2026-12-29T18:00:00Z",
           "equity": 1034430.62
+        },
+        {
+          "t": "2026-12-29T18:42:04Z",
+          "equity": 1033589.27
         }
       ],
       "equity_curve": [
@@ -18908,6 +18920,10 @@
         {
           "t": "2026-12-29T18:00:00Z",
           "equity": "1034430.62"
+        },
+        {
+          "t": "2026-12-29T18:42:04Z",
+          "equity": "1033589.27"
         }
       ],
       "note": "Бумага. «Трио-360 · Всепогодный» (CR, MXI, GLDRUBF под 100% залог ближних ОФЗ <= 1 г., только MOEX), старт 1 000 000 RUB. На биржу ордера не идут.",
@@ -18915,12 +18931,12 @@
       "cash_rub": 6780.17,
       "ofz_secid": "SU26232RMFS7",
       "ofz_qty": 1065,
-      "ofz_value_rub": 1027650.45,
-      "pct_return": 3.4431,
+      "ofz_value_rub": 1026809.1,
+      "pct_return": 3.3589,
       "as_of": "2026-12-29",
       "go_used_rub": 139960.63,
-      "go_pct": 13.53,
-      "collateral_coverage_x": 6.88
+      "go_pct": 13.54,
+      "collateral_coverage_x": 6.87
     },
     {
       "bot_id": "moex_quad_360_oil_v1",
