@@ -1,6 +1,6 @@
 {
   "schema": "equity_ro.v1",
-  "generated_at": "2026-12-29T05:12:59Z",
+  "generated_at": "2026-12-29T05:31:14Z",
   "scope": "paper_only",
   "excluded": [
     {
@@ -5584,21 +5584,21 @@
       "account_id": "cny_mom_h360",
       "currency": "RUB",
       "seed": "300000",
-      "equity": "286208.76",
-      "cash": "8501.06082674112",
-      "updated_utc": "2026-12-29T04:21:02Z",
+      "equity": "286506.57",
+      "cash": "8786.060826741064",
+      "updated_utc": "2026-12-29T05:21:01Z",
       "positions": [
         {
           "symbol": "LQDT",
           "side": "long",
           "qty": "128029",
-          "avg_px": "2.1691"
+          "avg_px": "2.1692"
         },
         {
           "symbol": "CRH7",
           "side": "short",
           "qty": "-57",
-          "avg_px": "12.507"
+          "avg_px": "12.502"
         }
       ],
       "history": [
@@ -12029,6 +12029,10 @@
         {
           "t": "2026-12-29T06:00:00",
           "equity": "286208.76"
+        },
+        {
+          "t": "2026-12-29T07:00:00",
+          "equity": "286506.57"
         }
       ],
       "note": "Бумага. «Юань 360», старт 300000 RUB. Паи LQDT и фьючерс юаня CR. Дисконт пая 0: пай в залог целиком. Фьючерс юаня по сигналу. На биржу ордера не идут.",
@@ -12037,7 +12041,7 @@
       "generation": "cny-journal-capital-v1",
       "start": "2026-10-23T08:00:00",
       "as_of": "2026-12-29",
-      "pct_return": -4.597079999999998
+      "pct_return": -4.497810000000002
     },
     {
       "bot_id": "rf_bonds_rate_cycle",
